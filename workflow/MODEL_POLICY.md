@@ -133,6 +133,22 @@ start a fresh session before launching the review. The architect must never
 pass a `model` override to the subagent tool; the agent file is the source of
 truth.
 
+### Handoff-only mode (DEC-051)
+
+When execution is handoff-only, the five role agents are not launched. The
+policy still applies, to the **executor**:
+
+- The `CODER-BRIEF` names the coder's model; the `QAQC-BRIEF` names a **different
+  family**; the `AUDIT-BRIEF` names the strongest available and exclusive model.
+- The executor records its model and variant in the returned report. A report
+  without it is incomplete.
+- `check_model_policy.py` cannot read an external executor. The architect checks
+  the brief and the returned report against §2 by hand and records the result in
+  `STATUS.md` (mode = `handoff-only`).
+- A local model is identified by its **GGUF architecture** (`qwen4exp`,
+  `qwen35moe`, `deepseek`, …), not by an API model ID. R7's ID parsing does not
+  apply to it; record the architecture as the family in the brief.
+
 ## 5. Enforcement
 
 `workflow/check_model_policy.py` reads the five agent files and checks:

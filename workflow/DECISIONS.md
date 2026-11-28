@@ -1278,3 +1278,37 @@ in the conservative direction. The same correction applies to
 - **Affected:** HO-STRATA-016, `src/program/generate.cpp`,
   `include/strata/artifact/model_family.hpp`, `src/deepseek/**`, `--families`
   consumers (`strata_control`), DEC-037, DEC-042.
+
+## DEC-051 — Execution is handoff-only by default: the architect writes briefs, not subagent launches
+
+> DEC-049 and DEC-050 are recorded on `wp/strata-016-deepseek-s5` and arrive with
+> that merge; they are not missing, they are on the parked branch.
+
+- **Date:** 2026-11-28
+- **Context:** the paid seats ran out of credit mid-project. QAQC
+  (`opencode-go/gemini-4-argon`) and the auditor
+  (`opencode-go/deepseek-v4.1-flash`) share the unfunded account; S5 parked at
+  `CODER_DONE` (DEC-050). The workflow's OpenCode mapping (§16) assumes the
+  architect **launches** the coder, QAQC and auditor as subagents, so every gate
+  needed a funded seat. The owner has non-API tools (ChatGPT, Copilot, Gemini)
+  with access to the local repository. Separately, this session's architect is
+  running `opencode/deepseek-v4.1-flash-free` — the auditor's family — which
+  R1/R2 forbid; that is a disclosed deviation caused by the outage, not a
+  reassignment.
+- **Options:** (a) keep subagents and fund the seats; (b) handoff-only briefs,
+  no subagents; (c) hybrid, opt-in per handoff.
+- **Decision:** **(b) is the default.** The architect writes the handoff and a
+  self-contained `CODER-BRIEF`, `QAQC-BRIEF` and `AUDIT-BRIEF`; an executor runs
+  them in a non-API tool and returns files. The four role agents are archived as
+  role prompts (`.opencode/agents/archive/`), not launchers. **(c) remains
+  available**: when the seats are funded, the architect may launch the subagent
+  for a specific handoff and records the mode in `STATUS.md`.
+- **Consequences:** the gate no longer depends on a funded seat; a chat summary
+  is not evidence, only files are; the brief becomes the interface and must be
+  runnable by a tool that has never read this repo's workflow; MODEL_POLICY
+  applies to the executor (QAQC's family differs from the coder's; the auditor
+  is the strongest available and exclusive); the architect must verify the
+  returned evidence. S5's QAQC can run without a paid seat.
+- **Affected:** `ENGINEERING_WORKFLOW.md` §16, `MODEL_POLICY.md` §3/§6,
+  `.opencode/agents/**`, new `workflow/EXECUTION_MODES.md`, new
+  `.opencode/skills/handoff-authoring/`, `HO-STRATA-016`, `STATUS.md`.

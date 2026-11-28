@@ -246,16 +246,22 @@ The owner can override per project; record overrides in `DECISIONS.md`.
 9. One work package per branch; one branch per handoff.
 10. The auditor is the owner-task intake; the architect is the final approver.
 
-## 16. OpenCode mapping
+## 16. OpenCode mapping and execution modes
 
-- **Roles** are agents: `architect` (primary), `coder-primary`,
-  `coder-secondary`, `qaqc`, `auditor` (subagents).
-- **Procedures** are skills: `handoff-contract`, `evidence-bundle`,
-  `rework-loop`, `owner-task-intake`, `scope-deviation`.
-- The architect launches the subagents with a handoff file; the subagents load
-  the matching skill and follow the contract.
-- The user can ask the architect to start a work package; the architect writes
-  the handoff, then launches the coder. The auditor is launched for review, and
-  for owner tasks.
-- The default agent is set in `opencode.json`; the agent definitions are in
-  `.opencode/agents/`.
+**Default execution mode: `handoff-only` (DEC-051, `EXECUTION_MODES.md`).**
+
+- **Roles** are role prompts. `architect` is the only active agent; the coder,
+  QAQC and auditor prompts are archived in `.opencode/agents/archive/` and are
+  pasted into an executor, not launched.
+- **Procedures** are skills: `handoff-contract`, `handoff-authoring`,
+  `evidence-bundle`, `rework-loop`, `owner-task-intake`, `scope-deviation`.
+- The architect writes the handoff, then a self-contained
+  `<HO-id>-CODER-BRIEF.md`, `<HO-id>-QAQC-BRIEF.md` and (at the audit gate)
+  `<HO-id>-AUDIT-BRIEF.md`. The owner runs each brief in a non-API tool
+  (ChatGPT, Copilot, Gemini, a local server, or by hand); the executor returns
+  files, not chat.
+- **The automated mode is opt-in.** When the API seats are funded, the architect
+  may restore an agent and launch it for a specific handoff, recording the mode
+  in `STATUS.md`. Never run both modes for one handoff.
+- The default agent is set in `opencode.json`; the active agent definition is
+  `.opencode/agents/architect.md`.
