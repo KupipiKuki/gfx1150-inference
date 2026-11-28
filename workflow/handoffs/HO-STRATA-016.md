@@ -280,3 +280,14 @@ HO-010/HO-007/HO-014 reference files it cites. The A14 closure lives in the
 engine (`ds_engine.cu` @ `3c2f89555`) — the kernel digests being identical
 `e2e7e1b → 3c2f89555` in `hashes-notes.txt` is the arithmetic-untouched proof.
 No AC failed; no failure or skip was dropped from `test-output.txt`.
+
+## 14. QAQC brief (handoff-only mode, DEC-051)
+
+The review runs **without a paid seat**. The runnable, self-contained brief is
+`workflow/handoffs/HO-STRATA-016-QAQC-BRIEF.md`; the executor writes
+`workflow/reports/qaqc/HO-STRATA-016-qaqc.md` in the format embedded in the
+brief. Target: workflow `6adab78` / Strata `3c2f89555`. The three rulings are in
+brief §6; the 10 re-run commands are in brief §7.
+
+The coder ran on `alibaba-token-plan/qwen3.8-flash` (DEC-049); QAQC must use a
+different model family (R4). The executor records its model in the report.
