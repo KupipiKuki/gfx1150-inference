@@ -4,7 +4,7 @@
 |---|---|
 | **ID** | HO-STRATA-016 |
 | **Type** | ARCHITECT_TO_CODER |
-| **State** | **REWORK** (2026-11-29) — auditor **FAIL on AC-6's negative direction** (the cited `build-hip` binary predates the family and refuses on the PLE guard); everything else PASS. Rework `RW-HO-STRATA-016-1`, Option A. QAQC report `workflow/reports/qaqc/HO-STRATA-016-qaqc.md`; audit `workflow/reports/audit/HO-STRATA-016-audit.md`; Strata `3c2f89555`; bundle `workflow/evidence/HO-STRATA-016/`; see §11, §13, §15, §16 |
+| **State** | **DONE** (2026-11-29, **SIGNED**) — RW-1 closed (no-engine build proves the named refusal); support claim signed. Approval `workflow/handoffs/HO-STRATA-016-APPROVAL.md`; QAQC `workflow/reports/qaqc/HO-STRATA-016-qaqc.md`; audit `workflow/reports/audit/HO-STRATA-016-audit.md`; Strata `3c2f89555`; bundle `workflow/evidence/HO-STRATA-016/` (88 checks); see §11, §13, §15, §16, §18 |
 | **Created / updated (UTC)** | 2026-11-27 / 2026-11-29 |
 | **From → To** | Architect → Primary Coder (`coder-primary`) |
 | **Work package** | `deepseek-s5` |
@@ -369,3 +369,19 @@ different model family (R4). The executor records its model in the report.
   coder's; the packaging provenance is stated here and in `commands.log`.
 - **State:** `AUDIT_REVIEW`, awaiting the auditor's re-check of RW-1 (auditor
   acknowledgment row is still open).
+
+## 18. Sign-off — SIGNED (2026-11-29)
+
+- **Auditor re-check:** PASS; RW-1 closed. The negative direction is a live
+  no-engine build of `3c2f89555` that prints the named refusal, contains the
+  family string (count 1, vs 0 in the rejected stale `build-hip`), and can fail.
+- **Architect:** **SIGNED** — `workflow/handoffs/HO-STRATA-016-APPROVAL.md`.
+  The support claim rests on the **token gate (0/48)**, not on KL.
+- **Disclosures:** QAQC report architect-transcribed (DEC-053); QAQC ruling #3
+  superseded by the audit; the no-engine proof is the gfx906 configuration
+  (also without `STRATA_HAVE_QWEN35`) with two configure-time CUDA→HIP aliases,
+  no source change.
+- **Merge:** `main` fast-forward; Strata branch `strata-016-deepseek-s5` @
+  `3c2f89555` is the pinned base for **S6 (HO-STRATA-017)**.
+- **Carried:** S6 baseline + GTT/`dmesg` envelope + HO-007 regression; step-cap
+  proposal (coder 120 / qaqc 80, write-early rule).
