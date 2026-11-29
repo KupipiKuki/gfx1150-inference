@@ -1,0 +1,114 @@
+# flip-no-engine.txt — RW-HO-STRATA-016-1 Option A: AC-6's NEGATIVE direction from a live no-engine build
+
+captured (UTC): 2026-11-29T22:28:43Z
+cwd: /home/kupipi/Documents/git/strata
+env (per command): LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib
+Strata tree: branch strata-016-deepseek-s5, the reviewed commit 3c2f89555ad5723e4ecfa8e1995fc8921d93b556 (base e2e7e1b347…)
+Configuration: build-noengine/ — HIP gfx906 compat backend, so the strata_deepseek target is never created.
+Configure/build log with the exact command lines and exit codes: artifacts/build-noengine.txt
+Binary under test: build-noengine/strata (NOT build-hip/, NOT build-deepseek/; neither was rebuilt or touched).
+
+=== the reviewed tree, unmodified (guard rail: no source change) ===
+$ git rev-parse HEAD
+3c2f89555ad5723e4ecfa8e1995fc8921d93b556
+exit: 0
+$ git status --porcelain   (empty = no file in the tree was edited or added)
+exit: 0
+$ git log --oneline -1
+3c2f89555 HO-STRATA-016: block-0 input assertion vs direct token_embd row dequant (audit A14)
+exit: 0
+
+=== the no-engine configuration, proven at build-system level ===
+$ make -C build-noengine help | grep -c strata_deepseek        (0 = the engine target does not exist)
+0
+exit: 1
+$ grep -c STRATA_HAVE_DEEPSEEK build-noengine/CMakeFiles/strata.dir/flags.make   (0 = strata compiles the refusal)
+0
+exit: 1
+$ grep -c STRATA_HAVE_DEEPSEEK build-noengine/CMakeFiles/model_family_test.dir/flags.make   (0 = the refusal branch of the test compiles)
+0
+exit: 1
+
+=== no-engine binary digests ===
+$ sha256sum build-noengine/strata build-noengine/model_family_test build-hip/strata build-deepseek/strata
+27d8b3a7a8ec72b1e4741d79e6ec2ffcacc9bd666bf0819820d39ab2d8398967  build-noengine/strata
+46ccce955c20454e582f0764a5724e197dd54973a6c4f3e4ca73f2a5d5ffd103  build-noengine/model_family_test
+d58ee2398596d1a100c15d5b9459e24bd86854cb5e5fb7ce88dbc6c7ed9f5858  build-hip/strata
+8b84f55a8332be1340decb94f85fcc49ad6f483ceb9e1889b8d6826b986ae432  build-deepseek/strata
+exit: 0
+
+=== the no-engine binary DOES know the family (unlike the stale build-hip/strata the audit rejected) ===
+$ strings -a build-noengine/strata | grep -c "DeepSeek-MoE-16B-base"
+1
+exit: 0
+$ strings -a build-hip/strata | grep -c "DeepSeek-MoE-16B-base"   (stale, 2026-11-15: the check was vacuous there)
+0
+exit: 1
+
+=== 1. build-noengine/strata --families  (deepseek must be ABSENT) ===
+$ LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib ./build-noengine/strata --families
+qwen4exp
+exit: 0
+   (with the engine, for contrast — the same tree, build-deepseek/: qwen4exp qwen35moe deepseek; see artifacts/flip.txt)
+
+=== 2a. build-noengine/strata --native <pack> --tokens P1 --max-new 16, no device hidden ===
+    The build's own wave64 device guard (src/program/generate.cpp:4353, #if defined(STRATA_HIP_GFX906))
+    pre-empts the family check on this wave32 iGPU and exits 2 with ITS OWN message. Raw output:
+$ LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib ./build-noengine/strata --native $PACK --tokens 549,6077,280,7239,317 --max-new 16
+strata generate: this engine was built for gfx906 (wave64, STRATA_HIP_GFX906), but GPU 0 (AMD Radeon 890M Graphics) has 32-lane waves: use the ready-made engine for that card, or hide it (HIP_VISIBLE_DEVICES)
+exit: 2
+
+=== 2b. the same command with the wave32 device hidden (the remedy the guard itself names) ===
+    HIP_VISIBLE_DEVICES="" hides the Radeon 890M so the unrelated gfx906 device guard does not
+    pre-empt the family check; nothing else changes. The family refusal sits in the common --native
+    path (src/program/generate.cpp:4854-4862, not #if-guarded) and runs before any model load.
+$ LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib HIP_VISIBLE_DEVICES="" ./build-noengine/strata --native $PACK --tokens 549,6077,280,7239,317 --max-new 16
+strata generate: --native /home/kupipi/.cache/huggingface/hub/models--Lucy-in-the-Sky--deepseek-moe-16b-base-Q4_K_M-GGUF/snapshots/1f2b397cdb560ffb519aa8371d2f9eebae50d34d/deepseek-moe-16b-base-q4_k_m.gguf: DeepSeek-MoE-16B-base (architecture 'deepseek') is recognised by Strata but this build does not run it yet
+exit: 2
+
+=== 3. build-noengine/model_family_test  (engine guard: the REFUSAL branch is compiled) ===
+$ ./build-noengine/model_family_test
+model_family_test
+  model_family: qwen35moe, qwen4exp, deepseek, unknown                                       ok
+  the architecture guard accepts qwen35moe                                                   ok
+  the architecture guard accepts qwen4exp                                                    ok
+  the architecture guard accepts deepseek                                                    ok
+  and refuses llama, naming it                                                               ok
+  the engine guard refuses Qwen3.6: recognised, not supported yet                            ok
+  the engine guard refuses DeepSeek: recognised, not supported yet                           ok
+  the engine guard runs qwen4exp                                                             ok
+  a qwen35moe file without ssm.time_step_rank is refused, naming the key                     ok
+  Qwen3.6 geometry reads                                                                     ok
+  Qwen3.6: 40 trunk layers + 1 MTP block, hidden 2048                                        ok
+  Qwen3.6: 10 attention / 30 GDN layers, layer 40 is the MTP block                           ok
+  Qwen3.6 GDN: 16 K groups, 32 V heads, conv 8192, inner 4096                                ok
+  Qwen3.6 attention: 16 Q / 2 KV x 256, no indexer, no hyper-connections                     ok
+  Qwen3.6 MoE: 256 experts top-8, FF 512, shared 512; vocab 248320                           ok
+  Qwen3.6 does not match the compiled kernels                                                ok
+  Flash-Next's metadata gives exactly the compiled geometry                                  ok
+  the Coder's 256 experts are a run-time size, not a kernel mismatch                         ok
+  an inconsistent ssm.inner_size is refused                                                  ok
+  DeepSeek geometry reads                                                                    ok
+  DeepSeek: 28 layers, hidden 2048                                                           ok
+  DeepSeek attention: 16 Q / 16 KV x 128 (MHA)                                               ok
+  DeepSeek MoE: 64 experts top-6, shared 2 x FF 1408 = 2816, dense FF 10944, 1 dense leading block ok
+  DeepSeek rope base and rms epsilon read from metadata                                      ok
+  DeepSeek vocab 102400                                                                      ok
+  a complete qwen35moe file passes its layout (incl. the nextn MTP block)                    ok
+  a complete qwen4exp file passes its layout (hyper-connections, indexer)                    ok
+  a wrong shape is refused, naming the tensor and both shapes                                ok
+  a missing MTP tensor is refused                                                            ok
+  a tensor the qwen35moe table does not name is refused                                      ok
+  Flash-Next: a missing indexer tensor is refused (missing blk.3.indexer.k_proj.weight)      ok
+  a complete deepseek file passes its layout                                                 ok
+  DeepSeek: a missing dense-first-block tensor is refused (missing blk.0.ffn_gate.weight)    ok
+  DeepSeek: a wrong expert shape is refused                                                  ok
+  DeepSeek: a tensor the layout does not name is refused                                     ok
+  DeepSeek dense-first-block geometry reads                                                  ok
+  DeepSeek block 0 has no *_exps tensors                                                     ok
+  DeepSeek block 1 has *_exps tensors                                                        ok
+  --parity-run without --dump-layers is refused (deepseek)                                   ok
+  qwen35moe parity test geometry reads                                                       ok
+  --parity-run without --dump-layers is refused (supported qwen35moe)                        ok
+ALL PASSED
+exit: 0

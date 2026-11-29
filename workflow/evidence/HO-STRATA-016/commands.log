@@ -100,9 +100,13 @@ LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib ./build-deepseek/strata --families
 LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib ./build-deepseek/strata --native $PACK --tokens 549,6077,280,7239,317 --max-new 16
 # runs without --parity-run; gen: = AC-3 P1; block-0 assertion ok; exit 0
 LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib ./build-hip/strata --families
-# qwen4exp qwen35moe                   exit 0 (deepseek absent — engine not compiled in)
+# qwen4exp qwen35moe                   exit 0 (this Nov-15 binary predates `DeepseekMoe`
+#                                        (bac859ef9, 2026-11-20): deepseek is absent because the
+#                                        family was unknown then, not because the engine was off)
 LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib ./build-hip/strata --native $PACK --tokens 549,6077,280,7239,317 --max-new 16
-# named refusal (no shard holds per_layer_token_embd.weight); exit 2
+# PLE-guard refusal (NOT the named family refusal — this binary predates the
+# family: mtime 2026-11-15, `strings -a build-hip/strata | grep -c "DeepSeek-MoE-16B-base"` = 0); exit 2.
+# Kept as provenance only; AC-6's negative direction is artifacts/flip-no-engine.txt (RW-HO-STRATA-016-1).
 # -> artifacts/flip.txt
 
 # ---------------------------------------------------------------- AC-7 --dump-layers optional
@@ -160,6 +164,43 @@ mv /tmp/opencode/s5-final/engine_p{1,2,3}_logits_full.bin /tmp/opencode/s5-final
    /tmp/opencode/s5-final/q4k_p{1,2,3}_logits_full.bin /tmp/opencode/s5-final/f32_p{1,2,3}_logits_full.bin \
    /tmp/opencode/HO-STRATA-016-dumps/
 sha256sum /tmp/opencode/HO-STRATA-016-dumps/*.bin     # digests -> hashes-notes.txt (§5 decision)
+
+# ---------------------------------------------------------------- RW-HO-STRATA-016-1: AC-6 negative direction (no-engine build)
+# Option A (DEC-053). Evidence only: the Strata source was NOT changed; build-hip/ and
+# build-deepseek/ were NOT rebuilt (their digests are re-read below). Runs from
+# /home/kupipi/Documents/git/strata; `;` never `&&`; captures go to /tmp then move.
+cmake -B build-noengine -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DSTRATA_HIP_GFX906=ON -DCMAKE_HIP_ARCHITECTURES=gfx906 -DSTRATA_BUILD_TESTS=ON -DCMAKE_PREFIX_PATH=/opt/rocm/core-10.1 -DCMAKE_HIP_COMPILER=/opt/rocm/core-10.1/lib/llvm/bin/clang++   # exit 0
+cmake --build build-noengine --target strata model_family_test -j$(nproc)   # exit 2 — the STOCK gfx906 configuration does not compile on this host (ROCm 10.1):
+#   src/core/dflash2.cpp:222:5: error: ‘cudaDeviceGetStreamPriorityRange’ was not declared in this scope; did you mean ‘hipDeviceGetStreamPriorityRange’?
+#   src/core/dflash2.cpp:223:9: error: ‘cudaStreamCreateWithPriority’ was not declared in this scope; did you mean ‘hipStreamCreateWithPriority’?
+# no file edited: the two names the tree's own hip_compat layer maps for 112 others are supplied on the compiler command line instead (a deviation to disclose, artifacts/build-noengine.txt §2-3)
+cmake -B build-noengine -DCMAKE_CXX_FLAGS="-DcudaDeviceGetStreamPriorityRange=hipDeviceGetStreamPriorityRange -DcudaStreamCreateWithPriority=hipStreamCreateWithPriority"   # exit 0
+cmake --build build-noengine --target strata model_family_test -j$(nproc)   # exit 0
+sha256sum build-noengine/strata build-noengine/model_family_test   # 27d8b3a7a8ec72b1e4741d79e6ec2ffcacc9bd666bf0819820d39ab2d8398967, 46ccce955c20454e582f0764a5724e197dd54973a6c4f3e4ca73f2a5d5ffd103
+LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib ./build-noengine/strata --families
+# qwen4exp                                 exit 0   (deepseek ABSENT — no engine in this build)
+LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib ./build-noengine/strata --native $PACK --tokens 549,6077,280,7239,317 --max-new 16
+# this engine was built for gfx906 (wave64 …) but GPU 0 (AMD Radeon 890M Graphics) has 32-lane waves …   exit 2
+#   (the build's own device guard at src/program/generate.cpp:4353, which pre-empts the family check on a wave32 card; recorded, it is NOT the claim)
+LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib HIP_VISIBLE_DEVICES="" ./build-noengine/strata --native $PACK --tokens 549,6077,280,7239,317 --max-new 16
+# strata generate: --native $PACK: DeepSeek-MoE-16B-base (architecture 'deepseek') is recognised by Strata but this build does not run it yet    exit 2   ← THE NAMED REFUSAL
+./build-noengine/model_family_test
+# the engine guard refuses DeepSeek: recognised, not supported yet  ok ; ALL PASSED   exit 0
+# -> artifacts/build-noengine.txt (configure + build, the stock failure verbatim)
+# -> artifacts/flip-no-engine.txt (the three captures, digests, tree state)
+
+# ---------------------------------------------------------------- RW-1 full acceptance re-run (nothing else moved)
+# from /home/kupipi/Documents/git/strata, LD_LIBRARY_PATH as above; new dumps to
+# /tmp/opencode/HO-STRATA-016-rw1/ (the pinned /tmp/opencode/HO-STRATA-016-dumps/ is read-only here)
+./build-deepseek/model_family_test ; ./build-deepseek/gguf_geometry_test          # exit 0, exit 0
+LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib ./build-deepseek/strata --families        # qwen4exp qwen35moe deepseek, exit 0
+LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib ./build-deepseek/strata --native $PACK --tokens 549,6077,280,7239,317 --max-new 16 --dump-logits-full /tmp/opencode/HO-STRATA-016-rw1/engine_p1_logits_full.bin ; echo exit $?
+#   (same for P2/P3 and the run2 trio; each dump `cmp`-ed against the pinned dump of the same name -> exit 0)
+LD_LIBRARY_PATH=$LIBORACLE $ORACLE --model $PACK --tokens $T --n 16 --dump-logits-full /tmp/opencode/HO-STRATA-016-rw1/q4k_p${i}_logits_full.bin   # ×3
+LD_LIBRARY_PATH=$LIBORACLE $ORACLE --model $F32  --tokens $T --n 16 --dump-logits-full /tmp/opencode/HO-STRATA-016-rw1/f32_p${i}_logits_full.bin   # ×3
+python3 workflow/evidence/HO-STRATA-016/scripts/compute_kl.py --engine … --q4k … --f32 … --prompt P{i}   # ×3, then cmp vs artifacts/runs/kl_p{i}.txt
+sha256sum build-hip/strata build-deepseek/strata    # d58ee239…, 8b84f55a… unchanged (guard rail)
+# -> artifacts/rerun-acceptance.txt (raw outputs + cmp/diff/exit codes of the re-run)
 
 # ---------------------------------------------------------------- bundle gates
 python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-016 --strict

@@ -6,6 +6,7 @@
 | **Commit / branch (Strata)** | `3c2f895552963403a71249702a676ee61d532e3c` on `strata-016-deepseek-s5` (prev `59c83e2e8b5b24903dd087924f7bd47dcc297817`, base `e2e7e1b347b4ac39cf51e7bf3eecaaf771a933f4`) |
 | **Commit / branch (workflow)** | `wp/strata-016-deepseek-s5`; the capture commit carrying every pinned bundle file: see `hashes-notes.txt` §Commit pins (C1) |
 | **Author / date (UTC)** | Primary Coder / 2026-11-27 |
+| **Rework** | **RW-HO-STRATA-016-1** (2026-11-29, Option A — architect decision DEC-053): AC-6's negative direction re-proven from a **no-engine build of the reviewed tree** (`artifacts/flip-no-engine.txt`); manifest §5's unsourced `47.0 GiB` corrected to the sourced `45.970 GiB` and the device-memory variance recorded as incidental. **Evidence only** — no code change, no arithmetic change, no scope change; AC-1..AC-5 and AC-7..AC-13 are unchanged. |
 | **Environment** | Linux 7.0.0-42-generic · AMD gfx1150 (Radeon 890M iGPU, Ryzen AI 9 HX 370) · ROCm 10.1 (`/opt/rocm/core-10.1`, HIP 7.16.26385, clang 24.0.0git) · cmake 3.28.3 · gcc 13.3.0 · Python 3.14.10 |
 | **Working directory** | `/home/kupipi/Documents/git/strata` for engine/oracle commands; `/home/kupipi/Documents/git/gfx1150-inference` for bundle commands |
 
@@ -25,6 +26,8 @@ captures to `/tmp` then move, `;` never `&&`). Key commands:
 | 7 | `LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib ./build-hip/strata --native $QWEN --tokens 760,6511,314,9338,369 --n 32 --max-context 1024` | Strata | 0 | `artifacts/qwen_regression.txt` |
 | 8 | `python3 workflow/evidence/HO-STRATA-016/scripts/verdict_check.py` | gfx1150-inference | 0 | `artifacts/verdict-consistency.txt` |
 | 9 | `python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-016 --strict` | gfx1150-inference | 0 | `artifacts/check_bundle.txt` |
+| 10 | **RW-1:** `cmake -B build-noengine … -DSTRATA_HIP_GFX906=ON -DCMAKE_HIP_ARCHITECTURES=gfx906 -DSTRATA_BUILD_TESTS=ON` + `cmake --build build-noengine --target strata model_family_test -j$(nproc)` | Strata | 0,0 | `artifacts/build-noengine.txt` |
+| 11 | **RW-1:** the three no-engine captures: `./build-noengine/strata --families`; `./build-noengine/strata --native $PACK --tokens 549,6077,280,7239,317 --max-new 16`; `./build-noengine/model_family_test` | Strata | 0,2,0 | `artifacts/flip-no-engine.txt` |
 
 ## 2. Acceptance criteria ↔ evidence
 
@@ -35,7 +38,7 @@ captures to `/tmp` then move, `;` never `&&`). Key commands:
 | AC-3 | **Token parity — the gate**: zero mismatches vs Q4_K oracle | cmd 4, `artifacts/token_parity.txt` | **0 / 48 mismatches**. P1 as AC-2; P2 `245 919 270 185 185 185 1558 1097 7 64 11 270 1780 185 300 972`; P3 `3074 11 5501 11 285 10421 13 185 549 6663 8247 418 254 8247 344 2977` | PASS |
 | AC-4 | **KL ceiling** (DEC-047): mean ≤ 1e-2, no step > 1e-1 vs f32 oracle | cmd 5, `artifacts/kl_summary.txt` | engine‖f32 — P1 mean 6.423478e-07 / max 5.986760e-06; P2 2.939280e-09 / 1.749473e-08; P3 1.190731e-08 / 3.725756e-08. Context (not gated): engine‖Q4_K P1 2.273449e-02, P2 1.398608e-03, P3 2.349162e-02; Q4_K‖f32 P1 1.774180e-02, P2 1.416297e-03, P3 3.165630e-02 | PASS |
 | AC-5 | Sampler determinism | cmd 4 (run2), `cmp` | token lines identical ×3; logits dumps byte-identical ×3 (`cmp` exit 0) | PASS |
-| AC-6 | **Support flip, both directions** | cmd 6, `artifacts/flip.txt` | `build-deepseek --families` → `qwen4exp qwen35moe deepseek`; `--native` runs without `--parity-run` and emits AC-3's P1; `build-hip --families` → `qwen4exp qwen35moe`; `build-hip --native` → named refusal, exit 2 | PASS |
+| AC-6 | **Support flip, both directions** | **with the engine:** cmd 6, `artifacts/flip.txt` · **without the engine:** cmds 10–11, `artifacts/flip-no-engine.txt` (RW-1 Option A) | **With the engine** (`build-deepseek/strata`, `8b84f55a…`) — `--families` → `qwen4exp qwen35moe deepseek`, and `--native <pack>` runs **without** `--parity-run` and emits AC-3's P1: `artifacts/flip.txt`. **Without the engine** — a build of the **reviewed tree `3c2f89555`** configured so the `strata_deepseek` target does not exist (`-DSTRATA_HIP_GFX906=ON`: the `if(NOT STRATA_HIP_GFX906)` block at `cmake/strata_gpu_engine.cmake:532` is skipped, so `STRATA_HAVE_DEEPSEEK` is never defined and `model_family_test` gets no macro at `CMakeLists.txt:357`), captured in `artifacts/flip-no-engine.txt`: (a) `--families` → `qwen4exp`, **`deepseek` absent**; (b) `--native <pack>` → the **named family refusal** `strata generate: --native <pack>: DeepSeek-MoE-16B-base (architecture 'deepseek') is recognised by Strata but this build does not run it yet`, exit **2**; (c) `model_family_test` → `the engine guard refuses DeepSeek: recognised, not supported yet … ok`, `ALL PASSED`, exit 0. **Not the negative direction:** `build-hip --families` → `qwen4exp qwen35moe` and `build-hip --native` → **PLE-guard** refusal, exit 2 (`artifacts/flip.txt`) — that binary is from 2026-11-15, predates `DeepseekMoe` (`bac859ef9`, 2026-11-20), and contains 0 copies of the family name (`strings` count 0), so it **cannot** print the named refusal; it is kept for provenance only (the stale-binary defect the audit flagged) | PASS |
 | AC-7 | `--dump-layers` optional | `artifacts/ac7-nodump.txt` | run with no dump flags: exit 0, token line emitted, no dump file written (dir diff before/after; `ls *.bin` exit 2 = no match) | PASS |
 | AC-8 | Qwen regression + tests: the 32 HO-007 IDs; both tests exit 0 incl. updated `--families`/refusal tests | cmds 4,7, `./build-deepseek/model_family_test`, `./build-deepseek/gguf_geometry_test` | `gen: 11751 11 264 3177 34756 364 1141 25438 57902 1680 430 279 242476 300 21262 11 279 9440 46890 15849 11 321 279 42027 9141 368 54832 13 11751 369 1048 10919` — `diff` vs HO-007 exit 0 (bit-identical); `model_family_test` ALL PASSED exit 0; `gguf_geometry_test` all passed exit 0 | PASS |
 | AC-9 | Geometry/route assertions unchanged | startup block in `artifacts/flip.txt`, `artifacts/runs/engine_p*_tokens.txt` | the 11 fields still asserted, all `ok` | PASS |
@@ -76,6 +79,27 @@ engine including run2).
 ## 4. Failures, skips, limits
 
 - **No AC failed.** Raw outputs are in `test-output.txt` and `artifacts/`.
+- **AC-6 negative direction — rework closed (RW-HO-STRATA-016-1, Option A /
+  DEC-053).** The bundle originally offered `artifacts/flip.txt`'s `build-hip`
+  capture for the negative half. The auditor showed that binary (mtime
+  2026-11-15 18:49; `strings -a build-hip/strata | grep -c
+  "DeepSeek-MoE-16B-base"` → 0) predates the family's recognition (`bac859ef9`,
+  2026-11-20) and therefore stops at the **PLE guard** — it cannot print the
+  named refusal, so that half of the check was vacuous. It is now proven by a
+  live **no-engine build of the reviewed tree `3c2f89555`**: configure and build
+  in `artifacts/build-noengine.txt`, the three captures (no-engine
+  `--families`, no-engine `--native` **named** refusal with exit 2, no-engine
+  `model_family_test`) with cwd, env, digests and exit codes in
+  `artifacts/flip-no-engine.txt`. **Nothing else changed**: the token gate
+  (0/48), the KL tables, the prompts, the greedy rule, the reference pack and
+  the token count are the same captures, re-verified byte-identical in this
+  rework run (`artifacts/flip.txt` is **not** rewritten; its `build-hip` block
+  stands as the provenance record of the stale binary).
+- **`build-noengine/` is build output, not repo state.** It lives in the Strata
+  working tree, matches the gitignore rule `build*/` (the Strata tree stays
+  clean at `3c2f89555`), and is **not** committed. It is pinned by the tree
+  commit plus the `sha256sum` of the two binaries recorded in
+  `artifacts/flip-no-engine.txt`.
 - **Profile (one profile per claim):** gfx1150 / Radeon 890M / Ryzen AI 9 HX 370 /
   ROCm 10.1 / DeepSeek-MoE-16B Q4_K_M / greedy / 16 tokens / 3 prompts. Every
   number above is from this profile only.
@@ -121,8 +145,18 @@ engine including run2).
 - No `GFX1150_SKIP_CMAKE` / `HSA_OVERRIDE_GFX_VERSION` in play: native gfx1150.
 - `build-hip/` was **not** rebuilt (guard rail); `d58ee239…` verified identical
   before and after all captures (`artifacts/ac1-build.txt`).
-- Host caveats: 47.0 GiB device memory total; engine load + buffers measured
-  23.821 GiB used (`artifacts/flip.txt`), reported by the engine, not claimed.
+- **Device memory (corrected under RW-HO-STRATA-016-1 items 2–3; incidental, not a
+  claim).** Total is **45.970 GiB** = `total=49359982592 bytes`, printed by the
+  engine in every run (`artifacts/flip.txt:18`, each
+  `artifacts/runs/engine_p*_tokens.txt:13`, `test-output.txt:158`). The previous
+  `47.0 GiB` in this section had no command and no file behind it and is removed.
+  The engine's *used* figure is **host-state dependent**: 23.821 GiB in every
+  2026-11-27 capture (`artifacts/flip.txt`, `artifacts/runs/*`) vs **12.711 GiB**
+  in the 2026-11-29 QAQC re-runs — same binary `8b84f55a…`, identical `total`
+  45.970 GiB, byte-identical logits dumps. It is computed as `total − free` from
+  `cudaMemGetInfo` (`src/deepseek/ds_engine.cu:36-48`), i.e. a **device-wide**
+  reading (other allocations on the iGPU count), not the engine's own footprint.
+  A later reader must not treat `23.821 GiB` as a stable measurement.
 
 ## 6. Statement
 
