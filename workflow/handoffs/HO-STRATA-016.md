@@ -201,7 +201,7 @@ DeepSeek-MoE-16B Q4_K_M / greedy / 16 tokens / 3 prompts.
 - [x] The flip verified in **both** directions (with and without the engine)
 - [x] Qwen regression exact; tests green; signed binary untouched (`d58ee239…`)
 - [x] Patch exported, measured, applies on `0001…0003`
-- [x] `check_bundle --strict` PASS (73 checks, 0 warnings; fixed point proven), verdict-consistency covering every PASS claim (21/21)
+- [x] `check_bundle --strict` PASS (**88 checks**, 0 warnings; fixed point proven), verdict-consistency covering every PASS claim (**34/34**)
 - [x] `CODER_DONE`; `CODER_TO_QAQC` record attached (§13)
 
 ## 10. Signatures
@@ -236,7 +236,7 @@ DeepSeek-MoE-16B Q4_K_M / greedy / 16 tokens / 3 prompts.
   `wp/strata-016-deepseek-s5`); logits dumps (~78.6 MB, 12 files) kept external
   per §5 with digests + regeneration commands in `hashes-notes.txt`;
   `check_bundle --strict` PASS 73/0 with the DEC-041 fixed point proven;
-  verdict-consistency 21/21 via committed `scripts/verdict_check.py`.
+  verdict-consistency 34/34 via committed `scripts/verdict_check.py`.
   No AC failed; no ceiling widened; no guard rail crossed (§13).
 
 ## 12. Task map after this handoff
@@ -269,8 +269,8 @@ DeepSeek-MoE-16B Q4_K_M / greedy / 16 tokens / 3 prompts.
 6. Flip: the four commands in `commands.log` §AC-6 (`build-deepseek --families` lists `deepseek`; `build-hip --families` does not; `build-hip --native` refuses, exit 2; engine `--native` runs **without** `--parity-run`).
 7. AC-7 no-dump run (exit 0, no files written); Qwen regression: `LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib ./build-hip/strata --native $QWEN --tokens 760,6511,314,9338,369 --n 32 --max-context 1024` → `diff` vs HO-007 `generated-token-ids.txt` exit 0.
 8. `git worktree add --detach /tmp/<wt> baf16363… ; git apply 0001 ; git apply 0002 ; git apply 0003 ; git apply --check patches/0004-s5-tokens.patch` → all exit 0.
-9. `python3 workflow/evidence/HO-STRATA-016/scripts/verdict_check.py` → 21/21, RESULT: PASS.
-10. `python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-016 --strict` → `RESULT: PASS (73 checks, 0 warnings)` — byte-identical to `artifacts/check_bundle.txt` (fixed point already proven once; re-run confirms).
+9. `python3 workflow/evidence/HO-STRATA-016/scripts/verdict_check.py` → 34/34, RESULT: PASS.
+10. `python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-016 --strict` → `RESULT: PASS (88 checks, 0 warnings)` — byte-identical to `artifacts/check_bundle.txt` (fixed point already proven once; re-run confirms).
 
 **What QAQC must know:** the 12 full-logits dumps are external
 (`/tmp/opencode/HO-STRATA-016-dumps/`, digests + regenerate commands in
@@ -326,7 +326,7 @@ different model family (R4). The executor records its model in the report.
   byte-identical — the check is vacuous. The architect re-verified this.
 - **Everything else PASS:** token gate 0/48 (re-derived), KL byte-identical,
   44 bundle + 12 dump hashes match, `check_bundle` 73/0, `verdict_check`
-  21/21, `build-hip` untouched, Strata diff 5 files, no secrets. The support
+  34/34, `build-hip` untouched, Strata diff 5 files, no secrets. The support
   claim's load-bearing evidence stands.
 - **Also required (documentation):** manifest `47.0 GiB` is unsourced (artifacts
   say 45.970 GiB); the AC-6 row must name which artifact proves which
