@@ -341,3 +341,31 @@ different model family (R4). The executor records its model in the report.
   device-wide output, not a claim.
 - **Usage:** the audit iteration cost `$0.103923` (128,777 in / 22,256 out;
   `minimax-m3.1-flash` 47 steps). Checkpoint recorded before the coder rework.
+
+## 17. Rework complete — RW-1 Option A (2026-11-29)
+
+- **The fix:** a no-engine build of the reviewed tree `3c2f89555` in
+  `build-noengine/` (HIP gfx906 compat backend, so `strata_deepseek` is never
+  created). Strata source unchanged (`git status --porcelain` empty); `build-hip/`
+  and `build-deepseek/` untouched. The two CUDA→HIP stream-function aliases used
+  to get the stock gfx906 build past a pre-existing compat gap are disclosed in
+  `artifacts/build-noengine.txt`; they are not a source patch.
+- **The three captures** (`artifacts/flip-no-engine.txt`):
+  1. `--families` → `qwen4exp` (**no `deepseek`**), exit 0;
+  2. `--native <pack>` with `HIP_VISIBLE_DEVICES=""` → the **named** refusal
+     (`DeepSeek-MoE-16B-base (architecture 'deepseek') is recognised by Strata
+     but this build does not run it yet`), exit 2. Case 2a records the gfx906
+     wave64 device guard pre-empting the family check on the visible wave32
+     iGPU — the 2b capture is the same command with the guard's own remedy.
+  3. `model_family_test` → the refusal branch compiled, `ALL PASSED`, exit 0.
+- **Bundle gates:** `check_bundle --strict` **PASS 87/0** with the fixed point
+  (`cmp` exit 0); `verdict_check.py` **34/34 PASS**; `sha256sum -c hashes.txt`
+  **50/50 OK**. The token gate re-ran **0/48**, KL byte-identical, `build-hip`
+  still `d58ee239…`.
+- **Process note:** both coder sessions hit their step caps at packaging. The
+  architect committed the coder's substantive output to protect it, and
+  completed the last reproducibility item (committed the `test-output.txt`
+  assembler so `commands.log` no longer cites `/tmp`). The evidence is the
+  coder's; the packaging provenance is stated here and in `commands.log`.
+- **State:** `AUDIT_REVIEW`, awaiting the auditor's re-check of RW-1 (auditor
+  acknowledgment row is still open).
