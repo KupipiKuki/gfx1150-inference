@@ -1355,3 +1355,36 @@ in the conservative direction. The same correction applies to
   next session, the question returns to the owner — do not substitute silently.
 - **Affected:** HO-STRATA-016, DEC-036 (precedent), DEC-039, DEC-049,
   `workflow/STATUS.md`, `workflow/MODEL_POLICY.md` (QAQC seat unchanged).
+
+## DEC-052 — Re-seat the five roles, retire WAIVER-001, and checkpoint usage every iteration
+
+- **Date:** 2026-11-29
+- **Context:** the paid seats ran out of credit and S5 parked (DEC-049/050). The
+  owner selected new models and reinstated automated operation. The handoff-only
+  mode (DEC-051, on the parked `workflow/handoff-only` branch) remains the
+  fallback when the allotment runs out.
+- **Decision:**
+  1. **Architect** `opencode-go/deepseek-v4.1-flash` (family `deepseek`).
+  2. **Auditor** `opencode-go/minimax-m3.1-flash` (family `minimax`); **WAIVER-001
+     is retired** and removed from `workflow/model_policy.json`.
+  3. **QAQC** `opencode-go/glm-5.3-flash` (family `glm`).
+  4. **coder-primary** `alibaba-token-plan/qwen3.8-flash` (family `qwen3.8`,
+     zero marginal cost; the DEC-049 closure).
+  5. **coder-secondary** `opencode-go/qwen3.8-flash#low` (family `qwen3.8`).
+  6. **Usage checkpoint after every iteration** (`workflow/USAGE_CHECKPOINTS.md`,
+     `workflow/tools/usage_checkpoint.py`): baseline before, delta after, owner
+     confirms the allotment before the next step.
+- **Verification (2026-11-29):** all five models are `active` in the catalogue
+  and answered a live one-call probe (exit 0); `check_model_policy.py --strict`
+  returns **PASS** (R1, R2, R4, R6); the five families are distinct except the
+  two coders, which R4 permits.
+- **R3 note:** `minimax-m3.1-flash` is the strongest independent model the owner
+  has on `opencode-go` at this date. If a stronger family is added, re-seat the
+  auditor and record it.
+- **Consequences:** automated is the default again; handoff-only is the fallback;
+  the `workflow/handoff-only` branch is **parked and must not be merged as-is**
+  (it archives the active agents). DEC-051's context paragraph misstated this
+  session's model as a free endpoint; this decision records the actual seat.
+- **Affected:** `.opencode/agents/*.md`, `MODEL_POLICY.md`, `model_policy.json`,
+  `EXECUTION_MODES.md`, `USAGE_CHECKPOINTS.md`, `HO-STRATA-016` (QAQC now runs on
+  `glm-5.3-flash`), `STATUS.md`.

@@ -2,7 +2,7 @@
 description: QAQC — independent review, reports only, no code modifications
 mode: subagent
 steps: 50
-model: opencode-go/gemini-4-argon#high
+model: opencode-go/glm-5.3-flash
 permissions:
   - action: edit
     resource: "*"
