@@ -1,7 +1,7 @@
 ---
 description: Primary coder — implements an assigned work package under a handoff contract
 mode: subagent
-steps: 80
+steps: 120
 model: alibaba-token-plan/qwen3.8-flash
 permissions:
   - action: edit
