@@ -4,7 +4,7 @@
 |---|---|
 | **ID** | HO-STRATA-016 |
 | **Type** | ARCHITECT_TO_CODER |
-| **State** | **AUDIT_REVIEW** (2026-11-29) — QAQC **PASS** on `opencode-go/glm-5.3-flash`; report `workflow/reports/qaqc/HO-STRATA-016-qaqc.md`; implemented on Strata `strata-016-deepseek-s5` @ `3c2f89555`; bundle `workflow/evidence/HO-STRATA-016/`; see §11, §13, §15 |
+| **State** | **REWORK** (2026-11-29) — auditor **FAIL on AC-6's negative direction** (the cited `build-hip` binary predates the family and refuses on the PLE guard); everything else PASS. Rework `RW-HO-STRATA-016-1`, Option A. QAQC report `workflow/reports/qaqc/HO-STRATA-016-qaqc.md`; audit `workflow/reports/audit/HO-STRATA-016-audit.md`; Strata `3c2f89555`; bundle `workflow/evidence/HO-STRATA-016/`; see §11, §13, §15, §16 |
 | **Created / updated (UTC)** | 2026-11-27 / 2026-11-29 |
 | **From → To** | Architect → Primary Coder (`coder-primary`) |
 | **Work package** | `deepseek-s5` |
@@ -312,3 +312,32 @@ different model family (R4). The executor records its model in the report.
 - **Usage:** the QAQC iteration cost `$0.110092` (177,930 in / 11,171 out;
   `glm-5.3-flash` 51 steps). Checkpoint recorded before the audit.
 - **State:** `AUDIT_REVIEW`. Next: the auditor (`minimax-m3.1-flash`).
+
+## 16. Audit review — FAIL on AC-6 only (2026-11-29)
+
+- **Reviewer:** `auditor` subagent, model `opencode-go/minimax-m3.1-flash`.
+- **Verdict:** **FAIL → REWORK (RW-HO-STRATA-016-1)**, one criterion:
+  **AC-6's negative direction**. The cited artifact (`artifacts/flip.txt`,
+  `build-hip --native`) is the **PLE guard**, not the named family refusal. The
+  `build-hip/strata` binary is from **2026-11-15 18:49**, before
+  `bac859ef9` (HO-STRATA-012, 2026-11-20) added `DeepseekMoe`; `strings
+  build-hip/strata | grep -c "DeepSeek-MoE-16B-base"` → **0**. Under DEC-048
+  §3's failure mode (an unconditional `model_family_runs`) the output would be
+  byte-identical — the check is vacuous. The architect re-verified this.
+- **Everything else PASS:** token gate 0/48 (re-derived), KL byte-identical,
+  44 bundle + 12 dump hashes match, `check_bundle` 73/0, `verdict_check`
+  21/21, `build-hip` untouched, Strata diff 5 files, no secrets. The support
+  claim's load-bearing evidence stands.
+- **Also required (documentation):** manifest `47.0 GiB` is unsourced (artifacts
+  say 45.970 GiB); the AC-6 row must name which artifact proves which
+  sub-claim; record the 23.821 vs 12.711 GiB device-memory variance.
+- **Architect decision: Option A** — build the reviewed tree `3c2f89555`
+  **without** the deepseek engine in a new `build-noengine/`, capture
+  `--families`, the named refusal and `model_family_test`, and update the
+  bundle. `build-hip/` and `build-deepseek/` are not touched; no Strata source
+  change. Option B (inherited evidence + unit test) is **not** adopted.
+- **Ruled not a defect:** `632d246`/`e135559` are after the reviewed range and
+  workflow/config only; the 12.711 vs 23.821 GiB figure is incidental
+  device-wide output, not a claim.
+- **Usage:** the audit iteration cost `$0.103923` (128,777 in / 22,256 out;
+  `minimax-m3.1-flash` 47 steps). Checkpoint recorded before the coder rework.

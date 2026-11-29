@@ -28,6 +28,16 @@
 | AC-12 | Carried audit criteria | `verdict_check.py`; kernel digests; env row; A14 counts | 21/21, `RESULT: PASS` (wrapper-only diff vs artifact); kernel digests `e2e7e1b→3c2f89555` identical; env row correct; A14 counts seen | **PASS** |
 | AC-13 | No claim without an artifact | spot-check KL, parity, margins, block-0, memory, patch | all cite real files with the numbers; re-computed margins match `margins.txt` (min Q4_K 1.151543e-01, min engine 3.090096e-02); no hidden skip | **PASS** |
 
+
+> **Audit correction (2026-11-29).** Ruling #3 above is **overstated**. The
+> audit showed that `build-hip/strata` predates the `DeepseekMoe` family
+> (2026-11-15 vs `bac859ef9`, 2026-11-20) and its `--native` refusal is the
+> **PLE guard**, not the named family refusal; `strings` finds no
+> `DeepSeek-MoE-16B-base` in that binary. AC-6's negative direction is in
+> **REWORK** (`RW-HO-STRATA-016-1`, Option A). The superseding record is
+> `workflow/reports/audit/HO-STRATA-016-audit.md`. Everything else in this
+> report was re-derived and confirmed by the audit.
+
 ## 2. Rulings
 
 | # | Question | Ruling | Evidence | Confidence |

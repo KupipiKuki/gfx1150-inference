@@ -1388,3 +1388,30 @@ in the conservative direction. The same correction applies to
 - **Affected:** `.opencode/agents/*.md`, `MODEL_POLICY.md`, `model_policy.json`,
   `EXECUTION_MODES.md`, `USAGE_CHECKPOINTS.md`, `HO-STRATA-016` (QAQC now runs on
   `glm-5.3-flash`), `STATUS.md`.
+
+## DEC-053 — QAQC report transcribed by the architect; the audit corrects QAQC ruling #3
+
+- **Date:** 2026-11-29
+- **Context:** the QAQC subagent (`opencode-go/glm-5.3-flash`) completed the
+  HO-STRATA-016 review and issued **PASS**, but hit its 50-step cap before
+  writing the report file. The architect transcribed the report from the session
+  record; the raw outputs are in `/tmp/opencode/qaqc16/`. The audit
+  (`opencode-go/minimax-m3.1-flash`) then found that QAQC ruling #3 ("the
+  `build-hip` refusal fires by name") is **overstated**: the binary predates the
+  family and refuses on the PLE guard. The audit's FAIL on AC-6 supersedes that
+  ruling.
+- **Decision:**
+  1. The transcription is accepted as a **disclosed deviation**: the verdict and
+     rulings are QAQC's, the architect only wrote the file, and the provenance
+     is at the top of the report.
+  2. The QAQC report carries an **audit-correction note**; the audit report is
+     the superseding record for AC-6.
+  3. Future QAQC/auditor runs **write the report file before optional checks**;
+     the step cap is real and a lost report is a lost gate.
+  4. The support claim is **not signed** until the negative direction is proven
+     (RW-1, Option A).
+- **Consequences:** HO-016 is in `REWORK`. The transcription practice is allowed
+  only with provenance, and the raw outputs must be preserved (they currently sit
+  in `/tmp`; copy them into the bundle if they are to outlive the session).
+- **Affected:** HO-STRATA-016, QAQC report, audit report, RW-1,
+  `.opencode/skills/handoff-authoring/SKILL.md` (add "write the report early").
