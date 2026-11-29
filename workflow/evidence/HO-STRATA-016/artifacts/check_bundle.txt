@@ -4,7 +4,7 @@ PASS B1-structure commands.log exists
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/ac1-build.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/ac7-nodump.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/build-noengine.txt
-PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/check_bundle.txt
+FAIL B2-hash-mismatch workflow/evidence/HO-STRATA-016/artifacts/check_bundle.txt (actual: a9c39e1ed2df0e2e309a0289c9d012b1c0dd28969b7f72c02c0acca75f9c233d)
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/determinism.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/flip-no-engine.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/flip.txt
@@ -40,6 +40,7 @@ PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/patches/0004-s5-tokens.p
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/patches/apply-check.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/scripts/compute_kl.py
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/scripts/oracle_s5.cpp
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/scripts/rw1-assemble-test-output.sh
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/scripts/rw1-gate.py
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/scripts/rw1-rerun.sh
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/scripts/top2_margin.py
@@ -50,9 +51,9 @@ PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-010/artifacts/tokenizer_pari
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-014/artifacts/runs/deepseek_f32_p1_4_layers.bin
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-014/scripts/oracle_nodes.cpp
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-007/artifacts/generated-token-ids.txt
-PASS B3-hash-coverage all files listed
+FAIL B3-path-spelling workflow/evidence/HO-STRATA-016/artifacts/check_bundle.txt
 PASS B4-tracked all files tracked
-PASS B4-tracked git status clean
+FAIL B4-tracked git status not clean for bundle
 PASS B5-not-ignored no bundle file ignored
 PASS B6-pins pin ok: 69fff7f2186eb1e47916fb4c1d2c6dcf0351155c:workflow/evidence/HO-STRATA-016/scripts/oracle_s5.cpp
 PASS B6-pins pin ok: 69fff7f2186eb1e47916fb4c1d2c6dcf0351155c:workflow/evidence/HO-STRATA-016/scripts/compute_kl.py
@@ -84,4 +85,4 @@ PASS B6-pins pin ok: 3c2f89555ad5723e4ecfa8e1995fc8921d93b556:cmake/hip_backend.
 PASS B6-pins pin ok: 3c2f89555ad5723e4ecfa8e1995fc8921d93b556:src/core/dflash2.cpp
 PASS B7-secrets no credential-shaped strings
 PASS B8-read-only git status unchanged
-RESULT: PASS (86 checks, 0 warnings)
+RESULT: FAIL (87 checks, 0 warnings)
