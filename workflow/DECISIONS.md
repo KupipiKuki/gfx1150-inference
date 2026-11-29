@@ -1285,16 +1285,20 @@ in the conservative direction. The same correction applies to
 > that merge; they are not missing, they are on the parked branch.
 
 - **Date:** 2026-11-28
+- **Status: SUPERSEDED 2026-11-29 by DEC-052** (on `wp/strata-016-deepseek-s5`).
+  The owner re-seated the five roles and restored automated operation;
+  `handoff-only` is the fallback, not the default. This branch is parked and
+  **must not be merged as-is** (it archives the active agents).
 - **Context:** the paid seats ran out of credit mid-project. QAQC
   (`opencode-go/gemini-4-argon`) and the auditor
   (`opencode-go/deepseek-v4.1-flash`) share the unfunded account; S5 parked at
   `CODER_DONE` (DEC-050). The workflow's OpenCode mapping (§16) assumes the
   architect **launches** the coder, QAQC and auditor as subagents, so every gate
   needed a funded seat. The owner has non-API tools (ChatGPT, Copilot, Gemini)
-  with access to the local repository. Separately, this session's architect is
-  running `opencode/deepseek-v4.1-flash-free` — the auditor's family — which
-  R1/R2 forbid; that is a disclosed deviation caused by the outage, not a
-  reassignment.
+  with access to the local repository. The architect session ran on
+  `opencode-go/deepseek-v4.1-flash`, the auditor's model at the time; the shared
+  `deepseek` family was covered by WAIVER-001, not a new violation. (An earlier
+  draft of this note said "free endpoint"; that was wrong.)
 - **Options:** (a) keep subagents and fund the seats; (b) handoff-only briefs,
   no subagents; (c) hybrid, opt-in per handoff.
 - **Decision:** **(b) is the default.** The architect writes the handoff and a

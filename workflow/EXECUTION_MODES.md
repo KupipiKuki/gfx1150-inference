@@ -1,6 +1,9 @@
 # Execution modes — handoff-only vs automated
 
-**Status:** adopted 2026-11-28 (DEC-051). **Default: `handoff-only`.**
+**Status:** adopted 2026-11-28 (DEC-051), **superseded 2026-11-29 (DEC-052)**:
+automated is the default again; `handoff-only` is the fallback. Kept as the
+fallback procedure; **do not merge this branch as-is** (it archives the active
+agents).
 **Supersedes:** the subagent-launch assumption in `ENGINEERING_WORKFLOW.md` §16.
 
 ---
