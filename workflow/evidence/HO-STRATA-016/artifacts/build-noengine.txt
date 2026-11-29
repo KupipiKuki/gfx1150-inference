@@ -1,0 +1,99 @@
+# build-noengine.txt — RW-HO-STRATA-016-1: the configure and build of the no-engine
+# configuration that produced the binary in artifacts/flip-no-engine.txt.
+# Raw excerpts of the full logs (/tmp/noengine-{configure,build,build2,reconfigure}.log,
+# not committed: they are ~20k lines of compiler warnings); every error line is verbatim.
+
+captured (UTC): 2026-11-29T22:29:17Z
+cwd: /home/kupipi/Documents/git/strata
+
+=== why this configuration (and why not a CPU-only one) ===
+- 'strata' exists only inside the GPU branch: cmake/strata_gpu_engine.cmake:8
+  'if(STRATA_ENABLE_CUDA OR STRATA_ENABLE_HIP)' and :510 'add_executable(strata
+  src/program/generate.cpp)'. A CPU-only configure therefore builds NO 'strata'
+  binary at all, so the negative direction cannot be captured from one.
+- The engine and its macro are created only inside 'if(NOT STRATA_HIP_GFX906)'
+  (cmake/strata_gpu_engine.cmake:532): add_library(strata_deepseek …) at :550,
+  target_link_libraries(strata PRIVATE strata_deepseek) at :556,
+  target_compile_definitions(strata PRIVATE STRATA_HAVE_DEEPSEEK=1) at :557.
+- CMakeLists.txt:357 gives model_family_test STRATA_HAVE_DEEPSEEK through
+  '$<TARGET_EXISTS:strata_deepseek>', so the same configuration compiles the
+  REFUSAL branch of the engine-guard test.
+- So the only in-tree configuration that builds 'strata' without the deepseek
+  engine is the documented gfx906 HIP-compat backend (-DSTRATA_HIP_GFX906=ON,
+  docs/OLDER_GPUS.md:314; STRATA_ENABLE_HIP stays off — the two are mutually
+  exclusive at CMakeLists.txt:98-102).
+- build-hip/ and build-deepseek/ were NOT rebuilt or modified (guard rail); both
+  digests are unchanged in artifacts/flip-no-engine.txt (d58ee239…, 8b84f55a…).
+
+=== 1. configure (stock, as documented for gfx906) ===
+  $ cmake -B build-noengine -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release \
+      -DSTRATA_HIP_GFX906=ON -DCMAKE_HIP_ARCHITECTURES=gfx906 \
+      -DSTRATA_BUILD_TESTS=ON -DCMAKE_PREFIX_PATH=/opt/rocm/core-10.1 \
+      -DCMAKE_HIP_COMPILER=/opt/rocm/core-10.1/lib/llvm/bin/clang++
+  exit: 0   (/tmp/noengine-configure.log, 45 lines)
+  verbatim tail:
+    -- Strata: HIP (gfx906 compat) enabled, arch gfx906
+    -- strata tests: ON - cpu, cuda
+    -- Configuring done (3.6s)
+    -- Generating done (0.2s)
+    -- Build files have been written to: /home/kupipi/Documents/git/strata/build-noengine
+
+=== 2. build of the STOCK configuration: FAILS on a TU unrelated to the claim ===
+  $ cmake --build build-noengine --target strata model_family_test -j$(nproc)   # nproc = 24
+  exit: 2   (/tmp/noengine-build.log, 19226 lines)
+  verbatim errors:
+    /home/kupipi/Documents/git/strata/src/core/dflash2.cpp:222:5: error: ‘cudaDeviceGetStreamPriorityRange’ was not declared in this scope; did you mean ‘hipDeviceGetStreamPriorityRange’?
+    /home/kupipi/Documents/git/strata/src/core/dflash2.cpp:223:9: error: ‘cudaStreamCreateWithPriority’ was not declared in this scope; did you mean ‘hipStreamCreateWithPriority’?
+  verbatim build-system tail:
+    gmake[3]: *** [CMakeFiles/strata_engine.dir/build.make:215: CMakeFiles/strata_engine.dir/src/core/dflash2.cpp.o] Error 1
+    gmake[2]: *** [CMakeFiles/Makefile2:2596: CMakeFiles/strata_engine.dir/all] Error 2
+    gmake[1]: *** [CMakeFiles/Makefile2:3429: CMakeFiles/strata.dir/rule] Error 2
+    gmake: *** [Makefile:1448: strata] Error 2
+  cause (pre-existing upstream gap in the gfx906 compat layer, NOT a change we made):
+    src/core/dflash2.cpp takes its '#else' (CUDA-name) branch because the gfx906
+    toolchain does not define STRATA_USE_HIP (only cmake/hip_backend.cmake:98 does,
+    for the wave32 HIP backend), and include/strata/platform/hip_compat/strata_hip.h
+    maps 112 cuda* names but not these two. The compat header's own history is
+    exactly this class of fix (a732a19b6 'hip/gfx906: the tree does not build
+    (q6_k MMQ instance and cudaEventBlockingSync)').
+  Neither file was edited (guard rail: no source change, no patch).
+
+=== 3. the same two names supplied on the compiler command line ===
+  $ cmake -B build-noengine -DCMAKE_CXX_FLAGS="-DcudaDeviceGetStreamPriorityRange=hipDeviceGetStreamPriorityRange -DcudaStreamCreateWithPriority=hipStreamCreateWithPriority"
+  exit: 0   (/tmp/noengine-reconfigure.log)
+  - no repo file changes: 'git status --porcelain' stays empty (artifacts/flip-no-engine.txt);
+    CMakeCache records the flags, the tree does not.
+  - the aliases are the same two mappings the project's own hip_compat header carries for
+    112 other names; they cannot affect the code path under test (model_family /
+    model_family_runs / model_family_not_supported are header-inline in
+    include/strata/artifact/model_family.hpp and the refusal is printed at
+    src/program/generate.cpp:4854-4862; dflash2's stream priority is never reached
+    because the process exits 2 at the refusal).
+  - HIP device objects from step 2 were reused (only the C++ flags changed).
+
+=== 4. build after the reconfigure ===
+  $ cmake --build build-noengine --target strata model_family_test -j$(nproc)
+  exit: 0   (/tmp/noengine-build2.log, 23870 lines — warnings only, no 'error:')
+  verbatim errors: 0
+  verbatim tail:
+    [100%] Built target strata
+    Building CXX object CMakeFiles/model_family_test.dir/tests/core/model_family_test.cpp.o
+    Linking CXX executable model_family_test
+    Built target model_family_test
+    BUILD2 EXIT: 0
+
+=== 5. the configuration's target set (engine absent), from the generated build system ===
+  $ make -C build-noengine help | grep -E "^\\.\\.\\. (strata|strata_deepseek|model_family_test)"
+    ... model_family_test
+    ... strata
+  (no 'strata_deepseek' and no 'strata-deepseek' in the target list; exit of the pipeline above: 0)
+  $ ls build-noengine/*.a
+    build-noengine/libstrata_core.a
+    build-noengine/libstrata_engine.a
+    build-noengine/libstrata_kernels.a
+    build-noengine/libstrata_kernels_cpu.a
+    build-noengine/libstrata_pf_own.a
+    build-noengine/libstrata_prefill.a
+    build-noengine/libstrata_quant.a
+    build-noengine/libstrata_spec.a
+  (no libstrata_deepseek.a — with the engine build, build-deepseek/ has one)

@@ -1207,3 +1207,211 @@ bit-identical to the reference. The DEC-046 decision (teacher-forced gate, same
 5e-3, drift reported) stands; only the quoted margin was wrong, and it was wrong
 in the conservative direction. The same correction applies to
 `DR-HO-STRATA-015-1.md` §2, `HO-STRATA-015.md` §11 and the manifest, which cite it.
+
+## DEC-047 — S5's KL is an absolute ceiling against the exact model, not a ratio to a floor that cannot exist
+
+- **Date:** 2026-11-27
+- **Context:** the family plan (13 §4, S5) gates "teacher-forced KL over 16 steps
+  below the pre-registered bound", and the project's precedent (`tools/qwen35/kl.py`)
+  is *"Strata's KL within 1.5× of the floor"*, where the floor is **llama.cpp CPU
+  vs llama.cpp GPU** — two runs of the *same arithmetic*. DEC-044 established that
+  this engine deliberately does **not** reproduce llama.cpp's CPU arithmetic: it
+  dequantises to f32 and computes exactly, while the Q4_K oracle quantises
+  activations to q8_K. A CPU-vs-GPU floor of the oracle measures accumulation-order
+  noise inside a *different* arithmetic and would make an exact engine fail by
+  construction — the same mistake as the 5e-3 layer gate against the Q4_K dump.
+- **Decision:**
+  1. **Token parity is the gate, against the shipped pack** — 3 prompts × 16
+     greedy tokens vs the Q4_K oracle at pin `78e05298…`, **zero mismatches**
+     (plan A3, DEC-038: the CLI oracle is the authority). The exact-f32 oracle is
+     the **adjudicator** if a token differs, with the per-step top-2 margins
+     recorded; a mismatch is a **finding for the architect**, never an
+     auto-accepted outcome.
+  2. **KL is an absolute, pre-registered ceiling against the exact-f32 model**:
+     mean KL(engine ‖ f32-oracle) ≤ **1e-2 nats** per prompt and no single step
+     > **1e-1**, over the 16 steps on the oracle's token sequence. Basis: per-layer
+     parity is 1.569942e-04 (S4b), so the distributions should be near-identical;
+     the ceilings are the level at which a greedy token could plausibly flip, and
+     they are stated before the run.
+  3. **Two context curves are reported, not gated**: KL(engine ‖ Q4_K oracle) —
+     the shipment difference, expected to be larger by design — and
+     KL(Q4_K ‖ f32) — the quantization gap itself. They explain the numbers; they
+     do not decide the handoff.
+  4. **No floor ratio is claimed.** The plan's "1.5× floor" is superseded here for
+     the same reason DEC-044 superseded the layer reference. The q36 ratio remains
+     the right gate for same-arithmetic comparisons (GPU vs ref), not this one.
+- **Consequences:** S5 can pass on its own terms without an unmeasurable ratio, and
+  a suspiciously tight KL cannot be manufactured by comparing against a lossy
+  reference. If the KL ceiling proves too tight on real data, that is a deviation
+  with the measured values, decided by the architect — not a silent widening.
+- **Affected:** HO-STRATA-016, `planning/strata-engine/13` §4 (S5), DEC-038,
+  DEC-044, DEC-046.
+
+## DEC-048 — What "the family runs" means for DeepSeek, and how the flag is scoped
+
+- **Date:** 2026-11-27
+- **Context:** S5 flips the support claim, and `model_family_runs()` /
+  `--families` are not the same thing in this engine. `--families` prints a
+  **compile-time** list (`generate.cpp:3571-3577`: `qwen4exp qwen35moe` under
+  `STRATA_HAVE_QWEN35`), while `model_family_runs()` is used **only** by
+  `model_family_not_supported()` — the generic engine's refusal. `qwen35moe`
+  demonstrates the pattern: it *runs* (its own engine, dispatched at the top of
+  `main`) while `model_family_runs()` returns **false** for it, so a build without
+  that engine still refuses honestly.
+- **Decision:**
+  1. **The flip is: dispatch, not a lie about the generic engine.** With the
+     deepseek engine compiled, `--native <deepseek>` routes to `src/deepseek`
+     **without** requiring `--parity-run`, and `--families` lists `deepseek`.
+  2. **It is compile-time honest:** in a build where the deepseek engine is not
+     compiled, `--families` does not list it and the named refusal still fires. A
+     build must never advertise a family it cannot run.
+  3. **`model_family_runs()` follows the same rule**: true for `DeepseekMoe`
+     **only when that engine is compiled**. A header constant that is true in every
+     build would make the SYCL/CUDA-only builds claim support they lack.
+  4. `--parity-run` and the teacher-forced diagnostics stay (they are how S4 was
+     evidenced and remain useful for regression); they simply stop being required.
+  5. `--dump-layers` becomes **optional** for normal runs (it is currently
+     mandatory, which is a parity-mode artefact, not a product behaviour).
+- **Consequences:** the support claim is testable in both directions — a build with
+  the engine runs the pack and says so; a build without it refuses by name. The
+  AC set must prove both, not just the happy path.
+- **Affected:** HO-STRATA-016, `src/program/generate.cpp`,
+  `include/strata/artifact/model_family.hpp`, `src/deepseek/**`, `--families`
+  consumers (`strata_control`), DEC-037, DEC-042.
+
+## DEC-049 — Coder seat: provider migration, disclosed substitution for HO-016
+
+- **Date:** 2026-11-27
+- **Context:** mid-S5, `coder-primary` failed to launch:
+  `Model unavailable: opencode-go/kimi-k2.7-code`. The `opencode-go` catalogue no
+  longer lists `kimi-k2.7-code`, `deepseek-v4-pro`, or `gemini-4-argon`; the same
+  models are served by **`alibaba-token-plan`** (`kimi-k2.7-code`,
+  `qwen3.8-flash`, `deepseek-v4-pro-0813`, `deepseek-v4.1-flash-1017`, …), all
+  active. `.opencode/agents/coder-primary.md` was pointed at
+  `alibaba-token-plan/qwen3.8-flash` to keep the work package moving, and the
+  change was left uncommitted.
+- **Finding:** this is a **provider** migration, not a family change, for the seats
+  whose models still exist under the new provider. But the substitution actually
+  used (`qwen3.8-flash`) is **not** the recorded seat: `MODEL_POLICY.md` §3 records
+  `coder-primary` = **kimi** (DEC-022 era). Leaving it undocumented would be a
+  silent model change (DEC-013).
+- **Decision:**
+  1. **HO-016 is completed on `alibaba-token-plan/qwen3.8-flash`** as a
+     **disclosed temporary substitution** — the DEC-036 pattern. R4/R5 still hold:
+     QAQC is `gemini`, the coder is `qwen3.8`.
+  2. It is recorded that `coder-primary` and `coder-secondary` now share a family
+     (`qwen3.8`). R4 constrains only coder vs **QAQC**, so this is permitted, but it
+     is a design drift from §3 and must not become permanent by accident.
+  3. **Preferred closure (before S6):** point `coder-primary` at
+     **`alibaba-token-plan/kimi-k2.7-code`** — the recorded family, available on the
+     new provider — commit the agent file, update `MODEL_POLICY.md` §3 and
+     `workflow/model_policy.json` if the provider id is recorded there, and run
+     `check_model_policy.py --strict`. That closes this note.
+  4. **The architect and QAQC seats are also absent from `opencode-go`'s current
+     listing.** R1 (architect family exclusive) and R5 (no self-review) depend on
+     them continuing to be served (they are, in this session) — if either fails to
+     launch in a future session, it is an **owner/policy escalation**, not something
+     to paper over with a substitute, because a substitute for the auditor or QAQC
+     breaks the independence the whole workflow rests on.
+- **Consequences:** S5's review is valid (QAQC on gemini, auditor on deepseek, coder
+  on qwen3.8 — all distinct), and the drift is on record with a closure step rather
+  than discovered later. The agent-file change is committed with this decision so
+  the tree is clean and the reason travels with it.
+- **Affected:** `.opencode/agents/coder-primary.md`, `workflow/MODEL_POLICY.md` §3
+  (closure), `workflow/model_policy.json`, HO-STRATA-016 (disclosure in its
+  evidence), DEC-006, DEC-013, DEC-036, DEC-039.
+
+## DEC-050 — S5 parks at CODER_DONE: the QAQC seat is unavailable and no substitute is accepted
+
+- **Date:** 2026-11-27
+- **Context:** HO-STRATA-016 reached `CODER_DONE` — token gate **0/48**, the KL
+  ceiling met (gated curve max 5.99e-06 against 1e-2), the flip verified in both
+  builds, bundle PASS (73 checks). Its QAQC review could not start:
+  `Model unavailable: opencode-go/gemini-4-argon` (the provider change described in
+  DEC-049; `opencode-go` no longer lists Gemini Argon, and it is not offered by the
+  provider that replaced the others).
+- **Options put to the owner:** substitute `grok-4.7` (distinct family from both the
+  coder and the auditor — the strongest genuinely independent option),
+  `glm-5.3` (same), `qwen4-max` (permitted by R7 but reviews a qwen coder with
+  another qwen — the proximity R4 exists to avoid), or **wait**.
+- **Decision (owner):** **wait**. No substitution. HO-STRATA-016 stays
+  `CODER_DONE` until the Gemini seat is restored.
+- **Why this is the right call, not merely a delay:** QAQC is the first independent
+  layer and the support claim is the one claim in this project a user can act on.
+  DEC-036 substituted Claude during a *billing* cap that had an end date and a known
+  restoration; this is a **catalogue change with no announced restoration**, so a
+  substitution would become the steady state by default. The owner prefers a
+  correctly staffed gate to a fast one.
+- **State while parked:** everything is committed and reproducible — workflow
+  `wp/strata-016-deepseek-s5` @ `6adab78`, Strata `strata-016-deepseek-s5` @
+  `3c2f89555`, evidence `workflow/evidence/HO-STRATA-016/` (73 checks, 44 hashes,
+  20 pin rows), 12 external logits dumps in `/tmp/opencode/HO-STRATA-016-dumps/`
+  with digests and regeneration commands on record. **Nothing is claimed as
+  verified** — no PASS is recorded, and the support claim is *not* in force
+  (`model_family_runs()` change is in the branch only, unmerged).
+- **Resume:** when `gemini-4-argon` (or an owner-approved equivalent) is available,
+  start QAQC on HO-STRATA-016 at `6adab78` with the brief already prepared, then
+  audit, then signoff and merge. If the Gemini seat is still unavailable at the
+  next session, the question returns to the owner — do not substitute silently.
+- **Affected:** HO-STRATA-016, DEC-036 (precedent), DEC-039, DEC-049,
+  `workflow/STATUS.md`, `workflow/MODEL_POLICY.md` (QAQC seat unchanged).
+
+## DEC-052 — Re-seat the five roles, retire WAIVER-001, and checkpoint usage every iteration
+
+- **Date:** 2026-11-29
+- **Context:** the paid seats ran out of credit and S5 parked (DEC-049/050). The
+  owner selected new models and reinstated automated operation. The handoff-only
+  mode (DEC-051, on the parked `workflow/handoff-only` branch) remains the
+  fallback when the allotment runs out.
+- **Decision:**
+  1. **Architect** `opencode-go/deepseek-v4.1-flash` (family `deepseek`).
+  2. **Auditor** `opencode-go/minimax-m3.1-flash` (family `minimax`); **WAIVER-001
+     is retired** and removed from `workflow/model_policy.json`.
+  3. **QAQC** `opencode-go/glm-5.3-flash` (family `glm`).
+  4. **coder-primary** `alibaba-token-plan/qwen3.8-flash` (family `qwen3.8`,
+     zero marginal cost; the DEC-049 closure).
+  5. **coder-secondary** `opencode-go/qwen3.8-flash#low` (family `qwen3.8`).
+  6. **Usage checkpoint after every iteration** (`workflow/USAGE_CHECKPOINTS.md`,
+     `workflow/tools/usage_checkpoint.py`): baseline before, delta after, owner
+     confirms the allotment before the next step.
+- **Verification (2026-11-29):** all five models are `active` in the catalogue
+  and answered a live one-call probe (exit 0); `check_model_policy.py --strict`
+  returns **PASS** (R1, R2, R4, R6); the five families are distinct except the
+  two coders, which R4 permits.
+- **R3 note:** `minimax-m3.1-flash` is the strongest independent model the owner
+  has on `opencode-go` at this date. If a stronger family is added, re-seat the
+  auditor and record it.
+- **Consequences:** automated is the default again; handoff-only is the fallback;
+  the `workflow/handoff-only` branch is **parked and must not be merged as-is**
+  (it archives the active agents). DEC-051's context paragraph misstated this
+  session's model as a free endpoint; this decision records the actual seat.
+- **Affected:** `.opencode/agents/*.md`, `MODEL_POLICY.md`, `model_policy.json`,
+  `EXECUTION_MODES.md`, `USAGE_CHECKPOINTS.md`, `HO-STRATA-016` (QAQC now runs on
+  `glm-5.3-flash`), `STATUS.md`.
+
+## DEC-053 — QAQC report transcribed by the architect; the audit corrects QAQC ruling #3
+
+- **Date:** 2026-11-29
+- **Context:** the QAQC subagent (`opencode-go/glm-5.3-flash`) completed the
+  HO-STRATA-016 review and issued **PASS**, but hit its 50-step cap before
+  writing the report file. The architect transcribed the report from the session
+  record; the raw outputs are in `/tmp/opencode/qaqc16/`. The audit
+  (`opencode-go/minimax-m3.1-flash`) then found that QAQC ruling #3 ("the
+  `build-hip` refusal fires by name") is **overstated**: the binary predates the
+  family and refuses on the PLE guard. The audit's FAIL on AC-6 supersedes that
+  ruling.
+- **Decision:**
+  1. The transcription is accepted as a **disclosed deviation**: the verdict and
+     rulings are QAQC's, the architect only wrote the file, and the provenance
+     is at the top of the report.
+  2. The QAQC report carries an **audit-correction note**; the audit report is
+     the superseding record for AC-6.
+  3. Future QAQC/auditor runs **write the report file before optional checks**;
+     the step cap is real and a lost report is a lost gate.
+  4. The support claim is **not signed** until the negative direction is proven
+     (RW-1, Option A).
+- **Consequences:** HO-016 is in `REWORK`. The transcription practice is allowed
+  only with provenance, and the raw outputs must be preserved (they currently sit
+  in `/tmp`; copy them into the bundle if they are to outlive the session).
+- **Affected:** HO-STRATA-016, QAQC report, audit report, RW-1,
+  `.opencode/skills/handoff-authoring/SKILL.md` (add "write the report early").

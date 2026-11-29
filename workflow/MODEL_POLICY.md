@@ -1,17 +1,16 @@
 # Model selection policy
 
-**Status:** adopted 2026-11-15 · **all five roles assigned (2026-11-17)**:
-architect `deepseek-v4-pro#max`, auditor `deepseek-v4.1-flash` (**WAIVER-001**),
-QAQC Gemini, coder-primary Kimi, coder-secondary Qwen. The HO-001 QAQC setup
-exception was closed by the Gemini/Argon re-run; the audit accepted it.
-**`check_model_policy.py --strict` exits 0 with `WAIVED`, not `PASS`** — the
-architect and auditor share the `deepseek` family under WAIVER-001. The active
-agent must not be modified while in use; a model change takes effect in the
-next session.
+**Status:** adopted 2026-11-15 · **all five roles assigned (2026-11-29)**:
+architect `deepseek-v4.1-flash`, auditor `minimax-m3.1-flash`, QAQC
+`glm-5.3-flash`, coder-primary `qwen3.8-flash` (alibaba-token-plan),
+coder-secondary `qwen3.8-flash` (opencode-go). **WAIVER-001 is retired**: the
+auditor moved to a different family. `check_model_policy.py --strict` returns
+**PASS**. The active agent must not be modified while in use; a model change
+takes effect in the next session.
 **Enforcement:** `workflow/check_model_policy.py` (`--strict` once all five are
 assigned).
-**Decisions:** `DECISIONS.md` DEC-006 (rules), DEC-009 (temporary auditor
-waiver).
+**Decisions:** `DECISIONS.md` DEC-006 (rules), DEC-009 (waiver, retired),
+DEC-052 (the 2026-11-29 re-seat).
 
 ---
 
@@ -44,19 +43,20 @@ provider’s model; the family rule is what matters.
 
 | Role | Model (`provider/model#variant`) | Exclusive? | Why |
 |---|---|---|---|
-| **Architect** | `opencode-go/deepseek-v4-pro#max` (or the DeepSeek API equivalent) | **yes** | firm choice: DeepSeek; planning/orchestration |
-| **Auditor** | `opencode-go/deepseek-v4.1-flash` — **WAIVED (WAIVER-001)**; target: `opencode-go/gpt-6-luna#max` | **yes** | temporarily DeepSeek (same family as the architect); move to a different family when the APIs are available |
-| **coder-primary** | `opencode-go/kimi-k2.7-code` | no | code-tuned; implementation |
+| **Architect** | `opencode-go/deepseek-v4.1-flash` | **yes** | planning/orchestration; DeepSeek family exclusive |
+| **Auditor** | `opencode-go/minimax-m3.1-flash` | **yes** | independent family; owner-selected 2026-11-29 (R3) |
+| **coder-primary** | `alibaba-token-plan/qwen3.8-flash` | no | code-tuned; token-plan seat (DEC-049 closure) |
 | **coder-secondary** | `opencode-go/qwen3.8-flash#low` | no | cheap/fast; low-priority work |
-| **QAQC** | `opencode-go/gemini-4-argon#high` | no | strong reviewer; different family from both coders |
+| **QAQC** | `opencode-go/glm-5.3-flash` | no | reviewer; different family from both coders |
 
-**Status: APPLIED (2026-11-17).** Every role has an explicit `model` in its
-agent file: architect `opencode-go/deepseek-v4-pro#max` (DEC-022), auditor
-`opencode-go/deepseek-v4.1-flash` (WAIVER-001), coder-primary
-`opencode-go/kimi-k2.7-code`, coder-secondary `opencode-go/qwen3.8-flash#low`,
-QAQC `opencode-go/gemini-4-argon#high`. `check_model_policy.py` reports no
-`PENDING` roles and `WAIVED` for the auditor/architect family; `--strict` exits
-0 with `RESULT: WAIVED`.
+**Status: APPLIED (2026-11-29).** Every role has an explicit `model` in its
+agent file: architect `opencode-go/deepseek-v4.1-flash`, auditor
+`opencode-go/minimax-m3.1-flash`, coder-primary
+`alibaba-token-plan/qwen3.8-flash`, coder-secondary
+`opencode-go/qwen3.8-flash#low`, QAQC `opencode-go/glm-5.3-flash`.
+`check_model_policy.py --strict` reports **PASS** (no waiver): the five families
+are `deepseek`, `qwen3.8`, `qwen3.8`, `glm`, `minimax`. Both coders may share a
+family (R4 only requires QAQC to differ from the coder).
 
 ### Drafting rule (DEC-023)
 
@@ -90,7 +90,12 @@ Coder (Kimi/Qwen) -> QAQC (Gemini) -> Auditor (temporarily DeepSeek; target GPT-
   temporary auditor it is also the stronger check on the auditor.
 - The owner remains the last check on the architect.
 
-### WAIVER-001 — auditor on DeepSeek V4.1 Flash (temporary)
+### WAIVER-001 — auditor on DeepSeek V4.1 Flash (RETIRED 2026-11-29)
+
+> **Retired 2026-11-29 (DEC-052).** The auditor moved to
+> `opencode-go/minimax-m3.1-flash`, a different family from the architect's
+> `deepseek`. WAIVER-001 is removed from `workflow/model_policy.json`; the check
+> now returns `PASS`. This section is kept for the record.
 
 - **Approved:** owner, 2026-11-15.
 - **Violation:** R2/R5 — the auditor shares the **DeepSeek** family with the
@@ -152,15 +157,13 @@ mode with unassigned roles.
 
 ## 6. Current state
 
-- **Auditor:** `opencode-go/deepseek-v4.1-flash` — applied, WAIVED (WAIVER-001).
-- **QAQC:** `opencode-go/gemini-4-argon#high` — applied; the HO-001 re-run passed
-  on Argon, closing the setup exception.
-- **coder-primary:** `opencode-go/kimi-k2.7-code` — applied.
+- **Architect:** `opencode-go/deepseek-v4.1-flash` — applied 2026-11-29 (DEC-052).
+- **Auditor:** `opencode-go/minimax-m3.1-flash` — applied 2026-11-29;
+  WAIVER-001 retired.
+- **QAQC:** `opencode-go/glm-5.3-flash` — applied 2026-11-29.
+- **coder-primary:** `alibaba-token-plan/qwen3.8-flash` — applied (DEC-049).
 - **coder-secondary:** `opencode-go/qwen3.8-flash#low` — applied.
-- **Architect:** pending — the active session model is DeepSeek; set an explicit
-  model in a new session.
-- `check_model_policy.py` reports `PENDING` for the architect; `--strict` exits
-  2. QAQC/coders/auditor are distinct; the architect/auditor same family is
-  `WAIVED` when the architect is set.
-- Closure of WAIVER-001: move the auditor to a different family, rerun the
-  check, remove the waiver, record the change.
+- `check_model_policy.py --strict` → **PASS** (R1, R2, R4, R6).
+- **R3 note:** the auditor is the strongest reasoning model the owner has
+  available on `opencode-go` (`minimax-m3.1-flash`). R3 is a human decision; if
+  a stronger independent model is added, re-seat the auditor and record it.

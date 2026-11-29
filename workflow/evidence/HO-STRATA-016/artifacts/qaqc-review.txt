@@ -1,0 +1,1026 @@
+# qaqc-review.txt — QAQC session raw outputs, preserved (audit R-3, DEC-053)
+# session ses_dd771ac65ffeZIBW3qMDHxsZ4D · model opencode-go/glm-5.3-flash · 2026-11-29
+# The QAQC report workflow/reports/qaqc/HO-STRATA-016-qaqc.md was transcribed by the architect
+# after the agent hit its 50-step cap; these are the raw outputs behind it.
+# The 12 *.bin full-logits dumps are not copied (78 MB); their digests are below and they are
+# byte-identical to the pinned external dumps (hashes-notes.txt, /tmp/opencode/HO-STRATA-016-dumps/).
+
+## full-logits dumps (sha256)
+a5f06c6afb3394253b64caa75101d68d74e777f2ea7009cfab19b79727406518  engine_p1_logits_full.bin
+a5f06c6afb3394253b64caa75101d68d74e777f2ea7009cfab19b79727406518  engine_p1_run2_logits_full.bin
+e9a9352c64b679092ae60904230d0211e4ac4db2f024b43045fc2f0964759f45  engine_p2_logits_full.bin
+e9a9352c64b679092ae60904230d0211e4ac4db2f024b43045fc2f0964759f45  engine_p2_run2_logits_full.bin
+341c5157924e3fc96aacf562bd9faeb9918f1ce779eb58b21a3681f1143663f3  engine_p3_logits_full.bin
+341c5157924e3fc96aacf562bd9faeb9918f1ce779eb58b21a3681f1143663f3  engine_p3_run2_logits_full.bin
+3bd6f724209527c01240da6e8d61dbea7e8abc7e9bc1e8144a9153026d9371d0  f32_p1_logits_full.bin
+64e0904724898bd43a1227a14fde9ffc7b85b3308c7d881b2e75b18def3602f8  f32_p2_logits_full.bin
+127e781ca0d3d699a3b018ab08fcdbc8872c8ed510d55579921b16a4ed79f883  f32_p3_logits_full.bin
+d7093c663fc67a51b7ff92cf6f8fd3ab8d8f5d7adf957f0bfc15f982d6eb8398  q4k_p1_logits_full.bin
+119a619f23632120e683cc6bf79ab9c816ed9afaa4e4c68bdcb0d2bb28ac71c5  q4k_p2_logits_full.bin
+12b38fddbbe8eecf64097eeb69044ab7ec206d477d362f103c2a1192ab8cc3eb  q4k_p3_logits_full.bin
+
+===== check_bundle.txt =====
+PASS B1-structure manifest.md exists
+PASS B1-structure hashes.txt exists
+PASS B1-structure commands.log exists
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/ac1-build.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/ac7-nodump.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/check_bundle.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/determinism.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/flip.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/gguf_geometry_test.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/kl_summary.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/margins.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/model_family_test.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/patch-stat.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/qwen_regression.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/runs/engine_p1_nodump_tokens.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/runs/engine_p1_run2_tokens.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/runs/engine_p1_tokens.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/runs/engine_p2_run2_tokens.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/runs/engine_p2_tokens.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/runs/engine_p3_run2_tokens.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/runs/engine_p3_tokens.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/runs/f32_p1_tokens.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/runs/f32_p2_tokens.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/runs/f32_p3_tokens.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/runs/kl_p1.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/runs/kl_p2.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/runs/kl_p3.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/runs/q4k_p1_tokens.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/runs/q4k_p2_tokens.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/runs/q4k_p3_tokens.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/token_parity.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/verdict-consistency.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/commands.log
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/hashes-notes.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/manifest.md
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/patches/0004-s5-tokens.patch
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/patches/apply-check.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/scripts/compute_kl.py
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/scripts/oracle_s5.cpp
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/scripts/top2_margin.py
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/scripts/verdict_check.py
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/test-output.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-010/artifacts/runs/run1.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-010/artifacts/tokenizer_parity_table.md
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-014/artifacts/runs/deepseek_f32_p1_4_layers.bin
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-014/scripts/oracle_nodes.cpp
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-007/artifacts/generated-token-ids.txt
+PASS B3-hash-coverage all files listed
+PASS B4-tracked all files tracked
+PASS B4-tracked git status clean
+PASS B5-not-ignored no bundle file ignored
+PASS B6-pins pin ok: 69fff7f2186eb1e47916fb4c1d2c6dcf0351155c:workflow/evidence/HO-STRATA-016/scripts/oracle_s5.cpp
+PASS B6-pins pin ok: 69fff7f2186eb1e47916fb4c1d2c6dcf0351155c:workflow/evidence/HO-STRATA-016/scripts/compute_kl.py
+PASS B6-pins pin ok: 69fff7f2186eb1e47916fb4c1d2c6dcf0351155c:workflow/evidence/HO-STRATA-016/scripts/top2_margin.py
+PASS B6-pins pin ok: 69fff7f2186eb1e47916fb4c1d2c6dcf0351155c:workflow/evidence/HO-STRATA-016/scripts/verdict_check.py
+PASS B6-pins pin ok: 69fff7f2186eb1e47916fb4c1d2c6dcf0351155c:workflow/evidence/HO-STRATA-016/patches/0004-s5-tokens.patch
+PASS B6-pins pin ok: 69fff7f2186eb1e47916fb4c1d2c6dcf0351155c:workflow/evidence/HO-STRATA-016/commands.log
+PASS B6-pins pin ok: 69fff7f2186eb1e47916fb4c1d2c6dcf0351155c:workflow/tools/check_bundle.py
+PASS B6-pins pin ok: 3c2f89555ad5723e4ecfa8e1995fc8921d93b556:src/deepseek/ds_engine.cu
+PASS B6-pins pin ok: 59c83e2e8b5b24903dd087924f7bd47dcc297817:CMakeLists.txt
+PASS B6-pins pin ok: 59c83e2e8b5b24903dd087924f7bd47dcc297817:include/strata/artifact/model_family.hpp
+PASS B6-pins pin ok: 59c83e2e8b5b24903dd087924f7bd47dcc297817:src/program/generate.cpp
+PASS B6-pins pin ok: 59c83e2e8b5b24903dd087924f7bd47dcc297817:tests/core/model_family_test.cpp
+PASS B6-pins pin ok: e2e7e1b347b4ac39cf51e7bf3eecaaf771a933f4:src/deepseek/ds_f32_matvec.cu
+PASS B6-pins pin ok: e2e7e1b347b4ac39cf51e7bf3eecaaf771a933f4:src/deepseek/ds_f32_matvec.cuh
+PASS B6-pins pin ok: e2e7e1b347b4ac39cf51e7bf3eecaaf771a933f4:src/deepseek/ds_kernels.cu
+PASS B6-pins pin ok: e2e7e1b347b4ac39cf51e7bf3eecaaf771a933f4:src/deepseek/ds_kernels.cuh
+PASS B6-pins pin ok: 3c2f89555ad5723e4ecfa8e1995fc8921d93b556:src/deepseek/ds_f32_matvec.cu
+PASS B6-pins pin ok: 3c2f89555ad5723e4ecfa8e1995fc8921d93b556:src/deepseek/ds_f32_matvec.cuh
+PASS B6-pins pin ok: 3c2f89555ad5723e4ecfa8e1995fc8921d93b556:src/deepseek/ds_kernels.cu
+PASS B6-pins pin ok: 3c2f89555ad5723e4ecfa8e1995fc8921d93b556:src/deepseek/ds_kernels.cuh
+PASS B7-secrets no credential-shaped strings
+PASS B8-read-only git status unchanged
+RESULT: PASS (73 checks, 0 warnings)
+
+===== engine_p1_ids.txt =====
+8913 13 185 40619 317 254 6077 280 7239 13 185 40619 317 254 6077 280
+
+===== engine_p1_nodump.txt =====
+strata-deepseek: geometry assertions:
+  n_layers: 28 (want 28) ok
+  n_embd: 2048 (want 2048) ok
+  n_head: 16 (want 16) ok
+  n_head_kv: 16 (want 16) ok
+  n_expert: 64 (want 64) ok
+  n_expert_used: 6 (want 6) ok
+  n_expert_shared: 2 (want 2) ok
+  n_ff: 1408 (want 1408) ok
+  n_dense_first_blocks: 1 (want 1) ok
+  rope_freq_base*1e6: 10000000000 (want 10000000000) ok
+  rms_eps*1e9: 1000 (want 1000) ok
+strata-deepseek: device memory after model load + buffer alloc: used=13648474112 bytes (12.711 GiB), total=49359982592 bytes (45.970 GiB)
+strata-deepseek: dequant spot-check:
+  blk.0.ffn_gate.weight (type 12): max abs diff vs direct dequant = 0.000000e+00
+  blk.1.ffn_down_shexp.weight (type 14): max abs diff vs direct dequant = 0.000000e+00
+  blk.0.ffn_down.weight (type 8): max abs diff vs direct dequant = 0.000000e+00
+  blk.10.ffn_down_exps.weight (type 6): max abs diff vs direct dequant = 0.000000e+00
+strata-deepseek: block-0 input assertion: 21 positions, residual vs direct token_embd row dequant (type 12): max abs diff 0.000000e+00 ok
+gen: 8913 13 185 40619 317 254 6077 280 7239 13 185 40619 317 254 6077 280
+
+===== engine_p1_run2_transcript.txt =====
+strata-deepseek: geometry assertions:
+  n_layers: 28 (want 28) ok
+  n_embd: 2048 (want 2048) ok
+  n_head: 16 (want 16) ok
+  n_head_kv: 16 (want 16) ok
+  n_expert: 64 (want 64) ok
+  n_expert_used: 6 (want 6) ok
+  n_expert_shared: 2 (want 2) ok
+  n_ff: 1408 (want 1408) ok
+  n_dense_first_blocks: 1 (want 1) ok
+  rope_freq_base*1e6: 10000000000 (want 10000000000) ok
+  rms_eps*1e9: 1000 (want 1000) ok
+strata-deepseek: device memory after model load + buffer alloc: used=13648474112 bytes (12.711 GiB), total=49359982592 bytes (45.970 GiB)
+strata-deepseek: dequant spot-check:
+  blk.0.ffn_gate.weight (type 12): max abs diff vs direct dequant = 0.000000e+00
+  blk.1.ffn_down_shexp.weight (type 14): max abs diff vs direct dequant = 0.000000e+00
+  blk.0.ffn_down.weight (type 8): max abs diff vs direct dequant = 0.000000e+00
+  blk.10.ffn_down_exps.weight (type 6): max abs diff vs direct dequant = 0.000000e+00
+logits_full shape: [16][102400]  file: /tmp/opencode/qaqc16/engine_p1_run2_logits_full.bin
+logits_full layout: [step][vocab_index] f32, vocab_size=102400
+strata-deepseek: block-0 input assertion: 21 positions, residual vs direct token_embd row dequant (type 12): max abs diff 0.000000e+00 ok
+gen: 8913 13 185 40619 317 254 6077 280 7239 13 185 40619 317 254 6077 280
+
+===== engine_p1_transcript.txt =====
+strata-deepseek: geometry assertions:
+  n_layers: 28 (want 28) ok
+  n_embd: 2048 (want 2048) ok
+  n_head: 16 (want 16) ok
+  n_head_kv: 16 (want 16) ok
+  n_expert: 64 (want 64) ok
+  n_expert_used: 6 (want 6) ok
+  n_expert_shared: 2 (want 2) ok
+  n_ff: 1408 (want 1408) ok
+  n_dense_first_blocks: 1 (want 1) ok
+  rope_freq_base*1e6: 10000000000 (want 10000000000) ok
+  rms_eps*1e9: 1000 (want 1000) ok
+strata-deepseek: device memory after model load + buffer alloc: used=13648474112 bytes (12.711 GiB), total=49359982592 bytes (45.970 GiB)
+strata-deepseek: dequant spot-check:
+  blk.0.ffn_gate.weight (type 12): max abs diff vs direct dequant = 0.000000e+00
+  blk.1.ffn_down_shexp.weight (type 14): max abs diff vs direct dequant = 0.000000e+00
+  blk.0.ffn_down.weight (type 8): max abs diff vs direct dequant = 0.000000e+00
+  blk.10.ffn_down_exps.weight (type 6): max abs diff vs direct dequant = 0.000000e+00
+logits_full shape: [16][102400]  file: /tmp/opencode/qaqc16/engine_p1_logits_full.bin
+logits_full layout: [step][vocab_index] f32, vocab_size=102400
+strata-deepseek: block-0 input assertion: 21 positions, residual vs direct token_embd row dequant (type 12): max abs diff 0.000000e+00 ok
+gen: 8913 13 185 40619 317 254 6077 280 7239 13 185 40619 317 254 6077 280
+
+===== engine_p2_ids.txt =====
+245 919 270 185 185 185 1558 1097 7 64 11 270 1780 185 300 972
+
+===== engine_p2_run2_transcript.txt =====
+strata-deepseek: geometry assertions:
+  n_layers: 28 (want 28) ok
+  n_embd: 2048 (want 2048) ok
+  n_head: 16 (want 16) ok
+  n_head_kv: 16 (want 16) ok
+  n_expert: 64 (want 64) ok
+  n_expert_used: 6 (want 6) ok
+  n_expert_shared: 2 (want 2) ok
+  n_ff: 1408 (want 1408) ok
+  n_dense_first_blocks: 1 (want 1) ok
+  rope_freq_base*1e6: 10000000000 (want 10000000000) ok
+  rms_eps*1e9: 1000 (want 1000) ok
+strata-deepseek: device memory after model load + buffer alloc: used=13648474112 bytes (12.711 GiB), total=49359982592 bytes (45.970 GiB)
+strata-deepseek: dequant spot-check:
+  blk.0.ffn_gate.weight (type 12): max abs diff vs direct dequant = 0.000000e+00
+  blk.1.ffn_down_shexp.weight (type 14): max abs diff vs direct dequant = 0.000000e+00
+  blk.0.ffn_down.weight (type 8): max abs diff vs direct dequant = 0.000000e+00
+  blk.10.ffn_down_exps.weight (type 6): max abs diff vs direct dequant = 0.000000e+00
+logits_full shape: [16][102400]  file: /tmp/opencode/qaqc16/engine_p2_run2_logits_full.bin
+logits_full layout: [step][vocab_index] f32, vocab_size=102400
+strata-deepseek: block-0 input assertion: 26 positions, residual vs direct token_embd row dequant (type 12): max abs diff 0.000000e+00 ok
+gen: 245 919 270 185 185 185 1558 1097 7 64 11 270 1780 185 300 972
+
+===== engine_p2_transcript.txt =====
+strata-deepseek: geometry assertions:
+  n_layers: 28 (want 28) ok
+  n_embd: 2048 (want 2048) ok
+  n_head: 16 (want 16) ok
+  n_head_kv: 16 (want 16) ok
+  n_expert: 64 (want 64) ok
+  n_expert_used: 6 (want 6) ok
+  n_expert_shared: 2 (want 2) ok
+  n_ff: 1408 (want 1408) ok
+  n_dense_first_blocks: 1 (want 1) ok
+  rope_freq_base*1e6: 10000000000 (want 10000000000) ok
+  rms_eps*1e9: 1000 (want 1000) ok
+strata-deepseek: device memory after model load + buffer alloc: used=13648474112 bytes (12.711 GiB), total=49359982592 bytes (45.970 GiB)
+strata-deepseek: dequant spot-check:
+  blk.0.ffn_gate.weight (type 12): max abs diff vs direct dequant = 0.000000e+00
+  blk.1.ffn_down_shexp.weight (type 14): max abs diff vs direct dequant = 0.000000e+00
+  blk.0.ffn_down.weight (type 8): max abs diff vs direct dequant = 0.000000e+00
+  blk.10.ffn_down_exps.weight (type 6): max abs diff vs direct dequant = 0.000000e+00
+logits_full shape: [16][102400]  file: /tmp/opencode/qaqc16/engine_p2_logits_full.bin
+logits_full layout: [step][vocab_index] f32, vocab_size=102400
+strata-deepseek: block-0 input assertion: 26 positions, residual vs direct token_embd row dequant (type 12): max abs diff 0.000000e+00 ok
+gen: 245 919 270 185 185 185 1558 1097 7 64 11 270 1780 185 300 972
+
+===== engine_p3_ids.txt =====
+3074 11 5501 11 285 10421 13 185 549 6663 8247 418 254 8247 344 2977
+
+===== engine_p3_run2_transcript.txt =====
+strata-deepseek: geometry assertions:
+  n_layers: 28 (want 28) ok
+  n_embd: 2048 (want 2048) ok
+  n_head: 16 (want 16) ok
+  n_head_kv: 16 (want 16) ok
+  n_expert: 64 (want 64) ok
+  n_expert_used: 6 (want 6) ok
+  n_expert_shared: 2 (want 2) ok
+  n_ff: 1408 (want 1408) ok
+  n_dense_first_blocks: 1 (want 1) ok
+  rope_freq_base*1e6: 10000000000 (want 10000000000) ok
+  rms_eps*1e9: 1000 (want 1000) ok
+strata-deepseek: device memory after model load + buffer alloc: used=13648474112 bytes (12.711 GiB), total=49359982592 bytes (45.970 GiB)
+strata-deepseek: dequant spot-check:
+  blk.0.ffn_gate.weight (type 12): max abs diff vs direct dequant = 0.000000e+00
+  blk.1.ffn_down_shexp.weight (type 14): max abs diff vs direct dequant = 0.000000e+00
+  blk.0.ffn_down.weight (type 8): max abs diff vs direct dequant = 0.000000e+00
+  blk.10.ffn_down_exps.weight (type 6): max abs diff vs direct dequant = 0.000000e+00
+logits_full shape: [16][102400]  file: /tmp/opencode/qaqc16/engine_p3_run2_logits_full.bin
+logits_full layout: [step][vocab_index] f32, vocab_size=102400
+strata-deepseek: block-0 input assertion: 20 positions, residual vs direct token_embd row dequant (type 12): max abs diff 0.000000e+00 ok
+gen: 3074 11 5501 11 285 10421 13 185 549 6663 8247 418 254 8247 344 2977
+
+===== engine_p3_transcript.txt =====
+strata-deepseek: geometry assertions:
+  n_layers: 28 (want 28) ok
+  n_embd: 2048 (want 2048) ok
+  n_head: 16 (want 16) ok
+  n_head_kv: 16 (want 16) ok
+  n_expert: 64 (want 64) ok
+  n_expert_used: 6 (want 6) ok
+  n_expert_shared: 2 (want 2) ok
+  n_ff: 1408 (want 1408) ok
+  n_dense_first_blocks: 1 (want 1) ok
+  rope_freq_base*1e6: 10000000000 (want 10000000000) ok
+  rms_eps*1e9: 1000 (want 1000) ok
+strata-deepseek: device memory after model load + buffer alloc: used=13648474112 bytes (12.711 GiB), total=49359982592 bytes (45.970 GiB)
+strata-deepseek: dequant spot-check:
+  blk.0.ffn_gate.weight (type 12): max abs diff vs direct dequant = 0.000000e+00
+  blk.1.ffn_down_shexp.weight (type 14): max abs diff vs direct dequant = 0.000000e+00
+  blk.0.ffn_down.weight (type 8): max abs diff vs direct dequant = 0.000000e+00
+  blk.10.ffn_down_exps.weight (type 6): max abs diff vs direct dequant = 0.000000e+00
+logits_full shape: [16][102400]  file: /tmp/opencode/qaqc16/engine_p3_logits_full.bin
+logits_full layout: [step][vocab_index] f32, vocab_size=102400
+strata-deepseek: block-0 input assertion: 20 positions, residual vs direct token_embd row dequant (type 12): max abs diff 0.000000e+00 ok
+gen: 3074 11 5501 11 285 10421 13 185 549 6663 8247 418 254 8247 344 2977
+
+===== f32_p1_tokens.txt =====
+gen: 8913 13 185 40619 317 254 6077 280 7239 13 185 40619 317 254 6077 280
+wall_s: 3.301
+logits_full shape: [16][102400]  file: /tmp/opencode/qaqc16/f32_p1_logits_full.bin
+logits_full layout: [step][vocab_index] f32, vocab_size=102400
+
+===== f32_p2_tokens.txt =====
+gen: 245 919 270 185 185 185 1558 1097 7 64 11 270 1780 185 300 972
+wall_s: 3.275
+logits_full shape: [16][102400]  file: /tmp/opencode/qaqc16/f32_p2_logits_full.bin
+logits_full layout: [step][vocab_index] f32, vocab_size=102400
+
+===== f32_p3_tokens.txt =====
+gen: 3074 11 5501 11 285 10421 13 185 549 6663 8247 418 254 8247 344 2977
+wall_s: 3.144
+logits_full shape: [16][102400]  file: /tmp/opencode/qaqc16/f32_p3_logits_full.bin
+logits_full layout: [step][vocab_index] f32, vocab_size=102400
+
+===== flip_native.txt =====
+strata-deepseek: geometry assertions:
+  n_layers: 28 (want 28) ok
+  n_embd: 2048 (want 2048) ok
+  n_head: 16 (want 16) ok
+  n_head_kv: 16 (want 16) ok
+  n_expert: 64 (want 64) ok
+  n_expert_used: 6 (want 6) ok
+  n_expert_shared: 2 (want 2) ok
+  n_ff: 1408 (want 1408) ok
+  n_dense_first_blocks: 1 (want 1) ok
+  rope_freq_base*1e6: 10000000000 (want 10000000000) ok
+  rms_eps*1e9: 1000 (want 1000) ok
+strata-deepseek: device memory after model load + buffer alloc: used=13648474112 bytes (12.711 GiB), total=49359982592 bytes (45.970 GiB)
+strata-deepseek: dequant spot-check:
+  blk.0.ffn_gate.weight (type 12): max abs diff vs direct dequant = 0.000000e+00
+  blk.1.ffn_down_shexp.weight (type 14): max abs diff vs direct dequant = 0.000000e+00
+  blk.0.ffn_down.weight (type 8): max abs diff vs direct dequant = 0.000000e+00
+  blk.10.ffn_down_exps.weight (type 6): max abs diff vs direct dequant = 0.000000e+00
+strata-deepseek: block-0 input assertion: 21 positions, residual vs direct token_embd row dequant (type 12): max abs diff 0.000000e+00 ok
+gen: 8913 13 185 40619 317 254 6077 280 7239 13 185 40619 317 254 6077 280
+
+===== flip_refusal.txt =====
+strata generate: --native requires --ple-gguf (the PLE key is native too), and no shard of the model holds per_layer_token_embd.weight
+
+===== flip_refusal_model.txt =====
+unknown argument: --model
+strata generate --pack DIR --tokens "1,2,3" [options]
+
+  --pack DIR           the pack directory (default pack/full)
+  --tokens LIST        the prompt as comma-separated token IDS (required)
+  --tokens-file PATH   pretokenized prompt, commas or whitespace (alternative to --tokens)
+  --gpu LIST           run on these GPUs, comma-separated nvidia-smi/PCI indices (default: every
+                       visible one); sets CUDA_VISIBLE_DEVICES/CUDA_DEVICE_ORDER inside the engine,
+                       so a caller never has to export environment variables
+  --ple-gguf PATH      required PLE table (original second GGUF shard); with --native, the model's
+                       shard that holds per_layer_token_embd.weight when not given
+  --no-ple             explicit diagnostic ablation of the PLE layer
+  --ple-io direct|mmap|ram  n-gram table reads (plan v0.3 P2). direct (default): unbuffered SSD
+                       reads, the table never enters RAM or the file cache; mmap: A/B arm;
+                       ram: the whole table locked in RAM at start (VirtualLock on Windows,
+                       mlock elsewhere), so no SSD read sits on the prompt or token path
+  --ple-row-cache N    bounded cache of fetched rows, 90 B each (default 1048576; 0 = off)
+  --ple-inflight N     outstanding SSD reads (default 256)
+  --ple-delay-us U     fault injection: each row read completes no earlier than U us
+  --ple-sync-submit    A/B arm: submit table reads on the token thread (default: an I/O thread)
+  --kv fp16|int8       KV storage (plan v0.3 P7): int8 codes + fp16 scale per 64 values, half the
+                       VRAM; default fp16 until gate G-C accepts int8
+  --kv q4_0            4-bit K/V after a Hadamard rotation (PR #21): half of int8's memory,
+                       slightly lower precision (see bench/results/2026-09-27-kv-q4)
+  --kv k8v4            hybrid: INT8 K (exact attention scores) + rotated Q4_0 V, 816 B/cell
+                       (vs int8's 1,056); streams with --kv-resident too
+  --kv-resident N      KV streaming: keep N cells of each QSA layer in VRAM (min 20480) and the
+                       whole K/V in pinned RAM; the freed VRAM goes to expert slots. 0 (default):
+                       all of it in VRAM. A context of N cells or fewer is not streamed
+  --kv-grow            the K/V takes VRAM only for the cells the requests reach and the expert
+                       cache holds the rest, giving slots back as the context grows (one GPU, with
+                       --expert-profile; STRATA_KV_GROW=1/0 also). Default: the whole --max-context
+                       allocated at start
+  --stream-token       enqueue token work on the session stream (experimental)
+  --check-logits       copy and check all logits in the stream-token path
+  --gr-fp32-activations  experimental CUDA-oracle GR activation precision
+  --gr-native-mmvf      experimental pinned GR norm/projections; implies FP32 activations
+  --native-bf16         experimental CUDA-oracle SSM/router/indexer BF16 projections
+  --native-bf16-extra   experimental CUDA-oracle PLE/shared gate BF16 projections
+  --native-ple-key      experimental native PLE key; requires --native-dense-gguf
+  --native-moe-combine  experimental pinned CUDA routed/shared combination
+  --native-gdn          experimental pinned CUDA GDN norms/gates/recurrence
+  --native-flash-attn-short  diagnostic pinned vector attention; --max-context <=256
+  --native-qsa-indexer  experimental pinned indexer key cache and pooling
+  --native-qsa          experimental pinned QSA normalization and output gate
+  --native-rope         experimental pinned text-only CUDA rotary arithmetic
+  --native-ple-postops  experimental pinned PLE postprojection arithmetic
+  --native-router       experimental pinned CUDA 512-expert top-10 routing
+  --cpu-oracle-q8-0     experimental pinned CPU expert quantization and dot reduction
+  --native SHARD1      every full-context native path at once (plan v0.3 P1): stream-token,
+                       GR MMVF, BF16, head, dense + PLE key, MoE combine, GDN, router, QSA,
+                       indexer, RoPE, PLE postops, and the CPU q8_0 contract unless the
+                       expert cache is on. Individual --native-* flags stay for A/B.
+  --native-head-gguf PATH  native Q5_K head from model shard 1; requires --stream-token
+  --embd-gguf PATH     the token embedding from this GGUF instead of --native's (tools/embd_bf16_pack.py:
+                       BF16 as the checkpoint ships it; mapped host memory, no VRAM)
+  --native-dense-gguf PATH native GDN/QSA/shared projections; repeat for each source model shard
+  --expert-cache-cpu-order  experimental GPU expert reduction matching CPU order
+  --max-new N          tokens to generate (default 16)
+  --max-context N      KV/state capacity (default 4096)
+  --rope-scaling T     extend the context past the trained one: none, linear
+                       (position interpolation) or yarn - llama.cpp's types and names.
+                       Default: the model file's rope keys, else none. Fixed at startup:
+                       K in the cache is post-RoPE, so one run one scaling
+  --rope-scale F       the extension factor for linear/yarn (default: the model file's
+                       factor, else 1 = off)
+  --rope-freq-base N   the raw ggml knobs: the frequency base (0 = the model's 1e7) and
+  --rope-freq-scale F  the angle shrink (0 = 1/--rope-scale)
+  --yarn-orig-ctx N    the trained context the correction targets (0 = 262144)
+  --yarn-ext-factor F --yarn-attn-factor F --yarn-beta-fast F --yarn-beta-slow F
+                       YaRN's knobs; defaults: -1 (auto: 1 for yarn), 1, 32, 1
+  --greedy             argmax (the default)
+  --seed S             enable sampling with this Philox seed
+  --top-k N --top-p F --temperature F
+  --dump-logits PATH   write one line of raw logits per position
+  --logits-stride N    store every Nth row plus final input (default 1); N>1 requires --max-new 1
+  --dump-residual PATH write the final R (hc x n_embd, f32) for head bisection
+  --dump-layers PATH   write R after EVERY layer, per position: the C1 bisection ladder
+  --dump-halves PATH   write both halves' block_out and inject per layer: the half bisection
+  --dump-routing PATH  write the routed expert ids and weights per layer per position (P0.S8)
+  --no-capture         run the layers directly instead of replaying graphs
+  --shared-late        A/B: shared expert after the CPU pool (default: overlapped with it)
+  --keep-canonical     A/B: also load canonical copies of natively served tensors (more VRAM)
+  --vision             --serve takes images too (GENI requests; embeddings from strata-vision)
+  --prompt-cache N     --serve: keep N conversation checkpoints between requests (default 6, ~118 MB
+                       of RAM each; 0 = read every prompt from the start)
+  --conversation-cache-mib N  --serve: RAM budget for parked conversations (default: sized from the free RAM, up to 8192; 0 = off)
+  --conversation-cache-slots N  --serve: at most N parked conversations (default 4)
+  --conversation-cache-min-free-mib N  --serve: RAM floor (under MemAvailable, the cgroup limits and
+                       --memory-limit-mib) when parking, saving or restoring a session (default 2560)
+  --memory-limit-mib N  --serve: the total RAM (MiB) this engine's container or cgroup may use, when
+                       the container cannot see its real limit (also STRATA_MEMORY_LIMIT_MIB; the flag
+                       wins; 0 = none). Parking and session save/restore keep their floor under it
+  --conversation-cache-min-tokens N  --serve: park only conversations of at least N tokens, so
+                       short side requests do not take the slots a long one needs (default 0 = park any)
+  --conversation-cache-park-gain N  --serve: park only after the conversation advanced N tokens past
+                       the copy it would supersede, so a turn that grew by a few hundred tokens does not
+                       write a whole snapshot that the next turn drops (default 0 = park every turn)
+  --session-min-free-mib N  --serve: disk space a SAVE must leave free (default 4096; 0 = no check)
+  --session-save-reclaim  --serve: reclaim unpinned host caches if SAVE needs RAM (opt-in)
+  --vram-elastic       --serve (#533, opt-in, NVIDIA): the expert cache in segments (--vram-segment-mib,
+                       default 512), so the command `VRAM <reserve_mib>` (the server's POST /v1/vram) can
+                       give VRAM back to other programs between requests and take it back later
+  --batch N / --slots N  --serve (opt-in): up to N requests decode together in batch slots (2..8
+                       normally; --batch-mtp waves more through eight-row windows),
+                       each slot with its own session (VRAM like the main one); docs/BATCHING.md
+  --batch-mtp          --batch (opt-in, needs --mtp and --spec): each slot also verifies one MTP proposal per
+                       window (STRATA_BATCH_MTP=1 does the same); works on one GPU and on a layer split (the
+                       slot drafters sit on the last stage's GPU; not with --batch-groups); needs VRAM per slot
+  --batch-groups G     --batch with a layer split: the slots in G groups pipelined through the GPUs
+  --pipeline-windows N --serve with a layer split on two GPUs (on by default for 2+ stages on AMD gfx12;
+                       STRATA_PIPELINE_AUTO=0 or N=0 turns it off): one conversation's verify windows
+                       with the GPUs overlapped - 1 = the prompt's short reads, 2 = decode as well
+                       (stage 0 runs the next window while stage 1 verifies this one); docs/MULTI_GPU.md
+  --trim-stage-weights a layer split (the default): each GPU loads only its own layers' dense weights
+  --prompt-cache-every N  --serve: also checkpoint every N fresh prompt tokens (default 16384, 0 = off)
+  --prompt-cache-tail  --serve, single GPU: one extra checkpoint near the prompt's end, at an existing
+                       chunk boundary (default off; requires --prompt-cache and --prompt-cache-every > 0)
+  --prompt-cache-spread  --serve: keep the checkpoints spread back from the conversation's end (dense
+                       near it, thinner further back) instead of the most recently used: a client that
+                       rewrites its history N tokens back reads about N again, not the whole conversation
+  --turn-token ID      --serve: the token that opens a chat turn (default 248045, <|im_start|>)
+  --tail-role-token ID --serve: a turn of this role right before the last turn is left out of
+                       the conversation checkpoint (a trailing effort turn; default -1 = off)
+  --short-read N       --serve: read at most N fresh text tokens through the decode windows instead
+                       of the batched prompt path (default 64, or 24 on Windows Strix Halo with a
+                       UD-Q4_K_XL set, where the batched path is quicker from 26 tokens; 0 = off)
+  --prefill-head-alias --serve: unload the native output head while each fresh prompt is read,
+                       then release prompt buffers and reload it before decode
+  --suffix-draft N     prompt lookup: draft from an earlier repeat of the last N+ tokens of context
+                       when it pays (default 3; 0 = MTP only)
+  --mtp-max-t M        cap the MTP's windows at M tokens (0 = --spec; longer ones come from suffixes)
+  --lookup-max-t N     prompt-lookup windows up to N (<= 16) tokens (default 12 on one GPU in the 8-row CUDA build, not Metal; 0 = off);
+                       copy-heavy edits gain, each extra window size costs a graph (~20-35 MiB of VRAM)
+  --lookup-sizes A,B   the lookup window sizes past the MTP's (default: MTP+1, MTP+2 and N)
+  --spec N             the MTP drafter's verify window: how many tokens it proposes per check (setup
+                       writes 4; --suffix-draft lets it grow by 2, up to 8, where a repeat is likely)
+  --spec-min-p P       how sure the draft layer must be to extend a verify window by another guess
+                       (setup writes 0.5; --calibrate measures it on this PC, see docs/DETAILS.md)
+  --lookup-chain K     opt-in: after the MTP's drafts, add up to K prompt-lookup drafts that continue
+                       them (the window grows to at most 8; default 0 = off)
+  --lookup-chain-min M  the shortest context match --lookup-chain extends on (default 3)
+  --mtp-hnorm pooled|stream  the draft layer's hidden-input norm: one RMS over all four streams
+                       (default) or one per stream (llama.cpp's MTP graph)
+  --mtp-q4 all|proj|head  opt-in: the draft layer's projections and/or draft head as 4-bit copies
+  --mtp-draft-vocab FILE  opt-in: the draft head's token subset (default <mtp>/draft_vocab.bin)
+  --draft mtp|dflash2  the draft source (default mtp); dflash2 needs --draft-model PACK (tools/dflash2_pack.py)
+                       and loads no MTP layer (--draft-fallback mtp keeps it as the fallback) (opt-in, Flash-Next, CUDA / HIP)
+  --draft-fallback mtp|none  with --draft dflash2 (default none): none = the MTP layer is not loaded at all, DFlash2 is the only drafter and a DFlash2 that cannot start is an error;
+                       mtp = load both, the MTP drafts if DFlash2 cannot start (--draft auto always loads both)
+                       (the MTP layer's ~0.9 GiB of VRAM goes to the expert cache; --mtp DIR is still needed for DIR/draft_vocab.bin)
+  --draft-conf P       with --draft dflash2: end the window where the product of the selector's probabilities falls below P (default 0 = --spec-min-p)
+  --draft auto         (serve) both drafters stay current; a request picks one: draft=mtp|dflash2, else --draft-rule df2|mtp|learn;
+                       MTP requests use --draft-mtp-spec N (default 4) and --draft-mtp-min-p P
+  --draft-cap N        the widest verify window with --draft dflash2 (default by card: 8 on Strix Halo / iGPU and on Blackwell cc 12.0 with 48 GB or more, 6 on other Blackwell, --spec as given elsewhere)
+  --control-vector-scaled FILE:SCALE[,...]  a control vector GGUF on the residual stream (llama.cpp's
+                       format; --control-vector FILE = scale 1).  --serve: requests switch it (cvec=0|1)
+  --control-vector-layer-range A B  the layers it follows (inclusive; default 1 .. the last)
+  --cvec-mode add|project  h += s v (default) or h -= s (h.v) v with v unit
+  --cvec-dir per-layer|single:L  each layer's own direction (default) or layer L's everywhere (project)
+  --no-token-graph     A/B: two graphs per layer (the host launches each) instead of one per token
+  --no-fused-gr        A/B: the six-kernel hyper-connection read and a separate write (native)
+  --prefill CHUNK      batched prompt processing in chunks of CHUNK tokens (needs --native); auto =
+                       the largest chunk up to 8192 whose buffers the expert cache can lend;
+                       auto:16384 / auto:32768 (or STRATA_PREFILL_AUTO_MAX) allow bigger ones
+  --prefill-pipe R     opt-in, a layer split: prompt chunks sized so the stages read at once - R is
+                       this PC's b/a in tokens (setup's --calibrate measures it); 1 only evens out
+                       the buffers' chunk count (STRATA_PREFILL_EQUAL's rule); 0 off (default; or
+                       STRATA_PREFILL_PIPE)
+  --no-pool            skip the CPU expert pool (the GPU-only floor)
+  --sync-every-layer   debug: synchronise after every layer
+  --ple-gguf PATH      the n-gram/PLE shard.  WITHOUT IT LAYER 1's PLE IS SILENTLY SKIPPED,
+                       which changes every number downstream - pass it for any real run
+  --dump-mixed PATH    write the post-attention residual (n_embd, f32)
+  --stage-timing       per-stage KERNEL-COUNT shares.  NOT a time profile: an uncaptured
+                       event interval includes host gaps, so run with --gpu-only-full first
+  --graph-only         MEASURE: replay the 48 `pre` graphs only.  OMITS the 48 `post` graphs
+                       and the LM head, so it is NOT the GPU floor (R0.3, Memory/ERRORS.md A4)
+  --gpu-only-full      MEASURE: replay pre+post for all 48 layers plus the LM head, no pool.
+                       THE TRUE PER-TOKEN GPU FLOOR.  Quote this one, not --graph-only.
+  --stats              print the per-stage breakdown
+  --spec-follow PATH   benchmarks: emit this continuation (token ids) instead of the argmax and
+                       accept the drafts that match it, so speculation settings compare on the
+                       same text (with --spec; not --serve)
+  --window-hashes PATH per verify window, a line with its index, position, size, a 64-bit hash of
+                       its final residual rows and its argmaxes: two builds that do the same
+                       arithmetic write the same file (use with --spec-follow, --adapt-every 0)
+  --gpu-stages         R0.9: capture the layer as three graphs (mixer / ffn+router / post)
+                       and time them from OUTSIDE the capture.  The per-stage table on the
+                       real graph that --stage-timing cannot give.  Prints and exits.
+  --expert-profile P   R4.2e: pre-load the VRAM tier from a `profile.bin` (see
+                       tools/make_profile.py) instead of admitting on first use.
+  --expert-profile-save P  --serve, #477: save what the adaptive tier learned (the experts in
+                       VRAM, then the routing counted since the start) as a profile at P, on
+                       QUIT and every --expert-profile-save-every MIN minutes (default 10;
+                       0 = on QUIT only) between requests; start from it with --expert-profile P
+  --no-hit-poke        R4.2d's A/B arm.  The hit path pokes the driver once right after its
+                       launch so the GPU starts while the CPU pool runs; without it the work
+                       waits for the next driver entry and does not overlap at all.
+  --no-ple-prefetch     A/B arm: read the PLE table's sixteen rows one at a time, instead of
+                       issuing them in one PrefetchVirtualMemory call.
+  --expert-cache N     R4: keep N expert blobs resident in VRAM and compute their rows on the
+                       GPU via `moe_hit_grouped_s2`.  DEFAULT 0.  Measured at 4096 slots
+                       with --expert-cache-per-layer: 54.4% hits, CPU pool drain 19.1 -> 10.3
+                       ms/token, -2.7 ms/token end to end.
+  --expert-cache-device1 N|auto  fill CUDA1 with N experts or as many as fit
+  --expert-cache-device2 N|auto  fill CUDA2 with more experts
+  --expert-cache-device3 N|auto  fill CUDA3 with more experts
+  --remote-expert-opt   enable remote-expert decode optimizations (serve mode)
+  --expert-cache-remote-placement stripe|layer  distribute expert ranks or whole
+                       layers across CUDA1..3 (default: stripe)
+  --peer-device N      a second GPU as an adaptive expert-cache tier (rows over P2P; it also
+                       computes its experts' prompt rows).  Not with --layer-split or
+                       --expert-cache-device1..3.  Default output unchanged without it.
+  --peer-reserve-mib N  VRAM the peer tier leaves free on its card (default 600)
+  --peer-slots N       expert slots on the peer (default: what fits)
+  --peer-adapt-swaps N  peer cache swaps per adaptation step (default: --adapt-swaps)
+  --peer-prefill-rows N  prompt rows per layer the peer computes (default half of chunk x top-k;
+                       0 = the prompt path stays on the primary)
+  --expert-cache-per-layer  R4.2g: give each layer its OWN slots instead of letting the first
+                       position take all of them.  The default policy fills in arrival order
+                       from one shared counter, so 256 slots went to ~26 layers of position 0
+                       and measured **2.97%**.  Per-layer, the same routing gives 21.4% at 8
+                       slots/layer and 70.4% at 64.  On a native pack, N is still the budget of N
+                       largest blobs; each layer's slots are that layer's own blob.
+  --no-host-worker     R2.2: the A/B arm.  By default the HOST THREAD joins the drain, so the
+                       pool is six threads on six cores instead of five plus an idle core;
+                       this flag restores the five-worker form for comparison on `pool phases`.
+  --pool-workers N     R2.2: CPU expert pool worker count.  Default 0 = every physical core
+                       except the one the host loop spins on (with --pool-affinity auto or
+                       p-cores on a hybrid CPU: P-cores minus 1).  A sweep is how the pool's
+                       deviation from `cpu_s2` is attributed.
+  --pool-tasks N       Batched CPU expert tasks per GU/Down phase (0..4096). Default 0 =
+                       3 per participating thread; positive counts are capped by row count.
+  --host-core WHERE    The host thread's core: first (the default: the first physical core, as always) or
+                       last (the last physical core, the workers on the others).  Windows sends a GPU's
+                       interrupts to one logical processor, usually the first, and every copy that lands
+                       raises one: a spinning host there waits for them.  Moves threads only, never a
+                       result.  Not on hybrid CPUs.  sibling: the first core's other hardware thread
+                       (SMT), so the interrupts keep the first logical processor and the workers keep
+                       every core; hybrid CPUs too, first without SMT (STRATA_HOST_CORE sets it too).
+  --pool-cores LIST    Experimental, off by default: pin the CPU workers to exactly these logical
+                       processors (0,2,4,6 or 2-14:2; the numbers Task Manager and lscpu show).  The
+                       default is one worker per physical core, which the start-up line names.  Two
+                       entries on one core, or the host's own, are kept with a warning; processors the
+                       process may not use are left out.  The worker count is the list's length unless
+                       --pool-workers says otherwise.  Moves threads only, never a result.
+                       STRATA_POOL_CORES sets it too.
+  --aux-cpus SET       Where the threads that are neither pool workers nor the host thread run (the
+                       adaptive tier's job thread, the prefill helpers, the CUDA driver's threads, ...):
+                       off (the default: wherever they were created), auto (the SMT siblings of the host's
+                       core, then physical cores with no worker; never a CPU that shares a core with a
+                       worker; nothing is done when none is spare) or a CPU list such as 24,26 (Linux; the
+                       host's and the workers' CPUs are dropped from it).  Moves threads only, never a
+                       result.  STRATA_AUX_CPUS sets it too; a request's strata_tune aux_cpus=0|1 beats it.
+  --no-trim-stage-weights  a layer split: every card keeps the dense weights of all the layers,
+                       as before.  By default each card keeps only those of the layers it runs
+                       and the VRAM this frees goes to its expert cache.
+  --pool-affinity MODE Worker CPU affinity: all (default: one worker per physical core, as
+                       always), auto (hybrid CPUs: P-cores first, then their SMT siblings,
+                       then E-cores) or p-cores (P-cores and their siblings only).  measure (opt-in,
+                       hybrid CPUs, native packs): all and p-cores are timed on the pack's own experts
+                       at start (about a second) and the faster one is taken
+  --coupled-draft      enable coupled draft sampling for MTP drafter under sampling (STRATA_SPEC_COUPLED)
+  --no-coupled-draft   disable coupled draft sampling (propose argmax drafts)
+  --mmap-experts       R2.1: opt OUT of the resident expert arena, back to MapViewOfFile.
+                       The A/B arm: the mmap's rate depends on the OS page cache holding
+                       34 GB, and measured 71.97 vs 34.78 ms/token cold vs warm.
+  --shared-expert-arena FILE  Linux: back the resident arena with one MAP_SHARED file.
+                       Put this file on /dev/shm, not ordinary SSD storage.
+                       A small header binds an existing backing file to the same pack.
+  --resident-cpu-experts  with mmap and a static profile, keep the experts the GPU cache does not
+                       hold resident in ordinary RAM (and the prompt path's lend region as far as
+                       RAM allows); adaptive swaps exchange them, so none is read from the file again.
+  --resident-experts   the low-RAM PC's resident mode (setup): --mmap-experts --resident-cpu-experts
+                       with the copy page-locked when possible, 4 GiB headroom, plain mmap if it
+                       does not fit.  Same answers as --mmap-experts for the same placement.
+  --ram-keep-gib W     RAM to leave free for your own work, in GiB (default 0; STRATA_RAM_KEEP_GIB is the
+                       same).  The expert arena is used only if W GiB stay available after it; otherwise
+                       the hottest experts are kept in a RAM copy that leaves max(W, 8 GiB on Windows /
+                       4 GiB elsewhere) free and the rest are read from the files.  0 = the arena whenever
+                       it fits.  STRATA_RESIDENT_HEADROOM_GIB, when set, decides the headroom instead.
+  --adapt-min-gain F  the adaptive tier swaps an expert in only when its decayed routing count beats
+                       the one it replaces by more than F (default 1.5; higher = fewer, surer swaps)
+  --adapt-async 0|1    --serve with the resident RAM mode or the arena (one GPU): the adaptive
+                       tier's swaps advance between verify windows instead of a window waiting for a
+                       whole round (the arena: copy-in only).  Not bit-exact run to run.  Without the flag,
+                       the expert arena on one CUDA GPU (no --batch) starts blocking and tries it for a
+                       while when the swaps hold the windows up, keeping it only if it is faster; 0 = the
+                       blocking tier always (also STRATA_ADAPT_ASYNC=0); 1 = always on.
+
+===== flip_refusal_pack.txt =====
+strata generate: --ple-gguf is required; --no-ple explicitly enables a diagnostic ablation
+
+===== flip_refusal_ple.txt =====
+strata generate: cannot open /home/kupipi/.cache/huggingface/hub/models--Lucy-in-the-Sky--deepseek-moe-16b-base-Q4_K_M-GGUF/snapshots/1f2b397cdb560ffb519aa8371d2f9eebae50d34d/deepseek-moe-16b-base-q4_k_m.gguf/index.txt
+
+===== gguf_geometry_test.txt =====
+strata: qwen4exp.attention.compress_ratios is all zeros (a converter's placeholder): using the compiled pooling block of 4 cells (#2396)
+gguf_geometry_test
+  the full key set reads                                                                     ok
+    and gives the compiled shape (vocabulary from tokenizer.ggml.tokens)                     ok
+    conv channels derived: 2 x 128 x 16 + 6144 = 10240                                       ok
+    which the kernels run, and the guard passes                                              ok
+  only the six required keys: the rest keeps the compiled values                             ok
+  a file without block_count is refused, naming it                                           ok
+  a file without embedding_length is refused, naming it                                      ok
+  a file without expert_count is refused, naming it                                          ok
+  a file without expert_used_count is refused, naming it                                     ok
+  a file without attention.head_count is refused, naming it                                  ok
+  a file without attention.head_count_kv is refused, naming it                               ok
+  a pruned variant: 384 experts, 8 per token, read and accepted                              ok
+  65 experts per token is refused (the router takes 1..64)                                   ok
+  0 experts per token is refused                                                             ok
+  a value head width other than the key head width is refused                                ok
+  a shared expert wider than the routed ones is refused                                      ok
+  ssm.inner_size other than state_size x time_step_rank is refused                           ok
+  compress_ratios that disagree with full_attention_interval are refused at the first layer  ok
+  compress_ratios of another length are refused                                              ok
+  two pooling blocks in one model are refused                                                ok
+  an all-zero compress_ratios list is treated as absent                                      ok
+  an all-zero list of another length is still refused                                        ok
+  a list with one non-zero entry is checked in full                                          ok
+  a float where a count belongs is refused                                                   ok
+  40 layers read: 10 QSA, 30 GDN                                                             ok
+    and refused: qwen4exp.block_count = 40, the kernels are compiled for 48                  ok
+  head width 128 reads and is refused: qwen4exp.attention.key_length = 128, the kernels are compiled for 256 ok
+  an indexer budget of 1024 is refused                                                       ok
+  an rms epsilon of 1e-5 is refused                                                          ok
+  another vocabulary size is accepted (the head and embedding take their tensors' shapes)    ok
+  another architecture is refused by name, by the reader and the guard                       ok
+  a dense qwen35 file is refused by its architecture: architecture is 'qwen35', this engine requires 'qwen4exp' ok
+  a file without general.architecture says so                                                ok
+gguf_geometry_test: all passed
+
+===== kl_p1.txt =====
+# KL table — P1 — vocab=102400, steps=16
+| step | KL(engine‖f32) | KL(engine‖Q4_K) | KL(Q4_K‖f32) |
+|---|---|---|---|
+| 0 | 1.917666e-06 | 4.647698e-03 | 4.727537e-03 |
+| 1 | 2.537703e-07 | 8.994970e-03 | 9.479389e-03 |
+| 2 | 5.165679e-07 | 1.703144e-03 | 1.701596e-03 |
+| 3 | 5.986760e-06 | 3.195585e-01 | 2.392387e-01 |
+| 4 | 2.672685e-07 | 1.577335e-03 | 1.625105e-03 |
+| 5 | 8.077316e-08 | 2.503483e-03 | 2.589609e-03 |
+| 6 | 3.608123e-07 | 1.107447e-02 | 1.099154e-02 |
+| 7 | 8.241774e-08 | 4.292227e-03 | 4.098437e-03 |
+| 8 | 7.740338e-08 | 3.780792e-04 | 3.739007e-04 |
+| 9 | 5.156230e-08 | 1.518457e-03 | 1.558623e-03 |
+| 10 | 7.528340e-08 | 3.044842e-03 | 3.056351e-03 |
+| 11 | 3.588196e-07 | 1.504562e-03 | 1.501160e-03 |
+| 12 | 5.715760e-08 | 1.453091e-03 | 1.428497e-03 |
+| 13 | 7.134704e-08 | 6.410122e-04 | 6.449475e-04 |
+| 14 | 1.039073e-07 | 4.053774e-04 | 4.113740e-04 |
+| 15 | 1.604840e-08 | 4.545221e-04 | 4.421068e-04 |
+
+P1 mean KL(engine‖f32) = 6.423478e-07  max step = 5.986760e-06
+P1 mean KL(engine‖Q4_K) = 2.273449e-02  max step = 3.195585e-01
+P1 mean KL(Q4_K‖f32)   = 1.774180e-02  max step = 2.392387e-01
+
+DEC-047 ceiling: mean <= 1e-2 and no step > 1e-1 -> PASS
+
+===== kl_p2.txt =====
+# KL table — P2 — vocab=102400, steps=16
+| step | KL(engine‖f32) | KL(engine‖Q4_K) | KL(Q4_K‖f32) |
+|---|---|---|---|
+| 0 | 5.269403e-09 | 3.384847e-03 | 3.690637e-03 |
+| 1 | 3.170168e-09 | 1.263432e-03 | 1.311861e-03 |
+| 2 | 6.059142e-10 | 5.247372e-05 | 5.185426e-05 |
+| 3 | 9.618119e-10 | 2.098568e-04 | 2.020917e-04 |
+| 4 | 6.361910e-09 | 2.932775e-03 | 3.083250e-03 |
+| 5 | 5.343592e-09 | 5.928064e-03 | 5.669164e-03 |
+| 6 | 4.779037e-09 | 2.881138e-03 | 2.808978e-03 |
+| 7 | 1.749473e-08 | 4.671907e-03 | 4.752104e-03 |
+| 8 | 6.446499e-10 | 1.959209e-04 | 1.821767e-04 |
+| 9 | 6.647296e-10 | 1.151741e-04 | 1.092776e-04 |
+| 10 | 1.889216e-10 | 4.028054e-05 | 3.697447e-05 |
+| 11 | 3.083469e-10 | 8.995029e-06 | 8.832031e-06 |
+| 12 | 1.049675e-10 | 4.753477e-05 | 4.408339e-05 |
+| 13 | 1.336142e-10 | 3.232597e-05 | 2.948758e-05 |
+| 14 | 7.138061e-11 | 1.232360e-05 | 1.311088e-05 |
+| 15 | 9.253054e-10 | 6.006819e-04 | 6.668613e-04 |
+
+P2 mean KL(engine‖f32) = 2.939280e-09  max step = 1.749473e-08
+P2 mean KL(engine‖Q4_K) = 1.398608e-03  max step = 5.928064e-03
+P2 mean KL(Q4_K‖f32)   = 1.416297e-03  max step = 5.669164e-03
+
+DEC-047 ceiling: mean <= 1e-2 and no step > 1e-1 -> PASS
+
+===== kl_p3.txt =====
+# KL table — P3 — vocab=102400, steps=16
+| step | KL(engine‖f32) | KL(engine‖Q4_K) | KL(Q4_K‖f32) |
+|---|---|---|---|
+| 0 | 3.725756e-08 | 3.835098e-03 | 3.888074e-03 |
+| 1 | 9.887282e-10 | 7.866396e-04 | 8.764626e-04 |
+| 2 | 2.279510e-08 | 3.320389e-01 | 4.624820e-01 |
+| 3 | 2.526004e-10 | 1.011167e-03 | 1.009247e-03 |
+| 4 | 6.612178e-09 | 6.071341e-04 | 5.762080e-04 |
+| 5 | 1.101962e-08 | 3.834067e-03 | 4.127561e-03 |
+| 6 | 1.447345e-08 | 1.580316e-03 | 1.624099e-03 |
+| 7 | 1.125833e-08 | 2.270727e-03 | 2.276688e-03 |
+| 8 | 1.105612e-08 | 4.106213e-03 | 4.119688e-03 |
+| 9 | 1.467833e-08 | 4.355669e-03 | 4.276191e-03 |
+| 10 | 2.493844e-09 | 1.138111e-03 | 1.087208e-03 |
+| 11 | 1.328995e-08 | 2.475055e-03 | 2.503487e-03 |
+| 12 | 1.751423e-08 | 4.302452e-03 | 4.219052e-03 |
+| 13 | 1.837582e-08 | 1.059997e-02 | 1.059437e-02 |
+| 14 | 3.106440e-09 | 2.066466e-03 | 2.001842e-03 |
+| 15 | 5.344675e-09 | 8.580382e-04 | 8.386863e-04 |
+
+P3 mean KL(engine‖f32) = 1.190731e-08  max step = 3.725756e-08
+P3 mean KL(engine‖Q4_K) = 2.349162e-02  max step = 3.320389e-01
+P3 mean KL(Q4_K‖f32)   = 3.165630e-02  max step = 4.624820e-01
+
+DEC-047 ceiling: mean <= 1e-2 and no step > 1e-1 -> PASS
+
+===== kl_summary.txt =====
+# KL table — P1 — vocab=102400, steps=16
+| step | KL(engine‖f32) | KL(engine‖Q4_K) | KL(Q4_K‖f32) |
+|---|---|---|---|
+| 0 | 1.917666e-06 | 4.647698e-03 | 4.727537e-03 |
+| 1 | 2.537703e-07 | 8.994970e-03 | 9.479389e-03 |
+| 2 | 5.165679e-07 | 1.703144e-03 | 1.701596e-03 |
+| 3 | 5.986760e-06 | 3.195585e-01 | 2.392387e-01 |
+| 4 | 2.672685e-07 | 1.577335e-03 | 1.625105e-03 |
+| 5 | 8.077316e-08 | 2.503483e-03 | 2.589609e-03 |
+| 6 | 3.608123e-07 | 1.107447e-02 | 1.099154e-02 |
+| 7 | 8.241774e-08 | 4.292227e-03 | 4.098437e-03 |
+| 8 | 7.740338e-08 | 3.780792e-04 | 3.739007e-04 |
+| 9 | 5.156230e-08 | 1.518457e-03 | 1.558623e-03 |
+| 10 | 7.528340e-08 | 3.044842e-03 | 3.056351e-03 |
+| 11 | 3.588196e-07 | 1.504562e-03 | 1.501160e-03 |
+| 12 | 5.715760e-08 | 1.453091e-03 | 1.428497e-03 |
+| 13 | 7.134704e-08 | 6.410122e-04 | 6.449475e-04 |
+| 14 | 1.039073e-07 | 4.053774e-04 | 4.113740e-04 |
+| 15 | 1.604840e-08 | 4.545221e-04 | 4.421068e-04 |
+
+P1 mean KL(engine‖f32) = 6.423478e-07  max step = 5.986760e-06
+P1 mean KL(engine‖Q4_K) = 2.273449e-02  max step = 3.195585e-01
+P1 mean KL(Q4_K‖f32)   = 1.774180e-02  max step = 2.392387e-01
+
+DEC-047 ceiling: mean <= 1e-2 and no step > 1e-1 -> PASS
+# KL table — P2 — vocab=102400, steps=16
+| step | KL(engine‖f32) | KL(engine‖Q4_K) | KL(Q4_K‖f32) |
+|---|---|---|---|
+| 0 | 5.269403e-09 | 3.384847e-03 | 3.690637e-03 |
+| 1 | 3.170168e-09 | 1.263432e-03 | 1.311861e-03 |
+| 2 | 6.059142e-10 | 5.247372e-05 | 5.185426e-05 |
+| 3 | 9.618119e-10 | 2.098568e-04 | 2.020917e-04 |
+| 4 | 6.361910e-09 | 2.932775e-03 | 3.083250e-03 |
+| 5 | 5.343592e-09 | 5.928064e-03 | 5.669164e-03 |
+| 6 | 4.779037e-09 | 2.881138e-03 | 2.808978e-03 |
+| 7 | 1.749473e-08 | 4.671907e-03 | 4.752104e-03 |
+| 8 | 6.446499e-10 | 1.959209e-04 | 1.821767e-04 |
+| 9 | 6.647296e-10 | 1.151741e-04 | 1.092776e-04 |
+| 10 | 1.889216e-10 | 4.028054e-05 | 3.697447e-05 |
+| 11 | 3.083469e-10 | 8.995029e-06 | 8.832031e-06 |
+| 12 | 1.049675e-10 | 4.753477e-05 | 4.408339e-05 |
+| 13 | 1.336142e-10 | 3.232597e-05 | 2.948758e-05 |
+| 14 | 7.138061e-11 | 1.232360e-05 | 1.311088e-05 |
+| 15 | 9.253054e-10 | 6.006819e-04 | 6.668613e-04 |
+
+P2 mean KL(engine‖f32) = 2.939280e-09  max step = 1.749473e-08
+P2 mean KL(engine‖Q4_K) = 1.398608e-03  max step = 5.928064e-03
+P2 mean KL(Q4_K‖f32)   = 1.416297e-03  max step = 5.669164e-03
+
+DEC-047 ceiling: mean <= 1e-2 and no step > 1e-1 -> PASS
+# KL table — P3 — vocab=102400, steps=16
+| step | KL(engine‖f32) | KL(engine‖Q4_K) | KL(Q4_K‖f32) |
+|---|---|---|---|
+| 0 | 3.725756e-08 | 3.835098e-03 | 3.888074e-03 |
+| 1 | 9.887282e-10 | 7.866396e-04 | 8.764626e-04 |
+| 2 | 2.279510e-08 | 3.320389e-01 | 4.624820e-01 |
+| 3 | 2.526004e-10 | 1.011167e-03 | 1.009247e-03 |
+| 4 | 6.612178e-09 | 6.071341e-04 | 5.762080e-04 |
+| 5 | 1.101962e-08 | 3.834067e-03 | 4.127561e-03 |
+| 6 | 1.447345e-08 | 1.580316e-03 | 1.624099e-03 |
+| 7 | 1.125833e-08 | 2.270727e-03 | 2.276688e-03 |
+| 8 | 1.105612e-08 | 4.106213e-03 | 4.119688e-03 |
+| 9 | 1.467833e-08 | 4.355669e-03 | 4.276191e-03 |
+| 10 | 2.493844e-09 | 1.138111e-03 | 1.087208e-03 |
+| 11 | 1.328995e-08 | 2.475055e-03 | 2.503487e-03 |
+| 12 | 1.751423e-08 | 4.302452e-03 | 4.219052e-03 |
+| 13 | 1.837582e-08 | 1.059997e-02 | 1.059437e-02 |
+| 14 | 3.106440e-09 | 2.066466e-03 | 2.001842e-03 |
+| 15 | 5.344675e-09 | 8.580382e-04 | 8.386863e-04 |
+
+P3 mean KL(engine‖f32) = 1.190731e-08  max step = 3.725756e-08
+P3 mean KL(engine‖Q4_K) = 2.349162e-02  max step = 3.320389e-01
+P3 mean KL(Q4_K‖f32)   = 3.165630e-02  max step = 4.624820e-01
+
+DEC-047 ceiling: mean <= 1e-2 and no step > 1e-1 -> PASS
+
+===== margins_recomputed.txt =====
+# top-2 margins — Q4_K oracle P1 — steps=16, vocab=102400
+| step | sampled id | top1 logit | runner-up id | top2 logit | margin (top1-top2) |
+|---|---|---|---|---|---|
+| 0 | 8913 | 27.112247 | 245 | 25.523247 | 1.589001e+00 |
+| 1 | 13 | 29.537556 | 11 | 29.123674 | 4.138813e-01 |
+| 2 | 185 | 24.636412 | 429 | 23.950865 | 6.855469e-01 |
+| 3 | 40619 | 24.488575 | 28670 | 23.146233 | 1.342342e+00 |
+| 4 | 317 | 27.361961 | 11 | 25.463623 | 1.898338e+00 |
+| 5 | 254 | 28.395990 | 245 | 27.750704 | 6.452866e-01 |
+| 6 | 6077 | 27.773027 | 1094 | 27.331512 | 4.415150e-01 |
+| 7 | 280 | 33.673996 | 3787 | 31.908949 | 1.765047e+00 |
+| 8 | 7239 | 31.376019 | 254 | 28.222893 | 3.153126e+00 |
+| 9 | 13 | 29.279362 | 285 | 27.995918 | 1.283443e+00 |
+| 10 | 185 | 26.567417 | 809 | 25.805468 | 7.619495e-01 |
+| 11 | 40619 | 19.465946 | 549 | 19.110458 | 3.554878e-01 |
+| 12 | 317 | 29.710186 | 11 | 26.610855 | 3.099331e+00 |
+| 13 | 254 | 30.783550 | 245 | 28.318331 | 2.465219e+00 |
+| 14 | 6077 | 30.793144 | 8397 | 26.989149 | 3.803995e+00 |
+| 15 | 280 | 33.933167 | 3787 | 31.235878 | 2.697289e+00 |
+# top-2 margins — engine P1 — steps=16, vocab=102400
+| step | sampled id | top1 logit | runner-up id | top2 logit | margin (top1-top2) |
+|---|---|---|---|---|---|
+| 0 | 8913 | 26.945459 | 245 | 25.451279 | 1.494181e+00 |
+| 1 | 13 | 29.932240 | 11 | 29.490339 | 4.419003e-01 |
+| 2 | 185 | 24.690672 | 429 | 23.945356 | 7.453156e-01 |
+| 3 | 40619 | 22.484905 | 549 | 21.054001 | 1.430904e+00 |
+| 4 | 317 | 27.521736 | 11 | 25.605940 | 1.915796e+00 |
+| 5 | 254 | 28.433418 | 245 | 27.794264 | 6.391544e-01 |
+| 6 | 6077 | 27.731064 | 1094 | 27.659714 | 7.135010e-02 |
+| 7 | 280 | 33.587494 | 3787 | 32.072502 | 1.514992e+00 |
+| 8 | 7239 | 31.383133 | 254 | 28.303661 | 3.079472e+00 |
+| 9 | 13 | 29.477552 | 285 | 28.069677 | 1.407875e+00 |
+| 10 | 185 | 26.632753 | 809 | 25.690554 | 9.421997e-01 |
+| 11 | 40619 | 19.415937 | 549 | 19.084093 | 3.318443e-01 |
+| 12 | 317 | 29.734982 | 11 | 26.778181 | 2.956800e+00 |
+| 13 | 254 | 30.802877 | 245 | 28.285679 | 2.517199e+00 |
+| 14 | 6077 | 30.829664 | 8397 | 27.031796 | 3.797869e+00 |
+| 15 | 280 | 33.853561 | 3787 | 31.266491 | 2.587070e+00 |
+# top-2 margins — Q4_K oracle P2 — steps=16, vocab=102400
+| step | sampled id | top1 logit | runner-up id | top2 logit | margin (top1-top2) |
+|---|---|---|---|---|---|
+| 0 | 245 | 27.621397 | 825 | 24.014986 | 3.606411e+00 |
+| 1 | 919 | 36.875854 | 10 | 35.674816 | 1.201038e+00 |
+| 2 | 270 | 33.084034 | 65 | 26.471867 | 6.612167e+00 |
+| 3 | 185 | 35.011826 | 207 | 30.123165 | 4.888660e+00 |
+| 4 | 185 | 35.332607 | 100001 | 32.835785 | 2.496822e+00 |
+| 5 | 185 | 31.576538 | 1558 | 29.874706 | 1.701832e+00 |
+| 6 | 1558 | 28.189558 | 31 | 26.402145 | 1.787413e+00 |
+| 7 | 1097 | 27.219254 | 53909 | 27.074289 | 1.449642e-01 |
+| 8 | 7 | 38.932388 | 652 | 32.889973 | 6.042416e+00 |
+| 9 | 64 | 37.293720 | 66 | 32.187271 | 5.106449e+00 |
+| 10 | 11 | 38.878014 | 25 | 32.533073 | 6.344940e+00 |
+| 11 | 270 | 36.293953 | 65 | 31.737663 | 4.556290e+00 |
+| 12 | 1780 | 44.078167 | 11 | 36.788963 | 7.289204e+00 |
+| 13 | 185 | 37.003387 | 207 | 30.066738 | 6.936649e+00 |
+| 14 | 300 | 36.197929 | 185 | 28.310959 | 7.886971e+00 |
+| 15 | 972 | 33.829071 | 565 | 29.073410 | 4.755661e+00 |
+# top-2 margins — engine P2 — steps=16, vocab=102400
+| step | sampled id | top1 logit | runner-up id | top2 logit | margin (top1-top2) |
+|---|---|---|---|---|---|
+| 0 | 245 | 27.936180 | 825 | 24.276960 | 3.659220e+00 |
+| 1 | 919 | 36.979198 | 10 | 35.857487 | 1.121712e+00 |
+| 2 | 270 | 33.184406 | 65 | 26.767839 | 6.416567e+00 |
+| 3 | 185 | 34.781754 | 207 | 29.950884 | 4.830870e+00 |
+| 4 | 185 | 35.459145 | 100001 | 32.760899 | 2.698246e+00 |
+| 5 | 185 | 31.504309 | 1558 | 30.091024 | 1.413284e+00 |
+| 6 | 1558 | 28.180502 | 31 | 26.418037 | 1.762465e+00 |
+| 7 | 1097 | 27.384756 | 53909 | 27.066166 | 3.185902e-01 |
+| 8 | 7 | 38.746140 | 652 | 32.908329 | 5.837811e+00 |
+| 9 | 64 | 37.237026 | 66 | 32.210281 | 5.026745e+00 |
+| 10 | 11 | 39.071445 | 25 | 32.702240 | 6.369205e+00 |
+| 11 | 270 | 36.331631 | 65 | 31.744127 | 4.587503e+00 |
+| 12 | 1780 | 43.952648 | 11 | 36.897736 | 7.054913e+00 |
+| 13 | 185 | 36.871609 | 207 | 29.948624 | 6.922985e+00 |
+| 14 | 300 | 36.388931 | 185 | 28.300083 | 8.088848e+00 |
+| 15 | 972 | 34.039680 | 565 | 28.978703 | 5.060978e+00 |
+# top-2 margins — Q4_K oracle P3 — steps=16, vocab=102400
+| step | sampled id | top1 logit | runner-up id | top2 logit | margin (top1-top2) |
+|---|---|---|---|---|---|
+| 0 | 3074 | 25.315365 | 1222 | 25.200211 | 1.151543e-01 |
+| 1 | 11 | 32.737030 | 5501 | 28.165529 | 4.571501e+00 |
+| 2 | 5501 | 26.042856 | 10421 | 25.619158 | 4.236984e-01 |
+| 3 | 11 | 34.923363 | 285 | 34.797241 | 1.261215e-01 |
+| 4 | 285 | 35.072701 | 10421 | 31.323992 | 3.748709e+00 |
+| 5 | 10421 | 33.495430 | 5575 | 31.559223 | 1.936207e+00 |
+| 6 | 13 | 30.385283 | 11 | 28.234283 | 2.150999e+00 |
+| 7 | 185 | 22.182707 | 3410 | 21.492870 | 6.898365e-01 |
+| 8 | 549 | 19.111450 | 185 | 18.914001 | 1.974487e-01 |
+| 9 | 6663 | 21.769300 | 12365 | 21.208067 | 5.612335e-01 |
+| 10 | 8247 | 29.625713 | 3042 | 26.640255 | 2.985458e+00 |
+| 11 | 418 | 28.513824 | 280 | 27.913834 | 5.999908e-01 |
+| 12 | 254 | 26.644474 | 3074 | 25.472580 | 1.171894e+00 |
+| 13 | 8247 | 28.066437 | 1853 | 27.506195 | 5.602417e-01 |
+| 14 | 344 | 30.369579 | 473 | 29.463781 | 9.057980e-01 |
+| 15 | 2977 | 29.802042 | 481 | 29.169043 | 6.329994e-01 |
+# top-2 margins — engine P3 — steps=16, vocab=102400
+| step | sampled id | top1 logit | runner-up id | top2 logit | margin (top1-top2) |
+|---|---|---|---|---|---|
+| 0 | 3074 | 25.353479 | 1222 | 25.208075 | 1.454048e-01 |
+| 1 | 11 | 32.817417 | 5501 | 28.220724 | 4.596693e+00 |
+| 2 | 5501 | 31.706413 | 5575 | 29.538500 | 2.167913e+00 |
+| 3 | 11 | 34.773785 | 285 | 34.559689 | 2.140961e-01 |
+| 4 | 285 | 34.809464 | 10421 | 31.198328 | 3.611135e+00 |
+| 5 | 10421 | 33.608917 | 5575 | 31.392801 | 2.216116e+00 |
+| 6 | 13 | 30.362364 | 11 | 28.064667 | 2.297697e+00 |
+| 7 | 185 | 22.171215 | 3410 | 21.359158 | 8.120575e-01 |
+| 8 | 549 | 18.904106 | 185 | 18.873205 | 3.090096e-02 |
+| 9 | 6663 | 21.576700 | 12365 | 20.955221 | 6.214790e-01 |
+| 10 | 8247 | 29.532305 | 3042 | 26.627720 | 2.904585e+00 |
+| 11 | 418 | 28.565611 | 280 | 27.841475 | 7.241364e-01 |
+| 12 | 254 | 26.576078 | 3074 | 25.601107 | 9.749718e-01 |
+| 13 | 8247 | 28.326349 | 1853 | 27.618931 | 7.074184e-01 |
+| 14 | 344 | 30.351202 | 473 | 29.354919 | 9.962826e-01 |
+| 15 | 2977 | 29.771286 | 481 | 29.147057 | 6.242294e-01 |
+
+===== model_family_test.txt =====
+model_family_test
+  model_family: qwen35moe, qwen4exp, deepseek, unknown                                       ok
+  the architecture guard accepts qwen35moe                                                   ok
+  the architecture guard accepts qwen4exp                                                    ok
+  the architecture guard accepts deepseek                                                    ok
+  and refuses llama, naming it                                                               ok
+  the engine guard refuses Qwen3.6: recognised, not supported yet                            ok
+  the engine guard runs DeepSeek                                                             ok
+  the engine guard runs qwen4exp                                                             ok
+  a qwen35moe file without ssm.time_step_rank is refused, naming the key                     ok
+  Qwen3.6 geometry reads                                                                     ok
+  Qwen3.6: 40 trunk layers + 1 MTP block, hidden 2048                                        ok
+  Qwen3.6: 10 attention / 30 GDN layers, layer 40 is the MTP block                           ok
+  Qwen3.6 GDN: 16 K groups, 32 V heads, conv 8192, inner 4096                                ok
+  Qwen3.6 attention: 16 Q / 2 KV x 256, no indexer, no hyper-connections                     ok
+  Qwen3.6 MoE: 256 experts top-8, FF 512, shared 512; vocab 248320                           ok
+  Qwen3.6 does not match the compiled kernels                                                ok
+  Flash-Next's metadata gives exactly the compiled geometry                                  ok
+  the Coder's 256 experts are a run-time size, not a kernel mismatch                         ok
+  an inconsistent ssm.inner_size is refused                                                  ok
+  DeepSeek geometry reads                                                                    ok
+  DeepSeek: 28 layers, hidden 2048                                                           ok
+  DeepSeek attention: 16 Q / 16 KV x 128 (MHA)                                               ok
+  DeepSeek MoE: 64 experts top-6, shared 2 x FF 1408 = 2816, dense FF 10944, 1 dense leading block ok
+  DeepSeek rope base and rms epsilon read from metadata                                      ok
+  DeepSeek vocab 102400                                                                      ok
+  a complete qwen35moe file passes its layout (incl. the nextn MTP block)                    ok
+  a complete qwen4exp file passes its layout (hyper-connections, indexer)                    ok
+  a wrong shape is refused, naming the tensor and both shapes                                ok
+  a missing MTP tensor is refused                                                            ok
+  a tensor the qwen35moe table does not name is refused                                      ok
+  Flash-Next: a missing indexer tensor is refused (missing blk.3.indexer.k_proj.weight)      ok
+  a complete deepseek file passes its layout                                                 ok
+  DeepSeek: a missing dense-first-block tensor is refused (missing blk.0.ffn_gate.weight)    ok
+  DeepSeek: a wrong expert shape is refused                                                  ok
+  DeepSeek: a tensor the layout does not name is refused                                     ok
+  DeepSeek dense-first-block geometry reads                                                  ok
+  DeepSeek block 0 has no *_exps tensors                                                     ok
+  DeepSeek block 1 has *_exps tensors                                                        ok
+  --parity-run without --dump-layers is refused (deepseek)                                   ok
+  qwen35moe parity test geometry reads                                                       ok
+  --parity-run without --dump-layers is refused (supported qwen35moe)                        ok
+ALL PASSED
+
+===== q4k_p1_tokens.txt =====
+gen: 8913 13 185 40619 317 254 6077 280 7239 13 185 40619 317 254 6077 280
+wall_s: 0.684
+logits_full shape: [16][102400]  file: /tmp/opencode/qaqc16/q4k_p1_logits_full.bin
+logits_full layout: [step][vocab_index] f32, vocab_size=102400
+
+===== q4k_p2_tokens.txt =====
+gen: 245 919 270 185 185 185 1558 1097 7 64 11 270 1780 185 300 972
+wall_s: 0.771
+logits_full shape: [16][102400]  file: /tmp/opencode/qaqc16/q4k_p2_logits_full.bin
+logits_full layout: [step][vocab_index] f32, vocab_size=102400
+
+===== q4k_p3_tokens.txt =====
+gen: 3074 11 5501 11 285 10421 13 185 549 6663 8247 418 254 8247 344 2977
+wall_s: 0.715
+logits_full shape: [16][102400]  file: /tmp/opencode/qaqc16/q4k_p3_logits_full.bin
+logits_full layout: [step][vocab_index] f32, vocab_size=102400
+
+===== qwen_ids.txt =====
+11751 11 264 3177 34756 364 1141 25438 57902 1680 430 279 242476 300 21262 11 279 9440 46890 15849 11 321 279 42027 9141 368 54832 13 11751 369 1048 10919
+
+===== qwen_regression.txt =====
+strata-q36: /home/kupipi/Documents/models/gguf/qwen3.6-35b-a3b/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf: 753 tensors (layout checked), 4.40 GiB on the GPU in 5.9 s (the routed experts are placed after the engine's buffers)
+strata-q36: prompt experts: 0 of 41 layers on the fused int8 kernels, 41 on our int8 kernels, 0 on MMQ (int8)
+strata-q36: context 1024 cells, prompt chunk 4096, MTP block loaded, 38.72 GiB of VRAM free
+strata-q36: every routed expert in VRAM (18.75 GiB) in 40.7 s
+strata-q36: warmed up in 3.7 s (one prompt chunk, a decode step)
+gen: 11751 11 264 3177 34756 364 1141 25438 57902 1680 430 279 242476 300 21262 11 279 9440 46890 15849 11 321 279 42027 9141 368 54832 13 11751 369 1048 10919
+strata-q36: prompt 5 tokens in 89.0 ms (56.2 tok/s), 32 generated in 1623.7 ms (19.7 tok/s)
+
+===== verdict_consistency.txt =====
+PASS  AC-1  build exit 0 + signed binary + oracle dump intact  (artifacts/ac1-build.txt)
+PASS  AC-2  reference set exists, P1 reproduces the signed run1 IDs  (artifacts/token_parity.txt)
+PASS  AC-3  token parity zero mismatches  (artifacts/token_parity.txt)
+PASS  AC-4  KL ceiling PASS on all three prompts  (artifacts/kl_summary.txt)
+PASS  AC-5  two runs per prompt byte-identical  (artifacts/determinism.txt)
+PASS  AC-6  build-deepseek --families lists deepseek  (artifacts/flip.txt)
+PASS  AC-6  native run without --parity-run emits AC-3 tokens  (artifacts/flip.txt)
+PASS  AC-6  build-hip --families does NOT list deepseek  (artifacts/flip.txt)
+PASS  AC-6  build-hip --native refuses (exit 2, named)  (artifacts/flip.txt)
+PASS  AC-7  no-dump run exits 0 and writes no dump file  (artifacts/ac7-nodump.txt)
+PASS  AC-8  Qwen regression: 32 IDs bit-identical to HO-007  (artifacts/qwen_regression.txt)
+PASS  AC-8  model_family_test ALL PASSED, exit 0  (artifacts/model_family_test.txt)
+PASS  AC-8  gguf_geometry_test all passed, exit 0  (artifacts/gguf_geometry_test.txt)
+PASS  AC-9  geometry assertions: 11 fields, none FAIL  (artifacts/flip.txt)
+PASS  AC-12  block-0 input assertion vs token_embd present and ok  (artifacts/flip.txt)
+PASS  AC-12  block-0 assertion in every engine run  (artifacts/runs/engine_p1_tokens.txt)
+PASS  AC-12  block-0 assertion P2  (artifacts/runs/engine_p2_tokens.txt)
+PASS  AC-12  block-0 assertion P3  (artifacts/runs/engine_p3_tokens.txt)
+PASS  AC-10  patch applies on baf16363 + 0001 + 0002 + 0003  (patches/apply-check.txt)
+PASS  AC-10  cumulative stat recorded  (artifacts/patch-stat.txt)
+PASS  AC-2  oracle context: margins table covers 3x16 steps  (artifacts/margins.txt)
+
+checks: 21, failures: 0
+RESULT: PASS
+
