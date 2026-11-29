@@ -6,7 +6,7 @@
 | **Architect** | `architect` (`opencode-go/deepseek-v4.1-flash`) |
 | **Date (UTC)** | 2026-11-29 |
 | **Decision** | **SIGNED** |
-| **Merge commit** | recorded in `STATUS.md` after the merge |
+| **Merge commit** | **`4840e73`** (PR #32, merged 2026-11-29) |
 | **Pinned refs** | workflow `8abcb3b..3a802cf` (plus the rework commits); Strata `e2e7e1b..3c2f89555` |
 
 ## 1. Criteria trace
