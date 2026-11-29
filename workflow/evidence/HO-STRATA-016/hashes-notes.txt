@@ -74,13 +74,33 @@ and the strict gate treats them as findings).
   family guard is header-inline (`model_family.hpp`) and the refusal exits at
   `src/program/generate.cpp:4854-4862` before any stream is created. The stock
   failure is kept verbatim in `artifacts/build-noengine.txt`.
+- **The oracle harness binary** `/tmp/opencode/oracle_s5` is machine-local build
+  output, not repo state; rebuild is pinned by the llama.cpp commit
+  `78e05298f0d68abff41d08d79fa7469264b2aff0` (`/tmp/opencode/llama-ref`) plus
+  the committed source above.
 - The RW-1 re-run wrote its dumps to `/tmp/opencode/HO-STRATA-016-rw1/`; all
   twelve `cmp` byte-identical (exit 0) to the pinned digests in the table below,
   so they carry the same SHA-256 and are not listed twice
   (`artifacts/rerun-acceptance.txt`).
-  state; rebuild is pinned by the llama.cpp commit
-  `78e05298f0d68abff41d08d79fa7469264b2aff0` (`/tmp/opencode/llama-ref`) plus
-  the committed source above.
+- **RW-HO-STRATA-016-1 packaging (2026-11-29).** `artifacts/rerun-acceptance.txt`
+  is the moved-in capture; the two generators that produced it are committed in
+  this bundle — `scripts/rw1-rerun.sh` and `scripts/rw1-gate.py` — and are
+  byte-identical to the files that ran (`cmp` exit 0 against the originals in
+  `/tmp/opencode`, recorded in `commands.log`). `scripts/verdict_check.py` was
+  extended in the rework (21 checks → 34: +7 for the no-engine negative
+  direction, +6 for the re-run); the row `no-engine --families omits deepseek`
+  was re-scoped in the packaging commit from a section bounded at the next
+  heading to the command's own stdout block and its own `exit:` line, because the
+  capture's contrast prose *after* the exit code names `deepseek` deliberately —
+  the check got **tighter** (the families output must be exactly `qwen4exp`), not
+  weaker. The commit-pins table above records the **pre-rework** versions of
+  `scripts/verdict_check.py` and `commands.log` at `69fff7f2` (both rows still
+  verify against that commit); the versions that produced this bundle's artifacts
+  are the repo-tracked files, pinned by the SHA-256 in `hashes.txt` — and
+  `artifacts/verdict-consistency.txt` carries the digest of the `verdict_check.py`
+  that ran, so the tool is identified by digest as well as by path.
+  `workflow/tools/check_bundle.py` is unchanged at its pinned digest
+  `f81e51da…`, so the AC-11 gate ran the same tool as at CODER_DONE.
 
 ## External / machine-local artifact hashes (not repo-relative)
 

@@ -6,7 +6,7 @@
 | **Commit / branch (Strata)** | `3c2f895552963403a71249702a676ee61d532e3c` on `strata-016-deepseek-s5` (prev `59c83e2e8b5b24903dd087924f7bd47dcc297817`, base `e2e7e1b347b4ac39cf51e7bf3eecaaf771a933f4`) |
 | **Commit / branch (workflow)** | `wp/strata-016-deepseek-s5`; the capture commit carrying every pinned bundle file: see `hashes-notes.txt` §Commit pins (C1) |
 | **Author / date (UTC)** | Primary Coder / 2026-11-27 |
-| **Rework** | **RW-HO-STRATA-016-1** (2026-11-29, Option A — architect decision DEC-053): AC-6's negative direction re-proven from a **no-engine build of the reviewed tree** (`artifacts/flip-no-engine.txt`); manifest §5's unsourced `47.0 GiB` corrected to the sourced `45.970 GiB` and the device-memory variance recorded as incidental. **Evidence only** — no code change, no arithmetic change, no scope change; AC-1..AC-5 and AC-7..AC-13 are unchanged. |
+| **Rework** | **RW-HO-STRATA-016-1** (2026-11-29, Option A — architect decision DEC-053): AC-6's negative direction re-proven from a **no-engine build of the reviewed tree** (`artifacts/flip-no-engine.txt`, built per `artifacts/build-noengine.txt`); manifest §5's unsourced `47.0 GiB` corrected to the sourced `45.970 GiB` and the device-memory variance recorded as incidental; the **full acceptance set re-run** after the capture (`artifacts/rerun-acceptance.txt`: 0/48 token gate, KL and dumps byte-identical, `build-hip/strata` unchanged). Verdict consistency extended **21 → 34** checks, the evidence gate re-converged at **86 checks, 0 warnings**. **Evidence only** — no code change, no arithmetic change, no scope change; AC-1..AC-5 and AC-7..AC-13 are unchanged. |
 | **Environment** | Linux 7.0.0-42-generic · AMD gfx1150 (Radeon 890M iGPU, Ryzen AI 9 HX 370) · ROCm 10.1 (`/opt/rocm/core-10.1`, HIP 7.16.26385, clang 24.0.0git) · cmake 3.28.3 · gcc 13.3.0 · Python 3.14.10 |
 | **Working directory** | `/home/kupipi/Documents/git/strata` for engine/oracle commands; `/home/kupipi/Documents/git/gfx1150-inference` for bundle commands |
 
@@ -28,6 +28,7 @@ captures to `/tmp` then move, `;` never `&&`). Key commands:
 | 9 | `python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-016 --strict` | gfx1150-inference | 0 | `artifacts/check_bundle.txt` |
 | 10 | **RW-1:** `cmake -B build-noengine … -DSTRATA_HIP_GFX906=ON -DCMAKE_HIP_ARCHITECTURES=gfx906 -DSTRATA_BUILD_TESTS=ON` + `cmake --build build-noengine --target strata model_family_test -j$(nproc)` | Strata | 0,0 | `artifacts/build-noengine.txt` |
 | 11 | **RW-1:** the three no-engine captures: `./build-noengine/strata --families`; `./build-noengine/strata --native $PACK --tokens 549,6077,280,7239,317 --max-new 16`; `./build-noengine/model_family_test` | Strata | 0,2,0 | `artifacts/flip-no-engine.txt` |
+| 12 | **RW-1:** the full acceptance re-run: `bash workflow/evidence/HO-STRATA-016/scripts/rw1-rerun.sh` (oracle ×6, engine ×6 incl. run2, both tests, `--families`, the token gate via `scripts/rw1-gate.py`, `cmp` against the pinned dumps and the stored artifacts) | Strata | 0 | `artifacts/rerun-acceptance.txt` |
 
 ## 2. Acceptance criteria ↔ evidence
 
@@ -43,8 +44,8 @@ captures to `/tmp` then move, `;` never `&&`). Key commands:
 | AC-8 | Qwen regression + tests: the 32 HO-007 IDs; both tests exit 0 incl. updated `--families`/refusal tests | cmds 4,7, `./build-deepseek/model_family_test`, `./build-deepseek/gguf_geometry_test` | `gen: 11751 11 264 3177 34756 364 1141 25438 57902 1680 430 279 242476 300 21262 11 279 9440 46890 15849 11 321 279 42027 9141 368 54832 13 11751 369 1048 10919` — `diff` vs HO-007 exit 0 (bit-identical); `model_family_test` ALL PASSED exit 0; `gguf_geometry_test` all passed exit 0 | PASS |
 | AC-9 | Geometry/route assertions unchanged | startup block in `artifacts/flip.txt`, `artifacts/runs/engine_p*_tokens.txt` | the 11 fields still asserted, all `ok` | PASS |
 | AC-10 | Patch measured, exported, applies | `git diff --stat e2e7e1b..HEAD` / `baf16363..HEAD`; `patches/0004-s5-tokens.patch`; apply-check | S5 delta: 5 files, +181 / −57. Cumulative through S4a+S4b+S5 (`baf16363..HEAD`): **15 files, +1,782 / −33**. 0004 applies (`git apply --check` exit 0) on `baf16363`+0001+0002+0003 (each exit 0) | PASS |
-| AC-11 | Evidence gate | cmd 9 | `check_bundle.py … --strict` — `RESULT: PASS` in `artifacts/check_bundle.txt` (its own tail carries the verdict; stored via the DEC-041 §2 fixed-point loop, proof in §4 below) | PASS |
-| AC-12 | Carried audit criteria (A12, A14, A18, A10/11/13/16) | `scripts/verdict_check.py`, this manifest §4 | verdict-consistency covers **all 21 PASS-cited artifact claims** with a recorded command (`artifacts/verdict-consistency.txt`, exit 0); block-0 assertion via `token_embd` present in every engine run; gap convention stated (§4); env row corrected with actual kernel/Python (A10); AC-8 wording as the handoff; no placeholders in labels (A13); generators committed and re-run (§4, A16) | PASS |
+| AC-11 | Evidence gate | cmd 9 | `check_bundle.py … --strict` — `RESULT: PASS (86 checks, 0 warnings)` in `artifacts/check_bundle.txt` (73 at HO-016 CODER_DONE; **+5** `B2-hash-verify` for the rework files now listed in `hashes.txt` — `artifacts/flip-no-engine.txt`, `artifacts/build-noengine.txt`, `artifacts/rerun-acceptance.txt`, `scripts/rw1-rerun.sh`, `scripts/rw1-gate.py` — and **+8** `B6-pins` for the Strata `3c2f89555` provenance rows `hashes-notes.txt` gained in the rework, which the stored 73-check output predated). Its own tail carries the verdict; stored via the DEC-041 §2 fixed-point loop, proof in §4 below) | PASS |
+| AC-12 | Carried audit criteria (A12, A14, A18, A10/11/13/16) | `scripts/verdict_check.py`, this manifest §4 | verdict-consistency covers **all 34 PASS-cited artifact claims** with a recorded command (`artifacts/verdict-consistency.txt`, exit 0; 21 at HO-016 CODER_DONE → **34** in RW-HO-STRATA-016-1: +7 for the no-engine negative direction, +6 for the acceptance re-run); block-0 assertion via `token_embd` present in every engine run; gap convention stated (§4); env row corrected with actual kernel/Python (A10); AC-8 wording as the handoff; no placeholders in labels (A13); generators committed and re-run (§4, A16) | PASS |
 | AC-13 | No claim without an artifact | every row above cites a command in `commands.log` and a file under this bundle; the KL/parity/margin/flip/regression numbers appear verbatim in `artifacts/*` | grep-verified by QAQC re-run of the cited commands | PASS |
 
 ## 3. Artifacts and hashes
@@ -128,8 +129,24 @@ engine including run2).
 - **Fixed point (AC-11, DEC-041 §2):** `artifacts/check_bundle.txt` was
   produced after the final capture and the hashes; the loop was iterated until
   a fresh `--strict` run on the committed tree was byte-identical (`cmp` exit 0)
-  to the stored file. Raw proof lines live in `commands.log` / this file's
-  history; QAQC reproduces by simply re-running cmd 9.
+  to the stored file. Re-iterated in RW-HO-STRATA-016-1 after the rework files
+  entered `hashes.txt` (+5 `B2-hash-verify`) and the Strata `3c2f89555` provenance
+  rows entered the `hashes-notes.txt` pin table (+8 `B6-pins`, rows the stored
+  73-check output predated): `RESULT: PASS (86 checks, 0 warnings)`, and the last pass
+  is a fresh run against the **committed** tree (`cmp` exit 0 — the recorded
+  command sequence is in `commands.log`, "RW-1 packaging"). Raw proof lines live
+  in `commands.log` / this file's history; QAQC reproduces by simply re-running
+  cmd 9.
+- **RW-HO-STRATA-016-1 re-run (nothing else moved):** `artifacts/rerun-acceptance.txt`
+  is the full acceptance set re-run after the no-engine capture — token gate
+  recomputed from fresh runs (**0/48**), the KL tables and `kl_summary.txt`
+  byte-identical (`cmp` exit 0 ×3 + the summary), run1 vs run2 dumps `cmp` exit 0
+  ×3, all twelve fresh dumps `cmp` exit 0 against the pinned
+  `/tmp/opencode/HO-STRATA-016-dumps/`, both engine-build tests exit 0, and
+  `build-hip/strata` still `d58ee2398596d1a100c15d5b9459e24bd86854cb5e5fb7ce88dbc6c7ed9f5858`
+  (guard rail: neither tree rebuilt). It is regenerable: the capture driver and
+  the gate are committed as `scripts/rw1-rerun.sh` and `scripts/rw1-gate.py`,
+  byte-identical to the files that ran.
 - **KL context curves** (engine‖Q4_K, Q4_K‖f32) are reported per DEC-047 §3
   and are **not** gates; the step-3/step-2 peaks (3.20e-01 / 3.32e-01) sit on
   the *shipment* comparison and the quantization gap, not on the gated curve.

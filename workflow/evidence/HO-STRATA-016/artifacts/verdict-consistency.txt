@@ -1,8 +1,12 @@
 Verdict-consistency check — every artifact cited as PASS must contain its own verdict (audit A12).
+Extended for RW-HO-STRATA-016-1 (Option A, DEC-053): 34 checks — the 21 signed at HO-016 CODER_DONE, plus 7 for the
+no-engine negative direction (6 in artifacts/flip-no-engine.txt, 1 in artifacts/build-noengine.txt) and 6 for the full
+acceptance re-run (artifacts/rerun-acceptance.txt). Every PASS-cited artifact claim in the manifest is covered.
 
 Command:
   $ python3 workflow/evidence/HO-STRATA-016/scripts/verdict_check.py
 cwd: /home/kupipi/Documents/git/gfx1150-inference
+script: workflow/evidence/HO-STRATA-016/scripts/verdict_check.py  sha256=373481ed9c6b855cc0c8504a7ddba8b9c67045e1023a89649e4187858c1b6ec9
 
 PASS  AC-1  build exit 0 + signed binary + oracle dump intact  (artifacts/ac1-build.txt)
 PASS  AC-2  reference set exists, P1 reproduces the signed run1 IDs  (artifacts/token_parity.txt)
@@ -12,7 +16,20 @@ PASS  AC-5  two runs per prompt byte-identical  (artifacts/determinism.txt)
 PASS  AC-6  build-deepseek --families lists deepseek  (artifacts/flip.txt)
 PASS  AC-6  native run without --parity-run emits AC-3 tokens  (artifacts/flip.txt)
 PASS  AC-6  build-hip --families does NOT list deepseek  (artifacts/flip.txt)
-PASS  AC-6  build-hip --native refuses (exit 2, named)  (artifacts/flip.txt)
+PASS  AC-6  build-hip --native stops at the PLE guard, NOT the named refusal (the stale binary the audit rejected: it cannot print it)  (artifacts/flip.txt)
+PASS  AC-6  no-engine build: the tree is unmodified at 3c2f89555  (artifacts/flip-no-engine.txt)
+PASS  AC-6  no-engine --families omits deepseek (exit 0)  (artifacts/flip-no-engine.txt)
+PASS  AC-6  no-engine --native prints the NAMED family refusal, exit 2  (artifacts/flip-no-engine.txt)
+PASS  AC-6  no-engine model_family_test compiles the REFUSAL branch, ALL PASSED exit 0  (artifacts/flip-no-engine.txt)
+PASS  AC-6  no-engine strata carries the family name (count 1) where the stale build-hip carries 0  (artifacts/flip-no-engine.txt)
+PASS  AC-6  the no-engine binaries are digested, and the untouched trees keep their digests  (artifacts/flip-no-engine.txt)
+PASS  AC-6  the no-engine configuration's build log: stock build fails, disclosed flag alias, engine target absent  (artifacts/build-noengine.txt)
+PASS  AC-3  rework re-run: token gate still 0/48  (artifacts/rerun-acceptance.txt)
+PASS  AC-4  rework re-run: KL tables and the summary byte-identical  (artifacts/rerun-acceptance.txt)
+PASS  AC-5  rework re-run: run1 vs run2 dumps cmp exit 0 x3  (artifacts/rerun-acceptance.txt)
+PASS  AC-1  rework re-run: the signed binary is still d58ee239… and the engine binary 8b84f55a…  (artifacts/rerun-acceptance.txt)
+PASS  AC-8  rework re-run: both engine-build tests still exit 0  (artifacts/rerun-acceptance.txt)
+PASS  AC-9  rework re-run: the 11 geometry fields still asserted, none FAIL  (artifacts/rerun-acceptance.txt)
 PASS  AC-7  no-dump run exits 0 and writes no dump file  (artifacts/ac7-nodump.txt)
 PASS  AC-8  Qwen regression: 32 IDs bit-identical to HO-007  (artifacts/qwen_regression.txt)
 PASS  AC-8  model_family_test ALL PASSED, exit 0  (artifacts/model_family_test.txt)
@@ -26,6 +43,6 @@ PASS  AC-10  patch applies on baf16363 + 0001 + 0002 + 0003  (patches/apply-chec
 PASS  AC-10  cumulative stat recorded  (artifacts/patch-stat.txt)
 PASS  AC-2  oracle context: margins table covers 3x16 steps  (artifacts/margins.txt)
 
-checks: 21, failures: 0
+checks: 34, failures: 0
 RESULT: PASS
 verdict_check exit: 0

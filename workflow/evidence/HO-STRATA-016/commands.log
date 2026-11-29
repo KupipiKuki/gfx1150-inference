@@ -158,6 +158,7 @@ done
 # ---------------------------------------------------------------- AC-12 verdict consistency
 python3 workflow/evidence/HO-STRATA-016/scripts/verdict_check.py
 # 21 checks, 0 failures, RESULT: PASS, exit 0 -> artifacts/verdict-consistency.txt
+# (the HO-STRATA-016 CODER_DONE run; RW-HO-STRATA-016-1 re-runs it with 34 checks — see below)
 
 # ---------------------------------------------------------------- logits dumps (external, regenerable)
 mv /tmp/opencode/s5-final/engine_p{1,2,3}_logits_full.bin /tmp/opencode/s5-final/engine_p{1,2,3}_run2_logits_full.bin \
@@ -201,6 +202,40 @@ LD_LIBRARY_PATH=$LIBORACLE $ORACLE --model $F32  --tokens $T --n 16 --dump-logit
 python3 workflow/evidence/HO-STRATA-016/scripts/compute_kl.py --engine … --q4k … --f32 … --prompt P{i}   # ×3, then cmp vs artifacts/runs/kl_p{i}.txt
 sha256sum build-hip/strata build-deepseek/strata    # d58ee239…, 8b84f55a… unchanged (guard rail)
 # -> artifacts/rerun-acceptance.txt (raw outputs + cmp/diff/exit codes of the re-run)
+# The re-run is regenerable from the bundle: the two scripts that produced it are committed —
+#   scripts/rw1-rerun.sh   (the capture driver; writes /tmp/opencode/rw1-rerun.txt, then it was moved in)
+#   scripts/rw1-gate.py    (recomputes the AC-3 token gate from the fresh runs)
+# and the committed copies are byte-identical to the files that ran (`cmp` exit 0, below).
+# NOT re-executed in the packaging session (the GPU acceptance is the one already captured at
+# 2026-11-29T22:30:49Z); to reproduce it, run from /home/kupipi/Documents/git/strata:
+mkdir -p /tmp/opencode/HO-STRATA-016-rw1
+cp workflow/evidence/HO-STRATA-016/scripts/rw1-gate.py /tmp/opencode/rw1-gate.py   # rw1-rerun.sh calls the gate by this path
+bash workflow/evidence/HO-STRATA-016/scripts/rw1-rerun.sh                          # ~4 min; writes /tmp/opencode/rw1-rerun.txt
+
+# ---------------------------------------------------------------- RW-1 packaging (this session)
+# 1. the re-run capture and the two scripts into the bundle (capture was taken to /tmp first, DEC-041 §2)
+mv /tmp/opencode/rw1-rerun.txt workflow/evidence/HO-STRATA-016/artifacts/rerun-acceptance.txt ; echo "exit $?"           # 0
+cp /tmp/opencode/rw1-rerun.sh workflow/evidence/HO-STRATA-016/scripts/rw1-rerun.sh ; echo "exit $?"                     # 0
+cp /tmp/opencode/rw1-gate.py  workflow/evidence/HO-STRATA-016/scripts/rw1-gate.py  ; echo "exit $?"                     # 0
+cmp /tmp/opencode/rw1-rerun.sh workflow/evidence/HO-STRATA-016/scripts/rw1-rerun.sh ; echo "cmp exit $?"                # 0 (committed copy == the script that ran)
+cmp /tmp/opencode/rw1-gate.py  workflow/evidence/HO-STRATA-016/scripts/rw1-gate.py  ; echo "cmp exit $?"                # 0
+# 2. verdict consistency, extended script (21 -> 34 checks: +7 no-engine, +6 re-run)
+python3 workflow/evidence/HO-STRATA-016/scripts/verdict_check.py > /tmp/opencode/rw1-verdict-out.txt 2>&1 ; echo "exit $?"   # 0
+#    artifacts/verdict-consistency.txt = the capture with the command/cwd/script-digest header, moved in
+mv /tmp/opencode/rw1-verdict-consistency.txt workflow/evidence/HO-STRATA-016/artifacts/verdict-consistency.txt ; echo "exit $?"  # 0
+# 3. test-output.txt rebuilt AFTER the final capture (DEC-041 §2): the 2026-11-27 body is carried
+#    verbatim up to the AC-12 tail; the no-engine, build-noengine and re-run blocks are spliced in from
+#    their artifacts, and the AC-12 tail is the 34-check run above. Assembled in /tmp, then moved.
+bash /tmp/opencode/rw1-assemble-test-output.sh          # writes /tmp/opencode/rw1-test-output.txt
+mv /tmp/opencode/rw1-test-output.txt workflow/evidence/HO-STRATA-016/test-output.txt ; echo "exit $?"    # 0
+# 4. hashes: every new/changed bundle file re-hashed into hashes.txt (repo-relative, sha256sum format)
+#    — see hashes-notes.txt for what is pinned by commit instead (mutable inputs).
+# 5. the AC-11 fixed point (DEC-041 §2): run --strict, store the output, re-hash, commit, re-run, cmp.
+python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-016 --strict > /tmp/opencode/cb1.txt 2>&1 ; echo "exit $?"
+cp /tmp/opencode/cb1.txt workflow/evidence/HO-STRATA-016/artifacts/check_bundle.txt ; sha256sum workflow/evidence/HO-STRATA-016/artifacts/check_bundle.txt   # digest -> hashes.txt
+git add -A workflow/evidence/HO-STRATA-016 ; git commit   # subject "RW-HO-STRATA-016-1: …" — see git log
+python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-016 --strict > /tmp/opencode/cb2.txt 2>&1 ; echo "exit $?"
+cmp /tmp/opencode/cb2.txt workflow/evidence/HO-STRATA-016/artifacts/check_bundle.txt ; echo "fixed point cmp exit $?"      # 0 = the stored file IS a fresh run on the committed tree
 
 # ---------------------------------------------------------------- bundle gates
 python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-016 --strict

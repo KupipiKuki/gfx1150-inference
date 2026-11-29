@@ -25,6 +25,27 @@ def section(text: str, start: str, end: str | None = None) -> str:
     return text[i:] if j < 0 else text[i:j]
 
 
+def run_output(text: str, cmd: str) -> tuple[str, str]:
+    """(the lines `cmd` printed, its `exit:` line) from a capture.
+
+    Stricter than section(): it stops at the command's own exit code, so a
+    commentary line the capture adds *after* the run — e.g. the with-engine
+    contrast that names `deepseek` — can neither satisfy nor break the
+    predicate. Returns ("", "") when the command is not in the file.
+    """
+    i = text.find(cmd)
+    if i < 0:
+        return "", ""
+    j = text.find("\n", i)                      # end of the command line
+    if j < 0:
+        return "", ""
+    k = text.find("exit:", j + 1)               # this command's recorded exit code
+    if k < 0:
+        return "", ""
+    e = text.find("\n", k)
+    return text[j + 1:k], (text[k:] if e < 0 else text[k:e])
+
+
 # (AC, description, file, predicate)
 CHECKS = [
     ("AC-1", "build exit 0 + signed binary + oracle dump intact", "artifacts/ac1-build.txt",
@@ -55,8 +76,15 @@ CHECKS = [
      lambda t: "3c2f89555ad5723e4ecfa8e1995fc8921d93b556" in t
                and "$ git status --porcelain" in t and "=== the reviewed tree, unmodified" in t),
     ("AC-6", "no-engine --families omits deepseek (exit 0)", "artifacts/flip-no-engine.txt",
-     lambda t: (lambda s: "qwen4exp" in s and "deepseek" not in s and "exit: 0" in s)(
-         section(t, "./build-noengine/strata --families", "=== 2a."))),
+     # run_output(), not section(): the capture's contrast line *after* the exit
+     # code names `deepseek` on purpose (it records what the engine build prints).
+     # A section bounded at "=== 2a." swallowed that prose and failed on it. This
+     # tests the command's own stdout block and its own exit code — a tighter
+     # scope (the families line must be exactly `qwen4exp`), not a weaker check.
+     lambda t: (lambda out, code: out.strip() == "qwen4exp"
+                and "deepseek" not in out and "qwen35moe" not in out
+                and code == "exit: 0")(
+         *run_output(t, "./build-noengine/strata --families\n"))),
     ("AC-6", "no-engine --native prints the NAMED family refusal, exit 2", "artifacts/flip-no-engine.txt",
      lambda t: (lambda s: "DeepSeek-MoE-16B-base (architecture 'deepseek') is recognised by Strata but this build does not run it yet" in s
                 and "exit: 2" in s)(

@@ -3,8 +3,10 @@ PASS B1-structure hashes.txt exists
 PASS B1-structure commands.log exists
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/ac1-build.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/ac7-nodump.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/build-noengine.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/check_bundle.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/determinism.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/flip-no-engine.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/flip.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/gguf_geometry_test.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/kl_summary.txt
@@ -12,6 +14,7 @@ PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/margins.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/model_family_test.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/patch-stat.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/qwen_regression.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/rerun-acceptance.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/runs/engine_p1_nodump_tokens.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/runs/engine_p1_run2_tokens.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/runs/engine_p1_tokens.txt
@@ -37,6 +40,8 @@ PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/patches/0004-s5-tokens.p
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/patches/apply-check.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/scripts/compute_kl.py
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/scripts/oracle_s5.cpp
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/scripts/rw1-gate.py
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/scripts/rw1-rerun.sh
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/scripts/top2_margin.py
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/scripts/verdict_check.py
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/test-output.txt
@@ -47,7 +52,7 @@ PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-014/scripts/oracle_nodes.cpp
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-007/artifacts/generated-token-ids.txt
 PASS B3-hash-coverage all files listed
 PASS B4-tracked all files tracked
-PASS B4-tracked git status clean
+FAIL B4-tracked git status not clean for bundle
 PASS B5-not-ignored no bundle file ignored
 PASS B6-pins pin ok: 69fff7f2186eb1e47916fb4c1d2c6dcf0351155c:workflow/evidence/HO-STRATA-016/scripts/oracle_s5.cpp
 PASS B6-pins pin ok: 69fff7f2186eb1e47916fb4c1d2c6dcf0351155c:workflow/evidence/HO-STRATA-016/scripts/compute_kl.py
@@ -69,6 +74,14 @@ PASS B6-pins pin ok: 3c2f89555ad5723e4ecfa8e1995fc8921d93b556:src/deepseek/ds_f3
 PASS B6-pins pin ok: 3c2f89555ad5723e4ecfa8e1995fc8921d93b556:src/deepseek/ds_f32_matvec.cuh
 PASS B6-pins pin ok: 3c2f89555ad5723e4ecfa8e1995fc8921d93b556:src/deepseek/ds_kernels.cu
 PASS B6-pins pin ok: 3c2f89555ad5723e4ecfa8e1995fc8921d93b556:src/deepseek/ds_kernels.cuh
+PASS B6-pins pin ok: 3c2f89555ad5723e4ecfa8e1995fc8921d93b556:src/program/generate.cpp
+PASS B6-pins pin ok: 3c2f89555ad5723e4ecfa8e1995fc8921d93b556:CMakeLists.txt
+PASS B6-pins pin ok: 3c2f89555ad5723e4ecfa8e1995fc8921d93b556:tests/core/model_family_test.cpp
+PASS B6-pins pin ok: 3c2f89555ad5723e4ecfa8e1995fc8921d93b556:cmake/strata_gpu_engine.cmake
+PASS B6-pins pin ok: 3c2f89555ad5723e4ecfa8e1995fc8921d93b556:include/strata/artifact/model_family.hpp
+PASS B6-pins pin ok: 3c2f89555ad5723e4ecfa8e1995fc8921d93b556:include/strata/platform/hip_compat/strata_hip.h
+PASS B6-pins pin ok: 3c2f89555ad5723e4ecfa8e1995fc8921d93b556:cmake/hip_backend.cmake
+PASS B6-pins pin ok: 3c2f89555ad5723e4ecfa8e1995fc8921d93b556:src/core/dflash2.cpp
 PASS B7-secrets no credential-shaped strings
 PASS B8-read-only git status unchanged
-RESULT: PASS (73 checks, 0 warnings)
+RESULT: FAIL (86 checks, 0 warnings)
