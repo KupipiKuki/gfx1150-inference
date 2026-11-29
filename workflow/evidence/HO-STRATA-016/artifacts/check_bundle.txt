@@ -13,6 +13,7 @@ PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/kl_summary.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/margins.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/model_family_test.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/patch-stat.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/qaqc-review.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/qwen_regression.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/rerun-acceptance.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/runs/engine_p1_nodump_tokens.txt
@@ -85,4 +86,4 @@ PASS B6-pins pin ok: 3c2f89555ad5723e4ecfa8e1995fc8921d93b556:cmake/hip_backend.
 PASS B6-pins pin ok: 3c2f89555ad5723e4ecfa8e1995fc8921d93b556:src/core/dflash2.cpp
 PASS B7-secrets no credential-shaped strings
 PASS B8-read-only git status unchanged
-RESULT: PASS (87 checks, 0 warnings)
+RESULT: PASS (88 checks, 0 warnings)
