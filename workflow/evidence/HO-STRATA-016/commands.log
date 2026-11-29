@@ -226,7 +226,10 @@ mv /tmp/opencode/rw1-verdict-consistency.txt workflow/evidence/HO-STRATA-016/art
 # 3. test-output.txt rebuilt AFTER the final capture (DEC-041 §2): the 2026-11-27 body is carried
 #    verbatim up to the AC-12 tail; the no-engine, build-noengine and re-run blocks are spliced in from
 #    their artifacts, and the AC-12 tail is the 34-check run above. Assembled in /tmp, then moved.
-bash /tmp/opencode/rw1-assemble-test-output.sh          # writes /tmp/opencode/rw1-test-output.txt
+bash workflow/evidence/HO-STRATA-016/scripts/rw1-assemble-test-output.sh   # writes /tmp/opencode/rw1-test-output.txt
+#   (the assembler is committed; it reads the 2026-11-27 body from git at 4508f31 and the RW
+#    sections from artifacts/, so it is idempotent and outlives the session. Re-run after the
+#    final capture; it reproduces the committed test-output.txt byte-identically — `cmp` exit 0.)
 mv /tmp/opencode/rw1-test-output.txt workflow/evidence/HO-STRATA-016/test-output.txt ; echo "exit $?"    # 0
 # 4. hashes: every new/changed bundle file re-hashed into hashes.txt (repo-relative, sha256sum format)
 #    — see hashes-notes.txt for what is pinned by commit instead (mutable inputs).
