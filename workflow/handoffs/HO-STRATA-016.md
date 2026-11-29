@@ -4,8 +4,8 @@
 |---|---|
 | **ID** | HO-STRATA-016 |
 | **Type** | ARCHITECT_TO_CODER |
-| **State** | **CODER_DONE** (2026-11-27) — implemented on Strata `strata-016-deepseek-s5` @ `3c2f89555`; bundle `workflow/evidence/HO-STRATA-016/`; see §11 and the CODER_TO_QAQC record |
-| **Created / updated (UTC)** | 2026-11-27 / 2026-11-27 |
+| **State** | **AUDIT_REVIEW** (2026-11-29) — QAQC **PASS** on `opencode-go/glm-5.3-flash`; report `workflow/reports/qaqc/HO-STRATA-016-qaqc.md`; implemented on Strata `strata-016-deepseek-s5` @ `3c2f89555`; bundle `workflow/evidence/HO-STRATA-016/`; see §11, §13, §15 |
+| **Created / updated (UTC)** | 2026-11-27 / 2026-11-29 |
 | **From → To** | Architect → Primary Coder (`coder-primary`) |
 | **Work package** | `deepseek-s5` |
 | **Branch (workflow)** | `wp/strata-016-deepseek-s5` / base `main` @ `8abcb3bd0e85c52788a09742f8081e17e9cda2c5` |
@@ -291,3 +291,24 @@ brief §6; the 10 re-run commands are in brief §7.
 
 The coder ran on `alibaba-token-plan/qwen3.8-flash` (DEC-049); QAQC must use a
 different model family (R4). The executor records its model in the report.
+
+## 15. QAQC review — PASS (2026-11-29)
+
+- **Reviewer:** `qaqc` subagent, model `opencode-go/glm-5.3-flash` (not Qwen;
+  R4 holds; coder ran on `alibaba-token-plan/qwen3.8-flash`, DEC-049).
+- **Verdict:** **PASS**. All AC-1…AC-13 re-run or spot-verified; the gate was
+  re-run from fresh engine runs (0/48), the KL summary reproduced byte-identical
+  (means 6.42e-07 / 2.94e-09 / 1.19e-08; max step 5.99e-06), the flip was
+  verified in both builds, the Qwen 32 IDs are diff-identical to HO-007, and
+  `check_bundle --strict` is PASS 73/0.
+- **Rulings:** (1) the support claim is earned by the token gate, not the KL;
+  (2) DEC-047's absolute ceiling is acceptable and must not be loosened — the
+  token gate is the real guard; (3) the compile-time flip is honest, with one
+  Minor note (`--pack` refuses earlier on `--ple-gguf` than on the family
+  guard; `--native` proves the refusal).
+- **Report:** `workflow/reports/qaqc/HO-STRATA-016-qaqc.md` (prepared by the
+  QAQC session, transcribed by the architect after the agent hit its 50-step
+  cap; raw outputs `/tmp/opencode/qaqc16/`).
+- **Usage:** the QAQC iteration cost `$0.110092` (177,930 in / 11,171 out;
+  `glm-5.3-flash` 51 steps). Checkpoint recorded before the audit.
+- **State:** `AUDIT_REVIEW`. Next: the auditor (`minimax-m3.1-flash`).
