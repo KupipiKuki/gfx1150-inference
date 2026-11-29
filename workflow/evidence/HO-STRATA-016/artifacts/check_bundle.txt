@@ -52,7 +52,7 @@ PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-014/scripts/oracle_nodes.cpp
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-007/artifacts/generated-token-ids.txt
 PASS B3-hash-coverage all files listed
 PASS B4-tracked all files tracked
-FAIL B4-tracked git status not clean for bundle
+PASS B4-tracked git status clean
 PASS B5-not-ignored no bundle file ignored
 PASS B6-pins pin ok: 69fff7f2186eb1e47916fb4c1d2c6dcf0351155c:workflow/evidence/HO-STRATA-016/scripts/oracle_s5.cpp
 PASS B6-pins pin ok: 69fff7f2186eb1e47916fb4c1d2c6dcf0351155c:workflow/evidence/HO-STRATA-016/scripts/compute_kl.py
@@ -84,4 +84,4 @@ PASS B6-pins pin ok: 3c2f89555ad5723e4ecfa8e1995fc8921d93b556:cmake/hip_backend.
 PASS B6-pins pin ok: 3c2f89555ad5723e4ecfa8e1995fc8921d93b556:src/core/dflash2.cpp
 PASS B7-secrets no credential-shaped strings
 PASS B8-read-only git status unchanged
-RESULT: FAIL (86 checks, 0 warnings)
+RESULT: PASS (86 checks, 0 warnings)

@@ -166,7 +166,7 @@ decision before the architect signs** — it is a relaxation of §1.4 item 4's
 
 | Role | Date | Note |
 |---|---|---|
-| Coder | | |
+| Coder | 2026-11-29 | Option A packaged: `artifacts/rerun-acceptance.txt` moved in and its generators committed (`scripts/rw1-rerun.sh`, `scripts/rw1-gate.py`, byte-identical); `verdict_check.py` extended 21 → **34 checks, 34/34 PASS** (one predicate re-scoped to the command's own stdout block — tightened, not weakened); `test-output.txt` rebuilt after the final capture (DEC-041 §2); `hashes.txt` regenerated (49 files, `sha256sum -c` all OK); AC-11 converged at **PASS (86 checks, 0 warnings)** with a fresh `--strict` run on the committed tree `cmp`-identical to the stored file. Evidence only — no code, arithmetic, scope or token-gate change; `build-hip/` and `build-deepseek/` untouched (`d58ee239…`, `8b84f55a…` re-read). Content commit `5c450b2`, then the fixed-point commit. |
 | Auditor (re-check) | | |
 
 **Escalation:** a second failure on the same criterion goes to the architect.
