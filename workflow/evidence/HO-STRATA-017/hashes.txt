@@ -7,6 +7,7 @@ a6fb5b07331bbdcfc47740c2ba18e9b05d960fb9c90b4cdb4c8841c6d7ccdde9  workflow/evide
 e5af36158478dfacea2b7bd02a1443ab495e7f5811b1f24d673570e6d7560f67  workflow/evidence/HO-STRATA-017/artifacts/ac5-rss.txt
 a13c7379f0e11c1cf35433af8e3c9aa78f1c5cedaee73eaee7a007504bac0366  workflow/evidence/HO-STRATA-017/artifacts/ac7.log
 440262b02e78f4ecfac15040cb8385e70f91e03591ab3d9525bbed252feb5092  workflow/evidence/HO-STRATA-017/artifacts/amd-smi-gtt-envelope.txt
+47d610a1f649be770ef09f32653288560f5f73c107dce0f2c35d18f04068e3dd  workflow/evidence/HO-STRATA-017/artifacts/check_bundle.txt
 9d292bcd3df85011927a897d7caa035f89a915fd96f47d14ca014e2aff7b18e2  workflow/evidence/HO-STRATA-017/artifacts/dmesg-after.txt
 9d292bcd3df85011927a897d7caa035f89a915fd96f47d14ca014e2aff7b18e2  workflow/evidence/HO-STRATA-017/artifacts/dmesg-before.txt
 ea56acb6d3d99a7ab9f05baadc3c1368d78cad937187147370944eb48d95b7e3  workflow/evidence/HO-STRATA-017/artifacts/dmesg-health.txt
