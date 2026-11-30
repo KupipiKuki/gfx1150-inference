@@ -9,11 +9,11 @@ AC-3 decode (prompt P1, max-new 1 vs 64):
     reported: the three raw values + median (wall = perf_counter column; the
     GNU time Elapsed column is printed as the independent cross-check).
 
-AC-4 prompt (lengths 512/2048/4095, all max-new 1):
-    per repeat i: slope(512->2048)_i  = 1536 / (wall(2048)_i - wall(512)_i)
-                  slope(2048->4095)_i = 2047 / (wall(4095)_i - wall(2048)_i)
-    reported: the three raw slopes + median per interval, and the median wall
-    per length (slope of medians as a consistency row).
+AC-4 prompt (time-boxed per architect commit f101a98 to 512/2048, one run
+each; 4095 NOT measured — the omission is printed):
+    slope(512->2048)_i = 1536 / (wall(2048)_i - wall(512)_i)
+    reported: the per-repeat slope(s) + median-of-repeats if more than one,
+    and the median (here: single) wall per length.
 
 Usage: analyze.py RUNS_TSV  (pairs/repeats by label convention A1,B1,...,
 p512r1,p2048r1,p4095r1,...)
@@ -56,17 +56,32 @@ def main():
           f"(time-v cross-check median: {statistics.median(evals):.2f})")
     print()
     print("== AC-4 prompt differential (slope of wall vs length, max-new 1) ==")
+    print("-- repeats per length discovered from runs.tsv --")
+    import re as _re
+    present = {}
+    for label in r:
+        m = _re.fullmatch(r"p(\d+)r(\d+)", label)
+        if m:
+            present.setdefault(int(m.group(1)), []).append(int(m.group(2)))
     med_wall = {}
-    for n in (512, 2048, 4095):
-        ws = [w(r, f"p{n}r{i}") for i in (1, 2, 3)]
+    for n in sorted(present):
+        ws = [w(r, f"p{n}r{i}") for i in sorted(present[n])]
         med_wall[n] = statistics.median(ws)
         print(f"p{n}: walls {ws} s, median {med_wall[n]:.3f} s")
+    if 4095 not in present:
+        print("p4095: NOT MEASURED — AC-4 time-boxed to 512/2048 (architect commit "
+              "f101a98: ~1.1 s/position -> ~75 min/run; omission recorded, not a relaxed gate)")
     for n1, n2 in ((512, 2048), (2048, 4095)):
-        dn = n2 - n1
-        sl = [dn / (w(r, f"p{n2}r{i}") - w(r, f"p{n1}r{i}")) for i in (1, 2, 3)]
-        print(f"slope {n1}->{n2}: per-repeat {[round(x, 2) for x in sl]} "
-              f"tok/s, median {statistics.median(sl):.2f} "
-              f"(of medians: {dn / (med_wall[n2] - med_wall[n1]):.2f})")
+        if n1 in present and n2 in present:
+            dn = n2 - n1
+            reps = sorted(set(present[n1]) & set(present[n2]))
+            sl = [dn / (w(r, f"p{n2}r{i}") - w(r, f"p{n1}r{i}")) for i in reps]
+            med = statistics.median(sl)
+            print(f"slope {n1}->{n2}: per-repeat {[round(x, 2) for x in sl]} "
+                  f"tok/s, median {med:.2f} "
+                  f"(of medians: {dn / (med_wall[n2] - med_wall[n1]):.2f})")
+        elif n2 == 4095:
+            print(f"slope {n1}->{n2}: not computable — 4095 arm omitted (time-box)")
 
 
 main()

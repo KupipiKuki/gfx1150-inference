@@ -15,7 +15,7 @@
 
 | # | Profile | What was measured under it |
 |---|---|---|
-| **P-DS** | gfx1150 / Radeon 890M / Ryzen AI 9 HX 370 / ROCm 10.1 / **DeepSeek-MoE-16B-base Q4_K_M** (`f00ecd83…`) / **greedy** / P1 prompt `549,6077,280,7239,317` / 64 generated tokens / `--max-context 4096` (the build's clamp) / block-0 assertion ON (built in) | AC-2 determinism, AC-3 decode baseline, AC-4 prompt baseline (512/2048/4095 + 1), AC-5 GTT/RSS, AC-6 dmesg |
+| **P-DS** | gfx1150 / Radeon 890M / Ryzen AI 9 HX 370 / ROCm 10.1 / **DeepSeek-MoE-16B-base Q4_K_M** (`f00ecd83…`) / **greedy** / P1 prompt `549,6077,280,7239,317` / 64 generated tokens / `--max-context 4096` (the build's clamp) / block-0 assertion ON (built in) | AC-2 determinism, AC-3 decode baseline, AC-4 prompt baseline (**512 / 2048**, 4095 time-boxed out, §3), AC-5 GTT/RSS, AC-6 dmesg |
 | **P-QW** | same host / **Qwen3.6-35B-A3B Q4_K_XL** pack (`Documents/models/gguf/qwen3.6-35b-a3b/`, 22 853 663 008 B) / HO-007 command `--tokens 760,6511,314,9338,369 --n 32 --max-context 1024` / 32 tokens | AC-7 regression on `build-deepseek` **and** `build-hip` |
 
 No claim transfers between profiles, to other quants, other context lengths,
@@ -31,10 +31,13 @@ guarantee and not a target.** (Handoff §5.)
   `--max-new 1` at the same prompt: model load, prompt prefill, process +
   allocator startup cancel in the difference. GNU-time `Elapsed` is the raw
   citation column; three A/B pairs, **median** reported.
-- **2a — context.** The prompt baseline tops at **4095 + 1 = 4096**.
-  **4096 + 1 was never run**: the ds path clamps `max_context` to 4096
-  (`ds_engine.cu:707`) and has no fit guard; `n_total = 4097` would write OOB
-  past the KV cache (carried engine Finding 2, §11 — recorded, not fixed here).
+- **2a/time-box (architect `f101a98`) — context.** Prompt baseline = **512 and
+  2048, one run each** (`--max-new 1`). **4095 is NOT measured**: at the
+  measured 0.88 tok/s the 4095 arm costs ~75 min/run (~6 h for the original
+  3×3 sweep); the architect time-boxed AC-4. Omission recorded, not a relaxed
+  gate. **4096 + 1 was never run** in any case: the ds path clamps
+  `max_context` to 4096 (`ds_engine.cu:707`) with no fit guard — `n_total =
+  4097` writes OOB past the KV cache (carried engine Finding 2, §11).
 - **3 — argv.** Prompts are passed as one long `--tokens` string built from the
   committed token files (`prompts/prompt_<N>.tokens`, `scripts/gen_prompt.py`);
   the ds path has no `--tokens-file`.
@@ -58,9 +61,9 @@ staging was copied in, never edited.
 | # | Criterion | Observed (all values cite artifacts/) | Pass? |
 |---|---|---|---|
 | AC-1 | pins | `artifacts/ac1-pins.txt`: `3c2f89555`, clean; `8b84f55a…`; `d58ee239…`; pack `f00ecd83…`; `ds_engine.cu` `9f49e0b2…` (= HO-016 pin for `3c2f89555`) | **PASS** |
-| AC-2 | 64 greedy tokens, deterministic | `artifacts/ac2-determinism.txt`: cmp B1≡B2, B1≡B3 exit 0; first 16 = `8913 13 185 40619 317 254 6077 280 7239 13 185 40619 317 254 6077 280` (S5 P1) | |
-| AC-3 | decode baseline | `artifacts/ac3-decode.txt`: RAW three pair values + median = MED tok/s; TSV `artifacts/runs.tsv` rows A1–B3 | |
-| AC-4 | prompt baseline | `artifacts/ac4-prompt.txt`: medians per length RAW; slopes 512→2048 RAW / MED; 2048→4095 RAW / MED; generator + token files committed | |
+| AC-2 | 64 greedy tokens, deterministic | `artifacts/ac2-determinism.txt`: cmp B1≡B2 **exit 0**, B1≡B3 **exit 0**; `wc -w` = 64/64/64; first 16 = `8913 13 185 40619 317 254 6077 280 7239 13 185 40619 317 254 6077 280` = S5 P1 reference | **PASS** |
+| AC-3 | decode baseline | `artifacts/ac3-decode.txt` + `artifacts/runs.tsv` rows A1–B3: walls (s, perf_counter) A1 6.552 / B1 77.986 → **0.88**; A2 6.500 / B2 77.022 → **0.89**; A3 6.171 / B3 77.482 → **0.88**; **median 0.88 tok/s** (63/Δ: 0.882/0.893/0.884; GNU-time Elapsed cross-check agrees to the 3rd digit). Warm-up run discarded (`warm64`, 79.181 s). Bad number recorded per §6: ~1.13 s/position on this build — no optimisation attempted | **PASS** (measured; low value is the baseline) |
+| AC-4 | prompt baseline (time-boxed, `f101a98`) | `artifacts/ac4-prompt.txt`: wall(512) RAW, wall(2048) RAW, slope 512→2048 RAW tok/s; **4095 not measured — stated, with reason** (§3); generator + both token files committed | |
 | AC-5 | GTT/RSS | `artifacts/amd-smi-gtt-envelope.txt`: TOTAL_GTT RAW; peak USED_GTT RAW MB; `artifacts/ac5-rss.txt`: VmHWM RAW; no OOM | |
 | AC-6 | dmesg | `artifacts/dmesg-health.txt`: new lines RAW; amdgpu error grep = "none new" / lines | |
 | AC-7 | Qwen regression | `artifacts/qwen-regression.txt`: diff exit 0 on **both** builds vs HO-007 file (`d66cf460…`) | |
@@ -83,6 +86,12 @@ staging was copied in, never edited.
 - **Carried engine finding (from §11, not fixed here):** ds path clamps
   `max_context` to 4096, no fit guard, OOB at `n_prompt + max_new > 4096`.
   A separate bugfix handoff should add the guard.
+- **AC-4 time-box (`f101a98`):** the prompt baseline covers 512→2048 only;
+  the 4095 arm was not measured at this profile's ~1.1 s/position cost, so no
+  rate behaviour beyond 2048 tokens is claimed (linear or otherwise).
+  0.88 tok/s decode is the baseline's headline — **correct but ~20× slower
+  than Qwen3.6's ~19.5 tok/s on the same host/build**; fixing it is a separate
+  performance handoff, not S6.
 - Not tested (out of scope, §2): other quants, other context lengths,
   batching/MTP/speculation, `--serve`, OLMoE, `qwen4exp`, other hardware.
 - The numbers describe the profile P-DS/P-QW rows only; no transfer claim.

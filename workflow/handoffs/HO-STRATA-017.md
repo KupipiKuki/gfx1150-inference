@@ -338,6 +338,20 @@ The numbers are a **baseline**, not a guarantee. Say so in the manifest.
   measurement-scope reduction, not a relaxed gate. The 0.88 tok/s is the
   baseline's headline: DeepSeek is **correct but ~20× slower than Qwen3.6**
   (20 tok/s) on this build. Fixing it is a separate performance handoff, not S6.
+- 2026-11-30 Coder (`coder-primary`): **resumed under the time-box (f101a98).**
+  Record of the interruption, kept verbatim in the bundle: the 3×3 rev-2 sweep's
+  background shell received SIGTERM at 2026-11-30T00:19Z mid-`p512r1` (wrapper
+  row `exit=-15`); per directive the partial data was **discarded** — the TSV
+  row removed, the cut transcript kept for provenance as
+  `artifacts/runs/p512r1-killed.*`, the kill log as
+  `artifacts/phase4-r2-killed.log`. No engine process survived; Strata re-
+  verified clean at `3c2f89555`; `build-hip/strata` re-hashed `d58ee239…`.
+  The two time-boxed arms (`p512r1`, `p2048r1`, `--max-new 1`, one run each)
+  were relaunched at 00:20:42Z through a **detached** (`setsid nohup`) serial
+  driver so a shell/turn boundary cannot kill a measured run mid-flight.
+  4095: **not measured** — stated in the manifest with the cost reason.
+  Enqueue after AC-4: AC-5/AC-6 envelope (dedicated `env64` run), AC-7 on both
+  builds, bundle assembly + gate, then `CODER_DONE`.
 
 ## 12. Task map after this handoff
 
