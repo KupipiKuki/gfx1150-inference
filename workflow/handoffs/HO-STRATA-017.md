@@ -4,7 +4,7 @@
 |---|---|
 | **ID** | HO-STRATA-017 |
 | **Type** | ARCHITECT_TO_CODER |
-| **State** | **READY** (2026-11-29) — measurement handoff; no engine change |
+| **State** | **NEEDS_INFO** (2026-11-29, receiver rejection — returns to Architect) — AC-3/AC-4's checks are untestable on the pinned build; see §11. No measurement started. |
 | **Created / updated (UTC)** | 2026-11-29 / 2026-11-29 |
 | **From → To** | Architect → Primary Coder (`coder-primary`) |
 | **Work package** | `strata-017-s6-envelope` |
@@ -170,28 +170,145 @@ The numbers are a **baseline**, not a guarantee. Say so in the manifest.
 | Role | Name/agent | Date | Decision |
 |---|---|---|---|
 | Sender (Architect) | `architect` (`opencode-go/deepseek-v4.1-flash`) | 2026-11-29 | **READY** |
-| Receiver (Coder) | `coder-primary` (`alibaba-token-plan/qwen3.8-flash`) | | |
+| Receiver (Coder) | `coder-primary` (`alibaba-token-plan/qwen3.8-flash`) | 2026-11-29 | **NEEDS_INFO** — AC-3/AC-4 untestable on pinned build (see §11). Returns to Architect to revise the two checks; no measurement started, no source touched. |
 
 ## 11. Log
 
 - 2026-11-29 Architect: created `READY`. S5 signed the support claim; S6 measures
   the first baseline and the envelope, and re-proves HO-007 bit-identical. No
   target number: a baseline is a measurement, not a promise.
+- 2026-11-29 Coder (`coder-primary`): **accepted, verified DoR, then rejected
+  `NEEDS_INFO`.** Pre-flight pins confirm the contract inputs are intact and the
+  Strata tree is read-only-clean:
+  - `git -C …/strata rev-parse HEAD` = `3c2f89555ad5723e4ecfa8e1995fc8921d93b556`
+    (branch `strata-016-deepseek-s5`); `git status --porcelain` empty (AC-10 ok).
+  - `sha256sum build-deepseek/strata` =
+    `8b84f55a8332be1340decb94f85fcc49ad6f483ceb9e1889b8d6826b986ae432`;
+    `build-hip/strata` = `d58ee2398596d1a100c15d5b9459e24bd86854cb5e5fb7ce88dbc6c7ed9f5858`.
+  - DeepSeek pack = `f00ecd83d2fc4f28d1d5531c9583ed9c07452263c84590167bbe014f65c330f5`;
+    Qwen pack present (22,853,663,008 B); HO-007 baseline file present.
+
+  **Why the handoff is not READY to measure — two acceptance criteria cannot be
+  executed as written on the pinned build. This is a testability defect in AC-3
+  and AC-4, not a blocker to resolve by assumption. The receiver MUST NOT invent
+  an alternative measurement (§4 of the contract: "The coder MUST NOT invent
+  criteria. If a criterion is ambiguous, the handoff returns NEEDS_INFO").**
+
+  **Finding 1 — AC-3 / AC-4: the engine emits no DeepSeek-path tok/s line.**
+  The criterion requires "capture the engine's **own** `prompt … tok/s` and
+  `generated … tok/s` lines" (AC-3) and "record the prompt tok/s" from the
+  engine (AC-4). Those lines exist only on the qwen35 path, not the deepseek
+  path:
+  - `grep -n "chrono\|steady_clock\|clock_gettime\|gettimeofday"
+     src/deepseek/ds_engine.cu` → **no match** (exit 1). The deepseek `run()`
+    prints geometry assertions, a dequant spot-check, a block-0 assertion, and
+    `gen:` (`ds_engine.cu:992`); it **never times prompt or generate** and has
+    no timer import at all.
+  - `strings -a build-deepseek/strata | grep -c "strata-deepseek.*tok/s"` → **0**.
+  - `strings -a build-deepseek/strata | grep -c "strata-q36: prompt %zu tokens
+     in %.1f ms (%.1f tok/s)"` → **1** (only the q36 string is compiled in).
+  - Corroborated by the S5 bundle: HO-STRATA-016 engine transcripts
+    (`artifacts/runs/engine_p*_tokens.txt`, committed) contain the `gen:` line
+    and the block-0 assertion but **no** `prompt … tok/s` / `generated … tok/s`
+    line, whereas the *Qwen* regression line
+    `strata-q36: prompt 5 tokens in … (… tok/s), 32 generated in … (… tok/s)`
+    is present (`artifacts/qwen_regression.txt`).
+  Impact: AC-3 "three raw values + median" and AC-4 "three prompt tok/s values"
+  have no engine field to cite. Guard rails forbid source change (§6: "No
+  changes to the Strata source") and rebuilding the engine path. Therefore the
+  coder cannot produce the required number without either (a) editing the
+  source (out of guard rails → needs a deviation) or (b) inventing a
+  wall-clock/`/usr/bin/time -v` tok/s that is **not** "the engine's own" figure
+  the criterion names. Both are the architect's call, not the coder's.
+
+  **Finding 2 — AC-4 / §1.1 prompt extension to 4096: the pinned engine clamps
+  `--max-context` to 4096 and the deepseek path does not fit a 4096-token
+  prompt + 1 generated token without an out-of-bounds KV write.**
+  - `src/deepseek/ds_engine.cu:707`:
+    `const int max_context = (int) std::min<int64_t>(o.max_context, 4096);` —
+    the deepseek path **caps** max_context at 4096 internally (Options default
+    is 1024; there is **no** way to raise it past 4096).
+  - `:319-320` allocates `kcache`/`vcache` as `n_layers * max_context * N * 4`,
+    i.e. `max_context` positions per layer, indexed at
+    `layer_cache_off = (layer_idx * b.max_context + pos) * N` (`:363`).
+  - The loop runs `pos` from `0` to `n_total-1` where
+    `n_total = n_prompt + max_new` (`:726`, `:927`), writing K/V at every
+    `pos` (`:388-389`). With a **4096-token prompt** and `--max-new 1`,
+    `n_total = 4097 > max_context (4096)`, so `pos` reaches 4096 and
+    `layer_cache_off` addresses row 4096 of a 4096-row cache → **OOB device
+    write**. The generic `generate.cpp` guard (`:4931`,
+    `o.tokens.size() > o.max_context - o.max_new`) is on a **different** code
+    path and never runs for `--native` deepseek.
+  - Empirically this is either a `CUDA_ERROR_ILLEGAL_ADDRESS`/refusal or a
+    silent corruption — neither yields a trustworthy AC-4 prompt tok/s. The
+    profile also states "4096 max context", so 4096 prompt + 1 generated
+    exceeds the supported envelope, not just the buffer.
+  Impact: the "4096-token prompt, 1 generated token" arm of AC-4 is not
+  measurable on the pinned build as specified. The 512 and 2048 arms are fine.
+
+  **Finding 3 — AC-4 mechanism: the deepseek path has no `--tokens-file`.**
+  `src/deepseek/ds_engine.cu` parses only `--tokens` (comma-separated integer
+  list via `parse_i64_list`, `:638-643`); `--tokens-file` is a
+  `generate.cpp` (pack/oracle) option and is **silently ignored** on the
+  deepseek path (guard `// ignore other flags silently`, `ds_engine.cu:670`).
+  §1.1 says "commit the generator and the three token files (or their
+  hashes). The same token sequence must be used for every run." On the native
+  deepseek engine the only in-scope mechanism is a long `--tokens 1,2,3,…`
+  string built
+  by a shell/python wrapper from the committed token files. That is workable,
+  but it is a mechanism the criterion did not state — recorded so the architect
+  can confirm it satisfies AC-4 (no source change, no new dependency: pure
+  argv).
+
+  **Decision needed from Architect** (options, coder does not pick):
+  1. **AC-3 / AC-4 timing (Finding 1).** Either (1a) redefine the decode/prompt
+     rate as the coder-measured wall-clock from the committed run wrapper
+     (`/usr/bin/time -v` or `perf_counter` around the engine process, minus a
+     separately-recorded fixed load/alloc overhead), and drop the "engine's own
+     tok/s" wording; **or** (1b) issue a small source handoff to add a
+     `strata-deepseek: … tok/s` timer line (new build-deepseek rebuild + hash;
+     this is a **deviation** from "no source change" and needs its own HO/DR).
+  2. **AC-4 4096 arm (Finding 2).** Either (2a) cap the prompt baseline at the
+     safe envelope — e.g. **4095** prompt + 1 (so `n_total = 4096`), and note
+     4096 is unreachable without `--max-context > 4096` which the build clamps;
+     **or** (2b) drop the 4096 arm to 2048; **or** (2c) authorise the
+     source/deviation to lift the clamp. Coder needs an explicit, testable
+     target.
+  3. **AC-4 mechanism (Finding 3).** Confirm the long `--tokens` argv (built from
+     the committed token files by a wrapper) is the intended path on the native
+     engine, or specify an alternative that does not require source change.
+
+  **Everything else is testable and ready** — AC-1 pins verified; AC-2
+  (determinism `cmp` + first-16 = S5 P1) is a decode run, no timing needed; the
+  GTT/RSS/`VmHWM`/`dmesg` envelope (AC-5/AC-6) is independent of the engine's
+  stdout tok/s and can use `/usr/bin/time -v` + `amd-smi` polling; AC-7 (Qwen
+  32-ID regression, `diff` vs HO-007) uses the q36 path and is unaffected. Once
+  the architect revises AC-3/AC-4's checks to be testable on this build (or
+  grants the narrow source/deviation for the timer + context clamp), the handoff
+  can go back to READY and the coder will measure in the stated order.
+
+  **No code, tests, docs, or build artifacts were modified by the coder.** Strata
+  tree re-verified clean at `3c2f89555`; `build-hip/` untouched. This handoff
+  returns to the Architect for the AC-3/AC-4 revision above.
 
 ## 12. Task map after this handoff
 
 | Stage | Handoff | Gate | State |
 |---|---|---|---|
-| **S6/S7** | **this file** | baseline + GTT/`dmesg` envelope + HO-007 bit-identical | **READY** |
+| **S6/S7** | **this file** | baseline + GTT/`dmesg` envelope + HO-007 bit-identical | **NEEDS_INFO** (2026-11-29, receiver rejection; AC-3/AC-4 checks not testable on `3c2f89555` — §11) |
 | OLMoE | HO-STRATA-018 | tokenizer pre-tokenizer + family path (DEC-032) | held |
 
 ## 13. CODER_TO_QAQC record
 
+**N/A — the handoff was rejected `NEEDS_INFO` before work started (§11). No
+evidence bundle was created; nothing to review. On re-issue (architect revises
+AC-3/AC-4), the coder will measure and populate this record.**
+
 | Field | Value |
 |---|---|
 | From → To | Primary Coder → QAQC |
-| Date (UTC) | |
+| Date (UTC) | N/A — rejection, not completion |
 | Branch (workflow) | `wp/strata-017-s6-envelope` |
-| Strata | read-only `3c2f89555` |
-| Evidence | `workflow/evidence/HO-STRATA-017/` |
-| Gate results | |
+| Strata | read-only `3c2f89555` (verified clean) |
+| Evidence | N/A — none (no measurement started) |
+| Gate results | N/A |
