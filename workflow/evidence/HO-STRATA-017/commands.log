@@ -1,0 +1,43 @@
+# commands.log — HO-STRATA-017 (rev 2: DeepSeek baseline + GTT/dmesg envelope + HO-007 regression)
+
+All engine commands run from `/home/kupipi/Documents/git/strata` with
+`LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib` via the committed wrapper
+`scripts/walltime_run.py` (cwd is set inside the wrapper). Bundle commands run
+from `/home/kupipi/Documents/git/gfx1150-inference`. Captures write to
+`/tmp/opencode/HO-STRATA-017/`, then are copied into the bundle (DEC-041 §2).
+Non-zero-exit commands joined with `;`, never `&&`. Measurement only: no Strata
+source, prompt, greedy rule, pack, or build was touched; `build-hip/` never
+rebuilt.
+
+```bash
+# ---------------------------------------------------------------- environment
+uname -r                 # 7.0.0-42-generic
+python3 --version        # Python 3.14.10
+/usr/bin/time --version | head -1   # time (GNU Time) UNKNOWN (distro build)
+/usr/bin/amd-smi version            # AMDSMI Tool 27.1.0+7da43026 | AMDSMI 27.1.0 | ROCm 10.1.0
+free -h                  # Mem 91Gi total, 53Gi buff/cache, Swap 0B
+lscpu | grep -E "^Model name|^CPU\(s\):"   # AMD Ryzen AI 9 HX 370 w/ Radeon 890M, 24 CPUs
+# host: gfx1150 / Radeon 890M iGPU / Ryzen AI 9 HX 370 / ROCm 10.1 (/opt/rocm/core-10.1)
+
+# ---------------------------------------------------------------- paths (handoff §3)
+PACK=/home/kupipi/.cache/huggingface/hub/models--Lucy-in-the-Sky--deepseek-moe-16b-base-Q4_K_M-GGUF/snapshots/1f2b397cdb560ffb519aa8371d2f9eebae50d34d/deepseek-moe-16b-base-q4_k_m.gguf
+QWEN=/home/kupipi/Documents/models/gguf/qwen3.6-35b-a3b/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf
+OUT=/tmp/opencode/HO-STRATA-017          # captures; bundle at workflow/evidence/HO-STRATA-017/
+
+# ---------------------------------------------------------------- AC-1 pins
+cd /home/kupipi/Documents/git/strata
+git rev-parse HEAD           # 3c2f89555ad5723e4ecfa8e1995fc8921d93b556 (strata-016-deepseek-s5)
+git status --porcelain       # empty (read-only tree; also re-checked after every phase)
+sha256sum build-deepseek/strata build-hip/strata
+# 8b84f55a8332be1340decb94f85fcc49ad6f483ceb9e1889b8d6826b986ae432  build-deepseek/strata
+# d58ee2398596d1a100c15d5b9459e24bd86854cb5e5fb7ce88dbc6c7ed9f5858  build-hip/strata
+sha256sum /home/kupipi/.cache/huggingface/hub/models--Lucy-in-the-Sky--deepseek-moe-16b-base-Q4_K_M-GGUF/snapshots/1f2b397cdb560ffb519aa8371d2f9eebae50d34d/deepseek-moe-16b-base-q4_k_m.gguf
+# f00ecd83d2fc4f28d1d5531c9583ed9c07452263c84590167bbe014f65c330f5  (pack, matches §3)
+# -> artifacts/ac1-pins.txt (this block as run, raw)
+
+# ---------------------------------------------------------------- AC-4 generators (run before the prompt arm)
+python3 workflow/evidence/HO-STRATA-017/scripts/gen_prompt.py workflow/evidence/HO-STRATA-017/prompts
+# 512   512   184bd6ed5d5c3726d4ba13245d7da2397d7b073e9e512e6f1d9d4436a742a41b  prompts/prompt_512.tokens
+# 2048  2048  bf7353bc2219c40e875887bf50520b1d2d786e2eb7c977ed7e4292a20df176a0  prompts/prompt_2048.tokens
+# 4095  4095  a1ef44c3b2cf87e1094c9c8b20d53ec31ff68247b806f7f714798576b678063d  prompts/prompt_4095.tokens
+# pattern: token[i] = P1[i % 5], P1 = 549,6077,280,7239,317 (committed generator)

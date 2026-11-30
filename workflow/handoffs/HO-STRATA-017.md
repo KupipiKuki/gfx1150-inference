@@ -4,7 +4,7 @@
 |---|---|
 | **ID** | HO-STRATA-017 |
 | **Type** | ARCHITECT_TO_CODER |
-| **State** | **NEEDS_INFO** (2026-11-29, receiver rejection — returns to Architect) — AC-3/AC-4's checks are untestable on the pinned build; see §11. No measurement started. |
+| **State** | **IN_PROGRESS** (2026-11-29, coder accepted rev 2) — measurement executing per §11 rev-2 decisions |
 | **Created / updated (UTC)** | 2026-11-29 / 2026-11-29 |
 | **From → To** | Architect → Primary Coder (`coder-primary`) |
 | **Work package** | `strata-017-s6-envelope` |
@@ -181,6 +181,8 @@ The numbers are a **baseline**, not a guarantee. Say so in the manifest.
 |---|---|---|---|
 | Sender (Architect) | `architect` (`opencode-go/deepseek-v4.1-flash`) | 2026-11-29 | **READY** |
 | Receiver (Coder) | `coder-primary` (`alibaba-token-plan/qwen3.8-flash`) | 2026-11-29 | **NEEDS_INFO** — AC-3/AC-4 untestable on pinned build (see §11). Returns to Architect to revise the two checks; no measurement started, no source touched. |
+| Sender (Architect, rev 2) | `architect` (`opencode-go/deepseek-v4.1-flash`) | 2026-11-29 | **READY (rev 2)** — options 1a / 2a / 3 (§11). |
+| Receiver (Coder, rev 2) | `coder-primary` (`alibaba-token-plan/qwen3.8-flash`) | 2026-11-29 | **IN_PROGRESS** — rev 2 accepted; DoR re-checked, every AC now testable on the pinned build (see §11). |
 
 ## 11. Log
 
@@ -316,6 +318,17 @@ The numbers are a **baseline**, not a guarantee. Say so in the manifest.
     max_context` writes/reads past the KV cache (`ds_engine.cu` attention rows).
     S6 must not exercise it. A separate bugfix handoff should add the guard.
   - AC-2, AC-5…AC-10 are unchanged and were already testable.
+- 2026-11-29 Coder (`coder-primary`): **accepted rev 2 → `IN_PROGRESS`.** DoR
+  re-checked: AC-3/AC-4 now name an executable method (external differential
+  wall clock via `/usr/bin/time -v` + committed wrapper; prompt arm 4095 + 1;
+  long `--tokens` argv from committed token files). Every criterion has a
+  testable check on `3c2f89555` with `8b84f55a…`/`d58ee239…` pins. One stale
+  wording recorded (not fixed by the coder — it is the sender's file): §9 DoD
+  line "prompt 512/2048/**4096**" is superseded by rev-2 AC-4/§1.1
+  ("512 / 2048 / **4095**", "never 4096 + 1"); DoD is evaluated against the
+  rev-2 AC-4. Execution order: pins → AC-2 (+AC-3 A/B pairs share the 64-token
+  B runs) → AC-4 → AC-5/AC-6 envelope run (dedicated, poll not distorting the
+  timed pairs) → AC-7 both builds → bundle + gate.
 
 ## 12. Task map after this handoff
 

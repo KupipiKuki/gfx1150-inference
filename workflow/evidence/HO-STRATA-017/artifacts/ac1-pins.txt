@@ -1,0 +1,14 @@
+# AC-1 pins @ 2026-11-30T00:07:35Z
+$ git rev-parse HEAD
+3c2f89555ad5723e4ecfa8e1995fc8921d93b556
+$ git status --porcelain
+(exit 0, empty output = clean)
+$ sha256sum build-deepseek/strata build-hip/strata
+8b84f55a8332be1340decb94f85fcc49ad6f483ceb9e1889b8d6826b986ae432  build-deepseek/strata
+d58ee2398596d1a100c15d5b9459e24bd86854cb5e5fb7ce88dbc6c7ed9f5858  build-hip/strata
+$ sha256sum $PACK
+f00ecd83d2fc4f28d1d5531c9583ed9c07452263c84590167bbe014f65c330f5  /home/kupipi/.cache/huggingface/hub/models--Lucy-in-the-Sky--deepseek-moe-16b-base-Q4_K_M-GGUF/snapshots/1f2b397cdb560ffb519aa8371d2f9eebae50d34d/deepseek-moe-16b-base-q4_k_m.gguf
+$ ls -la $QWEN
+-rw-rw-r-- 1 kupipi kupipi 22853663008 Nov 16 22:13 /home/kupipi/Documents/models/gguf/qwen3.6-35b-a3b/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf
+$ sha256sum src/deepseek/ds_engine.cu
+9f49e0b23e9ed155550ad36ec7f9faafc87cd70f02e759dd104faee2a6d458dd  src/deepseek/ds_engine.cu
