@@ -4,7 +4,7 @@
 |---|---|
 | **ID** | HO-STRATA-017 |
 | **Type** | ARCHITECT_TO_CODER |
-| **State** | **IN_PROGRESS** (2026-11-29, coder accepted rev 2) — measurement executing per §11 rev-2 decisions |
+| **State** | **CODER_DONE** (2026-11-30) — all ACs measured on the pinned read-only tree; evidence bundle complete; gate PASS 82/0 at the fixed point; §13 attached |
 | **Created / updated (UTC)** | 2026-11-29 / 2026-11-29 |
 | **From → To** | Architect → Primary Coder (`coder-primary`) |
 | **Work package** | `strata-017-s6-envelope` |
@@ -167,13 +167,12 @@ The numbers are a **baseline**, not a guarantee. Say so in the manifest.
 
 ## 9. Definition of Done
 
-- [ ] AC-1…AC-10 run; raw output in `test-output.txt`
-- [ ] Decode median + three raw values; prompt 512/2048 (4095 omitted, stated); GTT/RSS peak;
-      `dmesg` before/after
-- [ ] Qwen 32 IDs identical on **both** builds
-- [ ] `check_bundle --strict` PASS with the fixed point
-- [ ] Strata tree clean at `3c2f89555`; `build-hip` untouched
-- [ ] `CODER_DONE`; the `CODER_TO_QAQC` record attached
+- [x] AC-1…AC-10 run; raw output in `test-output.txt` (rebuilt by the committed `scripts/assemble-test-output.sh`)
+- [x] Decode median + three raw values (**0.882/0.893/0.884, median 0.88 tok/s**); prompt 512/2048 (**428.671 s / 5609.398 s, slope 0.30 tok/s; 4095 omitted — stated**); GTT/RSS peak (**15182 MB / VmHWM 10.36 GiB, Swaps 0**); `dmesg` before/after (**none new**)
+- [x] Qwen 32 IDs identical on **both** builds (`diff` exit 0 ×2; ids `cmp` exit 0)
+- [x] `check_bundle --strict` PASS with the fixed point (**82 checks, 0 warnings**; stored artifact `cmp` exit 0 against a fresh run on the committed tree)
+- [x] Strata tree clean at `3c2f89555`; `build-hip` untouched (`d58ee239…` re-verified after all runs, never rebuilt)
+- [x] `CODER_DONE`; the `CODER_TO_QAQC` record attached (§13)
 
 ## 10. Signatures
 
@@ -183,6 +182,7 @@ The numbers are a **baseline**, not a guarantee. Say so in the manifest.
 | Receiver (Coder) | `coder-primary` (`alibaba-token-plan/qwen3.8-flash`) | 2026-11-29 | **NEEDS_INFO** — AC-3/AC-4 untestable on pinned build (see §11). Returns to Architect to revise the two checks; no measurement started, no source touched. |
 | Sender (Architect, rev 2) | `architect` (`opencode-go/deepseek-v4.1-flash`) | 2026-11-29 | **READY (rev 2)** — options 1a / 2a / 3 (§11). |
 | Receiver (Coder, rev 2) | `coder-primary` (`alibaba-token-plan/qwen3.8-flash`) | 2026-11-29 | **IN_PROGRESS** — rev 2 accepted; DoR re-checked, every AC now testable on the pinned build (see §11). |
+| Receiver (Coder, close) | `coder-primary` (`alibaba-token-plan/qwen3.8-flash`) | 2026-11-30 | **CODER_DONE** — AC-1…AC-10 measured (4095 time-boxed out, stated); bundle at `workflow/evidence/HO-STRATA-017/`, gate PASS 82/0 fixed point; §13 attached. |
 
 ## 11. Log
 
@@ -352,25 +352,51 @@ The numbers are a **baseline**, not a guarantee. Say so in the manifest.
   4095: **not measured** — stated in the manifest with the cost reason.
   Enqueue after AC-4: AC-5/AC-6 envelope (dedicated `env64` run), AC-7 on both
   builds, bundle assembly + gate, then `CODER_DONE`.
+- 2026-11-30 Coder (`coder-primary`): **CODER_DONE.** All phases executed in
+  the accepted order on `3c2f89555` (clean at every checkpoint; final
+  `git diff --stat 3c2f89555` empty — `artifacts/ac10-tree-clean.txt`).
+  Numbers (profile P-DS unless noted): AC-2 4/4 identical 64-token sequences,
+  first-16 = S5 P1; AC-3 decode differential **0.882 / 0.893 / 0.884, median
+  0.88 tok/s** — the headline: correct but ~20× under the Qwen3.6 figure on
+  the same host; a performance handoff, not S6, owns it. AC-4 (time-box
+  `f101a98`): wall(512) **428.671 s**, wall(2048) **5609.398 s**, slope
+  **0.2964 → 0.30 tok/s**; **4095 NOT measured**, stated with reason; the
+  observed p2048 cost (93.5 min) exceeded the time-box estimate — per-position
+  cost grows superlinearly (0.84→2.74 s/pos between 512 and 2048 windows),
+  recorded, not investigated. AC-5: pre/post USED_GTT 95 MB, **peak polled
+  15182 MB** (155 samples, achieved cadence ~0.50 s incl. amd-smi call time),
+  VmHWM **10.36 GiB**, Swaps **0**, no OOM. AC-6: **no new dmesg lines at
+  all**; ring's 41 error-shaped amdgpu lines date Nov 24 (pre-session); the
+  00:19Z SIGTERM kill left no kernel trace (verified — `dmesg-health.txt`).
+  AC-7 (P-QW): 32 IDs `diff` exit **0** vs HO-007 on **both** builds, ids
+  `cmp` 0; `build-hip` re-hashed `d58ee239…` after all runs, never rebuilt.
+  Evidence: `workflow/evidence/HO-STRATA-017/` — gate `check_bundle --strict`
+  **PASS, 82 checks, 0 warnings**, fixed point `cmp` exit 0 (iters 81→82→st;
+  post-edit re-verification produced byte-identical output with nothing to
+  commit — the convergence proof itself is in the close-out commit `afee842`
+  and §13). Incidents recorded verbatim, not hidden: path-typo launch (all
+  nine pre-engine exit 1), the turn-boundary SIGTERM kill (partial row
+  discarded, provenance kept), the GNU-time regex fix before any timed run.
+  Handoff to QAQC per §13.
 
 ## 12. Task map after this handoff
 
 | Stage | Handoff | Gate | State |
 |---|---|---|---|
-| **S6/S7** | **this file** | baseline + GTT/`dmesg` envelope + HO-007 bit-identical | **READY (rev 2)** — AC-3/AC-4 re-issued (§11) |
+| **S6/S7** | **this file** | baseline + GTT/`dmesg` envelope + HO-007 bit-identical | **CODER_DONE (2026-11-30)** — measured; gate 82/0; §13 attached |
 | OLMoE | HO-STRATA-018 | tokenizer pre-tokenizer + family path (DEC-032) | held |
 
 ## 13. CODER_TO_QAQC record
 
-**N/A — the handoff was rejected `NEEDS_INFO` before work started (§11). No
-evidence bundle was created; nothing to review. On re-issue (architect revises
-AC-3/AC-4), the coder will measure and populate this record.**
-
 | Field | Value |
 |---|---|
 | From → To | Primary Coder → QAQC |
-| Date (UTC) | N/A — rejection, not completion |
-| Branch (workflow) | `wp/strata-017-s6-envelope` |
-| Strata | read-only `3c2f89555` (verified clean) |
-| Evidence | N/A — none (no measurement started) |
-| Gate results | N/A |
+| Date (UTC) | 2026-11-30 |
+| Branch (workflow) | `wp/strata-017-s6-envelope` (base `main` @ `fcc1a7e`); rev-2/rev-3 commits `5779569`/`33522ca`/`f101a98`; bundle content commit `afee842`; this record + close-out in the following commit (`git log --oneline` for the exact SHA) |
+| Strata | read-only `strata-016-deepseek-s5` @ `3c2f89555ad5723e4ecfa8e1995fc8921d93b556`, clean at every checkpoint; **no source, build or pack change** |
+| Evidence | `workflow/evidence/HO-STRATA-017/` (`manifest.md`, `commands.log`, `test-output.txt`, `artifacts/` + `artifacts/runs/`, `prompts/`, `scripts/`, `hashes.txt`, `hashes-notes.txt`) |
+| Gate results | `check_bundle.py workflow/evidence/HO-STRATA-017 --strict` → **PASS, 82 checks, 0 warnings**; fixed point proven (`cmp` exit 0, stored artifact == fresh run; post-final-edit run byte-identical → nothing to commit) |
+| Headline | **decode median 0.88 tok/s** (raws 0.882/0.893/0.884); prompt slope 512→2048 **0.30 tok/s**; envelope peak **15182 MB GTT / 10.36 GiB VmHWM**, Swaps 0, no OOM; **dmesg none new**; Qwen HO-007 32 IDs **bit-identical on both builds** |
+| Recorded findings (not fixed, per guard rails) | ① ds path emits no tok/s line (rev-2 Finding 1 — measured externally per `f101a98`); ② ds path clamps `max_context` 4096 with **no fit guard** → OOB at `n_prompt+max_new > 4096` — needs a separate bugfix handoff; ③ superlinear prompt cost + the ~20× decode gap vs Qwen3.6 — needs a separate performance handoff |
+| **QAQC must re-run** | 1. AC-1 pins: `sha256sum build-deepseek/strata build-hip/strata`, `git rev-parse HEAD`, `git status --porcelain` in Strata (30 s). 2. Gate: fresh `python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-017 --strict`; `cmp` vs `artifacts/check_bundle.txt` — must be exit 0. 3. AC-7 (cheap, ~2×2 min): `bash workflow/evidence/HO-STRATA-017/scripts/run_ac7.sh`; both diff exits 0. 4. AC-2 (cheap): offline `cmp` of committed `B{1,2,3}.tokens.txt` + first-16 check; optionally one live 64-token run (~80 s) cmp against `B1.tokens.txt`. 5. AC-3 (one pair ~85 s): `walltime_run.py QA1 5 1 p1 …` + `… QB1 5 64 p1 …`; expect 63/(QB1−QA1) ≈ 0.8–0.95. 6. AC-4 (optional; the 2048 arm costs ~94 min): verify the slope arithmetic from `artifacts/runs.tsv` (1536/5180.727 = 0.2964); a live 512-only arm (~7 min) cannot produce the slope — full re-measure is a re-run of both arms, architect decides if required. 7. AC-5/6 (~3 min): `bash .../scripts/run_envelope.sh`; peak GTT order 15 GB ± allocation jitter, VmHWM ≈ 10.36 GiB, Swaps 0, `dmesg` new-lines grep exit 1. 8. AC-10: `git diff --stat 3c2f89555` empty; `build-hip` digest unchanged after the re-runs |
+| Limits QAQC should hold claims to | P-DS / P-QW profile rows in `manifest.md`; baseline not a guarantee; no extrapolation to other quants/contexts/hardware; 4095+ not measured, 4096+1 never runnable on this build |
