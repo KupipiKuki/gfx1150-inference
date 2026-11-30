@@ -1,0 +1,10 @@
+# AC-10 no source change (Strata), 2026-11-30T02:06:09Z
+$ git rev-parse HEAD
+3c2f89555ad5723e4ecfa8e1995fc8921d93b556
+$ git status --porcelain
+(empty = clean)
+$ git diff --stat 3c2f89555
+(empty = working tree identical to the pinned commit)
+$ git log -1 --oneline
+3c2f89555 HO-STRATA-016: block-0 input assertion vs direct token_embd row dequant (audit A14)
+S5 cumulative (e2e7e1b34..3c2f89555) unchanged — no new commits exist: HEAD == 3c2f89555 == origin of strata-016-deepseek-s5 branch (see HO-STRATA-016 bundle).

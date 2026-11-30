@@ -1,0 +1,21 @@
+# AC-5 GTT/RSS envelope — method: amd-smi pre + 0.2 s poll (achieved cadence below) + post, around run env64 (P1, 64 greedy tokens, --max-context 4096)
+# Raw: gtt-pre/post via 'amd-smi metric -g 0 -m'; samples in gtt-poll.tsv; run timing in runs/env64.time.txt; driver log envelope.log
+GPU: 0
+    MEM_USAGE:
+        TOTAL_VRAM: 2048 MB
+        USED_VRAM: 1038 MB
+        FREE_VRAM: 1010 MB
+        TOTAL_VISIBLE_VRAM: 2048 MB
+        USED_VISIBLE_VRAM: 1038 MB
+        FREE_VISIBLE_VRAM: 1010 MB
+        TOTAL_GTT: 47073 MB
+        USED_GTT: 95 MB
+        FREE_GTT: 46978 MB
+
+
+post-run         TOTAL_GTT: 47073 MB
+post-run         USED_GTT: 95 MB
+samples=155 peak_USED_GTT_MB=15182 first_ts=1796004134.628 last_ts=1796004211.670
+VmHWM (env64, GNU time): 	Maximum resident set size (kbytes): 10862572
+Swaps (env64): 	Swaps: 0
+No OOM: run exit 0; Swaps 0; post USED_GTT back to 95 MB (= pre).

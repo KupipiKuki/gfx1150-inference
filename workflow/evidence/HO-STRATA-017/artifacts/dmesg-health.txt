@@ -1,0 +1,13 @@
+# AC-6 dmesg health (see also dmesg-{before,after,new}.txt raw)
+$ diff before after | grep '^> '
+-> dmesg-new.txt empty, grep exit 1 = NO new kernel lines across the envelope window
+$ grep -iE 'amdgpu.*(error|reset|fault|timeout|MES|ring)' dmesg-new.txt
+exit 1 = none new
+
+Pre-existing ring content (NOT new; recorded for context): latest amdgpu page-fault lines date Nov 24 20:48, before this handoff's first run:
+[Tue Nov 24 20:48:17 2026] amdgpu 0000:c5:00.0: [gfxhub] page fault (src_id:0 ring:24 vmid:9 pasid:389)
+[Tue Nov 24 20:48:17 2026] amdgpu 0000:c5:00.0: [gfxhub] page fault (src_id:0 ring:24 vmid:9 pasid:389)
+[Tue Nov 24 20:48:17 2026] amdgpu 0000:c5:00.0: [gfxhub] page fault (src_id:0 ring:24 vmid:9 pasid:389)
+
+Supplementary (session integrity): $ dmesg -T | grep -iE "^\[(Mon|Sun) Nov 30" | grep -iE "amdgpu|fault|reset|error|oom"
+exit 1 — NO kernel lines dated Nov 30 (this handoff ran 29->30 Nov local 19:00->21:00+): the SIGTERM-killed p512 attempt left no GPU/fault trace. The 41 error-shaped amdgpu lines in the ring all predate the session (Nov 24).

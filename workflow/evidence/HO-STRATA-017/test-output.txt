@@ -1,0 +1,274 @@
+# test-output.txt — HO-STRATA-017 rev 2/3 — rebuilt 2026-11-30T02:07:34Z from raw captures in artifacts/
+
+################ AC-1 pins ################
+
+# AC-1 pins @ 2026-11-30T00:07:35Z
+$ git rev-parse HEAD
+3c2f89555ad5723e4ecfa8e1995fc8921d93b556
+$ git status --porcelain
+(exit 0, empty output = clean)
+$ sha256sum build-deepseek/strata build-hip/strata
+8b84f55a8332be1340decb94f85fcc49ad6f483ceb9e1889b8d6826b986ae432  build-deepseek/strata
+d58ee2398596d1a100c15d5b9459e24bd86854cb5e5fb7ce88dbc6c7ed9f5858  build-hip/strata
+$ sha256sum $PACK
+f00ecd83d2fc4f28d1d5531c9583ed9c07452263c84590167bbe014f65c330f5  /home/kupipi/.cache/huggingface/hub/models--Lucy-in-the-Sky--deepseek-moe-16b-base-Q4_K_M-GGUF/snapshots/1f2b397cdb560ffb519aa8371d2f9eebae50d34d/deepseek-moe-16b-base-q4_k_m.gguf
+$ ls -la $QWEN
+-rw-rw-r-- 1 kupipi kupipi 22853663008 Nov 16 22:13 /home/kupipi/Documents/models/gguf/qwen3.6-35b-a3b/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf
+$ sha256sum src/deepseek/ds_engine.cu
+9f49e0b23e9ed155550ad36ec7f9faafc87cd70f02e759dd104faee2a6d458dd  src/deepseek/ds_engine.cu
+
+################ AC-2 determinism (+env64 re-verify) ################
+
+# AC-2 determinism + first-16 @ 2026-11-30T00:16:27Z
+$ cmp B1.tokens.txt B2.tokens.txt
+cmp B1 B2 exit 0
+$ cmp B1.tokens.txt B3.tokens.txt
+cmp B1 B3 exit 0
+$ awk first-16 of B1.tokens.txt
+8913 13 185 40619 317 254 6077 280 7239 13 185 40619 317 254 6077 280
+$ wc -w B1 B2 B3
+ 64 B1.tokens.txt
+ 64 B2.tokens.txt
+ 64 B3.tokens.txt
+192 total
+
+$ env64 re-verify (dedicated envelope run, 2026-11-30T02:02Z): grep '^gen:' env64.transcript.txt | sed 's/^gen: //' | cmp - B1.tokens.txt
+cmp exit 0 (4th identical 64-token sequence; total 4/4 across B1,B2,B3,env64)
+
+################ AC-3 decode differential ################
+
+== AC-3 decode differential (P1: 63/(wall(B)-wall(A)), perf_counter s) ==
+pair1: wall(A1)=6.552s wall(B1)=77.986s delta=71.434s -> 0.88 tok/s (time-v cross-check: 0.88)
+pair2: wall(A2)=6.500s wall(B2)=77.022s delta=70.522s -> 0.89 tok/s (time-v cross-check: 0.89)
+pair3: wall(A3)=6.171s wall(B3)=77.482s delta=71.311s -> 0.88 tok/s (time-v cross-check: 0.88)
+median decode: 0.88 tok/s (time-v cross-check median: 0.88)
+
+== AC-4 prompt differential (slope of wall vs length, max-new 1) ==
+
+################ AC-4 prompt differential (time-boxed; 4095 NOT measured) ################
+
+== AC-3 decode differential (P1: 63/(wall(B)-wall(A)), perf_counter s) ==
+pair1: wall(A1)=6.552s wall(B1)=77.986s delta=71.434s -> 0.88 tok/s (time-v cross-check: 0.88)
+pair2: wall(A2)=6.500s wall(B2)=77.022s delta=70.522s -> 0.89 tok/s (time-v cross-check: 0.89)
+pair3: wall(A3)=6.171s wall(B3)=77.482s delta=71.311s -> 0.88 tok/s (time-v cross-check: 0.88)
+median decode: 0.88 tok/s (time-v cross-check median: 0.88)
+
+== AC-4 prompt differential (slope of wall vs length, max-new 1) ==
+-- repeats per length discovered from runs.tsv --
+p512: walls [428.671] s, median 428.671 s
+p2048: walls [5609.398] s, median 5609.398 s
+p4095: NOT MEASURED — AC-4 time-boxed to 512/2048 (architect commit f101a98: ~1.1 s/position -> ~75 min/run; omission recorded, not a relaxed gate)
+slope 512->2048: per-repeat [0.3] tok/s, median 0.30 (of medians: 0.30)
+slope 2048->4095: not computable — 4095 arm omitted (time-box)
+
+################ AC-4 launch history (kept verbatim: pre-engine path failure; SIGTERM kill) ################
+
+RUN p512r1 @ 2026-11-30T00:17:03Z
+Traceback (most recent call last):
+  File "/home/kupipi/Documents/git/gfx1150-inference/workflow/evidence/HO-STRATA-017/scripts/walltime_run.py", line 86, in <module>
+    main()
+    ~~~~^^
+  File "/home/kupipi/Documents/git/gfx1150-inference/workflow/evidence/HO-STRATA-017/scripts/walltime_run.py", line 66, in main
+    tokens = P1 if src == "p1" else open(src, encoding="utf-8").read().strip()
+                                    ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/opencode/HO-STRATA-017/prompts/prompt_512.tokens'
+exit=1
+RUN p2048r1 @ 2026-11-30T00:17:03Z
+Traceback (most recent call last):
+  File "/home/kupipi/Documents/git/gfx1150-inference/workflow/evidence/HO-STRATA-017/scripts/walltime_run.py", line 86, in <module>
+    main()
+    ~~~~^^
+  File "/home/kupipi/Documents/git/gfx1150-inference/workflow/evidence/HO-STRATA-017/scripts/walltime_run.py", line 66, in main
+    tokens = P1 if src == "p1" else open(src, encoding="utf-8").read().strip()
+                                    ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/opencode/HO-STRATA-017/prompts/prompt_2048.tokens'
+exit=1
+RUN p4095r1 @ 2026-11-30T00:17:03Z
+Traceback (most recent call last):
+  File "/home/kupipi/Documents/git/gfx1150-inference/workflow/evidence/HO-STRATA-017/scripts/walltime_run.py", line 86, in <module>
+    main()
+    ~~~~^^
+  File "/home/kupipi/Documents/git/gfx1150-inference/workflow/evidence/HO-STRATA-017/scripts/walltime_run.py", line 66, in main
+    tokens = P1 if src == "p1" else open(src, encoding="utf-8").read().strip()
+                                    ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/opencode/HO-STRATA-017/prompts/prompt_4095.tokens'
+exit=1
+RUN p512r2 @ 2026-11-30T00:17:03Z
+Traceback (most recent call last):
+  File "/home/kupipi/Documents/git/gfx1150-inference/workflow/evidence/HO-STRATA-017/scripts/walltime_run.py", line 86, in <module>
+    main()
+    ~~~~^^
+  File "/home/kupipi/Documents/git/gfx1150-inference/workflow/evidence/HO-STRATA-017/scripts/walltime_run.py", line 66, in main
+    tokens = P1 if src == "p1" else open(src, encoding="utf-8").read().strip()
+                                    ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/opencode/HO-STRATA-017/prompts/prompt_512.tokens'
+exit=1
+RUN p2048r2 @ 2026-11-30T00:17:03Z
+Traceback (most recent call last):
+  File "/home/kupipi/Documents/git/gfx1150-inference/workflow/evidence/HO-STRATA-017/scripts/walltime_run.py", line 86, in <module>
+    main()
+    ~~~~^^
+  File "/home/kupipi/Documents/git/gfx1150-inference/workflow/evidence/HO-STRATA-017/scripts/walltime_run.py", line 66, in main
+    tokens = P1 if src == "p1" else open(src, encoding="utf-8").read().strip()
+                                    ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/opencode/HO-STRATA-017/prompts/prompt_2048.tokens'
+exit=1
+RUN p4095r2 @ 2026-11-30T00:17:03Z
+Traceback (most recent call last):
+  File "/home/kupipi/Documents/git/gfx1150-inference/workflow/evidence/HO-STRATA-017/scripts/walltime_run.py", line 86, in <module>
+    main()
+    ~~~~^^
+  File "/home/kupipi/Documents/git/gfx1150-inference/workflow/evidence/HO-STRATA-017/scripts/walltime_run.py", line 66, in main
+    tokens = P1 if src == "p1" else open(src, encoding="utf-8").read().strip()
+                                    ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/opencode/HO-STRATA-017/prompts/prompt_4095.tokens'
+exit=1
+RUN p512r3 @ 2026-11-30T00:17:03Z
+Traceback (most recent call last):
+  File "/home/kupipi/Documents/git/gfx1150-inference/workflow/evidence/HO-STRATA-017/scripts/walltime_run.py", line 86, in <module>
+    main()
+    ~~~~^^
+  File "/home/kupipi/Documents/git/gfx1150-inference/workflow/evidence/HO-STRATA-017/scripts/walltime_run.py", line 66, in main
+    tokens = P1 if src == "p1" else open(src, encoding="utf-8").read().strip()
+                                    ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/opencode/HO-STRATA-017/prompts/prompt_512.tokens'
+exit=1
+RUN p2048r3 @ 2026-11-30T00:17:04Z
+Traceback (most recent call last):
+  File "/home/kupipi/Documents/git/gfx1150-inference/workflow/evidence/HO-STRATA-017/scripts/walltime_run.py", line 86, in <module>
+    main()
+    ~~~~^^
+  File "/home/kupipi/Documents/git/gfx1150-inference/workflow/evidence/HO-STRATA-017/scripts/walltime_run.py", line 66, in main
+    tokens = P1 if src == "p1" else open(src, encoding="utf-8").read().strip()
+                                    ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/opencode/HO-STRATA-017/prompts/prompt_2048.tokens'
+exit=1
+RUN p4095r3 @ 2026-11-30T00:17:04Z
+Traceback (most recent call last):
+  File "/home/kupipi/Documents/git/gfx1150-inference/workflow/evidence/HO-STRATA-017/scripts/walltime_run.py", line 86, in <module>
+    main()
+    ~~~~^^
+  File "/home/kupipi/Documents/git/gfx1150-inference/workflow/evidence/HO-STRATA-017/scripts/walltime_run.py", line 66, in main
+    tokens = P1 if src == "p1" else open(src, encoding="utf-8").read().strip()
+                                    ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/opencode/HO-STRATA-017/prompts/prompt_4095.tokens'
+exit=1
+PHASE-AC4 DONE @ 2026-11-30T00:17:04Z
+
+RUN p512r1 @ 2026-11-30T00:17:32Z
+p512r1	512	1	-15	103.734				p512r1.time.txt	p512r1.transcript.txt
+
+################ AC-5 GTT/RSS envelope ################
+
+# AC-5 GTT/RSS envelope — method: amd-smi pre + 0.2 s poll (achieved cadence below) + post, around run env64 (P1, 64 greedy tokens, --max-context 4096)
+# Raw: gtt-pre/post via 'amd-smi metric -g 0 -m'; samples in gtt-poll.tsv; run timing in runs/env64.time.txt; driver log envelope.log
+GPU: 0
+    MEM_USAGE:
+        TOTAL_VRAM: 2048 MB
+        USED_VRAM: 1038 MB
+        FREE_VRAM: 1010 MB
+        TOTAL_VISIBLE_VRAM: 2048 MB
+        USED_VISIBLE_VRAM: 1038 MB
+        FREE_VISIBLE_VRAM: 1010 MB
+        TOTAL_GTT: 47073 MB
+        USED_GTT: 95 MB
+        FREE_GTT: 46978 MB
+
+
+post-run         TOTAL_GTT: 47073 MB
+post-run         USED_GTT: 95 MB
+samples=155 peak_USED_GTT_MB=15182 first_ts=1796004134.628 last_ts=1796004211.670
+VmHWM (env64, GNU time): 	Maximum resident set size (kbytes): 10862572
+Swaps (env64): 	Swaps: 0
+No OOM: run exit 0; Swaps 0; post USED_GTT back to 95 MB (= pre).
+
+# AC-5 RSS high-water (VmHWM via GNU time -v, Maximum resident set size)
+env64.time.txt:	Maximum resident set size (kbytes): 10862572
+B1.time.txt:	Maximum resident set size (kbytes): 10861768
+env64 VmHWM = 10862572 kbytes = 10.36 GiB (64-token run, --max-context 4096)
+p2048r1 VmHWM = 10862448 kbytes
+Swaps column all-zero across runs (no swap used; RAM 91 GiB, Swap 0)
+Swaps check: every TSV row = 0
+
+################ AC-5/6 envelope driver log (raw) ################
+
+dmesg-before exit 0
+gtt-pre exit 0
+poller pid 1027469 @ 2026-11-30T02:02:14Z
+env64	5	64	0	77.353	77.350	10862572	0	env64.time.txt	env64.transcript.txt
+env64 exit 0
+poller exit 0
+gtt-post exit 0
+dmesg-after exit 0
+samples=155 peak_USED_GTT_MB=15182 mean_gap=0.50s max_gap=0.56s
+pre          TOTAL_GTT: 47073 MB
+pre          USED_GTT: 95 MB
+post         TOTAL_GTT: 47073 MB
+post         USED_GTT: 95 MB
+env64 time-v: 	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:17.35
+env64 time-v: 	Maximum resident set size (kbytes): 10862572
+env64 time-v: 	Swaps: 0
+new-lines grep exit 1 (1=1 means none new)
+amdgpu grep exit 1
+ENVELOPE DONE @ 2026-11-30T02:03:32Z
+
+################ AC-6 dmesg health ################
+
+# AC-6 dmesg health (see also dmesg-{before,after,new}.txt raw)
+$ diff before after | grep '^> '
+-> dmesg-new.txt empty, grep exit 1 = NO new kernel lines across the envelope window
+$ grep -iE 'amdgpu.*(error|reset|fault|timeout|MES|ring)' dmesg-new.txt
+exit 1 = none new
+
+Pre-existing ring content (NOT new; recorded for context): latest amdgpu page-fault lines date Nov 24 20:48, before this handoff's first run:
+[Tue Nov 24 20:48:17 2026] amdgpu 0000:c5:00.0: [gfxhub] page fault (src_id:0 ring:24 vmid:9 pasid:389)
+[Tue Nov 24 20:48:17 2026] amdgpu 0000:c5:00.0: [gfxhub] page fault (src_id:0 ring:24 vmid:9 pasid:389)
+[Tue Nov 24 20:48:17 2026] amdgpu 0000:c5:00.0: [gfxhub] page fault (src_id:0 ring:24 vmid:9 pasid:389)
+
+Supplementary (session integrity): $ dmesg -T | grep -iE "^\[(Mon|Sun) Nov 30" | grep -iE "amdgpu|fault|reset|error|oom"
+exit 1 — NO kernel lines dated Nov 30 (this handoff ran 29->30 Nov local 19:00->21:00+): the SIGTERM-killed p512 attempt left no GPU/fault trace. The 41 error-shaped amdgpu lines in the ring all predate the session (Nov 24).
+
+################ AC-7 Qwen regression (both builds) ################
+
+# AC-7 raw (driver log ac7.log; full transcripts qwen-build-{deepseek,hip}.txt)
+$ LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib ./build-deepseek/strata --native $QWEN --tokens 760,6511,314,9338,369 --n 32 --max-context 1024
+exit 0; gen: 11751 11 264 3177 34756 364 1141 25438 57902 1680 430 279 242476 300 21262 11 279 9440 46890 15849 11 321 279 42027 9141 368 54832 13 11751 369 1048 10919
+$ diff ids vs workflow/evidence/HO-STRATA-007/artifacts/generated-token-ids.txt -> exit 0
+$ LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib ./build-hip/strata --native $QWEN --tokens 760,6511,314,9338,369 --n 32 --max-context 1024
+exit 0; gen: 11751 11 264 3177 34756 364 1141 25438 57902 1680 430 279 242476 300 21262 11 279 9440 46890 15849 11 321 279 42027 9141 368 54832 13 11751 369 1048 10919
+$ diff ids vs HO-007 -> exit 0
+$ cmp build-deepseek.ids build-hip.ids -> exit 0
+RESULT: 32 IDs bit-identical to HO-007 on BOTH builds; build-hip/strata re-hashed d58ee2398596d1a100c15d5b9459e24bd86854cb5e5fb7ce88dbc6c7ed9f5858 after all runs (never rebuilt)
+
+build-deepseek exit 0
+build-hip exit 0
+build-deepseek diff exit 0
+build-hip diff exit 0
+d58ee2398596d1a100c15d5b9459e24bd86854cb5e5fb7ce88dbc6c7ed9f5858  /home/kupipi/Documents/git/strata/build-hip/strata
+AC7 DONE @ 2026-11-30T02:05:08Z
+
+################ AC-10 Strata tree state ################
+
+# AC-10 no source change (Strata), 2026-11-30T02:06:09Z
+$ git rev-parse HEAD
+3c2f89555ad5723e4ecfa8e1995fc8921d93b556
+$ git status --porcelain
+(empty = clean)
+$ git diff --stat 3c2f89555
+(empty = working tree identical to the pinned commit)
+$ git log -1 --oneline
+3c2f89555 HO-STRATA-016: block-0 input assertion vs direct token_embd row dequant (audit A14)
+S5 cumulative (e2e7e1b34..3c2f89555) unchanged — no new commits exist: HEAD == 3c2f89555 == origin of strata-016-deepseek-s5 branch (see HO-STRATA-016 bundle).
+
+################ runs.tsv (full TSV of record) ################
+
+warm64	5	64	0	79.181	79.170	10862252	0	warm64.time.txt	warm64.transcript.txt
+A1	5	1	0	6.552	6.550	10861984	0	A1.time.txt	A1.transcript.txt
+B1	5	64	0	77.986	77.980	10861768	0	B1.time.txt	B1.transcript.txt
+A2	5	1	0	6.500	6.490	10862168	0	A2.time.txt	A2.transcript.txt
+B2	5	64	0	77.022	77.020	10862376	0	B2.time.txt	B2.transcript.txt
+A3	5	1	0	6.171	6.160	10862468	0	A3.time.txt	A3.transcript.txt
+B3	5	64	0	77.482	77.480	10862520	0	B3.time.txt	B3.transcript.txt
+p512r1	512	1	0	428.671	428.660	10862216	0	p512r1.time.txt	p512r1.transcript.txt
+p2048r1	2048	1	0	5609.398	5609.000	10862448	0	p2048r1.time.txt	p2048r1.transcript.txt
+env64	5	64	0	77.353	77.350	10862572	0	env64.time.txt	env64.transcript.txt

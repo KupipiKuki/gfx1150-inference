@@ -1,0 +1,7 @@
+# AC-5 RSS high-water (VmHWM via GNU time -v, Maximum resident set size)
+env64.time.txt:	Maximum resident set size (kbytes): 10862572
+B1.time.txt:	Maximum resident set size (kbytes): 10861768
+env64 VmHWM = 10862572 kbytes = 10.36 GiB (64-token run, --max-context 4096)
+p2048r1 VmHWM = 10862448 kbytes
+Swaps column all-zero across runs (no swap used; RAM 91 GiB, Swap 0)
+Swaps check: every TSV row = 0

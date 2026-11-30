@@ -96,10 +96,16 @@ python3 workflow/evidence/HO-STRATA-017/scripts/analyze.py /tmp/opencode/HO-STRA
 # turn boundary cannot kill the runs; serial 512 -> 2048.
 cd /home/kupipi/Documents/git/gfx1150-inference
 setsid nohup bash -c 'for spec in "p512r1 512" "p2048r1 2048"; do set -- $spec; echo "RUN $1 @ $(date -u +%FT%TZ)"; python3 workflow/evidence/HO-STRATA-017/scripts/walltime_run.py "$1" "$2" 1 workflow/evidence/HO-STRATA-017/prompts/prompt_$2.tokens /tmp/opencode/HO-STRATA-017/runs; echo "exit=$?"; done; echo "PHASE-AC4-R3 DONE @ $(date -u +%FT%TZ)"' > /tmp/opencode/HO-STRATA-017/phase4-r3.log 2>&1 < /dev/null &
-# driver started 2026-11-30T00:20:42Z; rows appended to runs.tsv:
-#   p512r1  512  1  exit 0  wall=RAW_S   (elapsed cross-check in TSV col 6)
-#   p2048r1 2048 1  exit 0  wall=RAW_S
+# driver started 2026-11-30T00:20:42Z; rows appended to runs.tsv (exit 0 each):
+#   p512r1   512  1  0  wall=428.671s  (GNU Elapsed 428.660; VmHWM 10862216 kB)
+#   p2048r1  2048 1  0  wall=5609.398s (GNU Elapsed 5609.000; VmHWM 10862448 kB)
+# Driver DONE 02:01:21Z (artifacts/phase4-r3.log). Observed 93.5 min for the
+# p2048 arm vs the f101a98 estimate ~38 min — per-position cost grows
+# SUPERLINEARLY with context (avg 0.84 s/pos at 512, 2.74 s/pos at 2048,
+# ~1.04-1.14 s/pos in the 6->69 differential window). Recorded; no 4095 run
+# was attempted under the time-box.
 python3 workflow/evidence/HO-STRATA-017/scripts/analyze.py /tmp/opencode/HO-STRATA-017/runs/runs.tsv > /tmp/opencode/HO-STRATA-017/ac4-prompt.txt 2>&1
+# slope 512->2048 = 1536 / 5180.727 = 0.2964 -> 0.30 tok/s (see artifacts/)
 # -> artifacts/ac4-prompt.txt (walls; slope 512->2048; the 4095/2048->4095 rows
 #    print "NOT MEASURED — time-box" verbatim)
 
@@ -118,11 +124,19 @@ python3 workflow/evidence/HO-STRATA-017/scripts/analyze.py /tmp/opencode/HO-STRA
 #   diff dmesg-before dmesg-after | grep '^>'  > dmesg-new.txt
 #   grep -iE "amdgpu.*(error|reset|fault|timeout|MES|ring)" dmesg-new.txt
 bash workflow/evidence/HO-STRATA-017/scripts/run_envelope.sh > /tmp/opencode/HO-STRATA-017/envelope.log 2>&1
-# -> artifacts/amd-smi-gtt-envelope.txt, artifacts/dmesg-{before,after,new}.txt,
+# executed 2026-11-30T02:02:14Z -> 02:03:32Z, driver exit 0 (log verbatim in
+# artifacts/envelope.log). env64: 77.353 s, exit 0. Samples 155, mean_gap
+# 0.50 s (the amd-smi call ~0.3 s on top of sleep 0.2 — achieved cadence),
+# max_gap 0.56 s. pre USED_GTT 95 MB / TOTAL 47073 MB; peak 15182 MB;
+# post 95 MB (full release, no leak). VmHWM 10862572 kB; Swaps 0 -> no OOM.
+# dmesg before/after: NO new kernel lines at all (diff|grep exit 1); amdgpu
+# error grep: none new. Session-integrity extra: no amdgpu/fault lines dated
+# Nov 30 anywhere in the ring — the 00:19Z SIGTERM kill left no GPU trace.
+# -> artifacts/amd-smi-gtt-envelope.txt, artifacts/gtt-{pre,post}.txt,
+#    artifacts/gtt-poll.tsv, artifacts/dmesg-{before,after,new}.txt,
 #    artifacts/dmesg-health.txt, artifacts/ac5-rss.txt, artifacts/runs/env64.*
-# NOTE: dmesg ring contains OLD amdgpu gfxhub page-fault lines from Nov 24
-# (pre-session); AC-6 therefore compares before/after snapshots and counts only
-# NEW lines (dmesg-new.txt), not ring history.
+# env64 gen-line cmp vs B1.tokens.txt: exit 0 (4th identical 64-token
+# sequence, appended into artifacts/ac2-determinism.txt).
 
 # ---------------------------------------------------------------- AC-7 HO-007 regression (both builds)
 # Driver committed as scripts/run_ac7.sh — the exact HO-016/HO-007 command:
@@ -132,6 +146,20 @@ bash workflow/evidence/HO-STRATA-017/scripts/run_envelope.sh > /tmp/opencode/HO-
 #   grep '^gen:' | sed 's/^gen: //' | diff vs
 #     workflow/evidence/HO-STRATA-007/artifacts/generated-token-ids.txt
 bash workflow/evidence/HO-STRATA-017/scripts/run_ac7.sh > /tmp/opencode/HO-STRATA-017/ac7.log 2>&1
-# -> artifacts/qwen-regression.txt (gen lines + both diff exits),
-#    artifacts/qwen-build-{deepseek,hip}.txt raw transcripts
+# executed 2026-11-30T02:04-02:05Z, driver exit 0:
+#   build-deepseek exit 0 | diff vs HO-007 exit 0
+#   build-hip      exit 0 | diff vs HO-007 exit 0
+#   cmp qwen-build-deepseek.ids qwen-build-hip.ids exit 0
+#   sha256sum build-hip/strata after ALL runs = d58ee2398596...5858 (never
+#   rebuilt, never modified — same digest as the AC-1 pin).
+# -> artifacts/ac7.log, artifacts/qwen-regression.txt,
+#    artifacts/qwen-build-{deepseek,hip}.{txt,ids}, artifacts/qwen-gen-lines.txt
+
+# ---------------------------------------------------------------- AC-10 + close-out
+# Strata tree final: rev-parse 3c2f89555..., status --porcelain empty,
+# git diff --stat 3c2f89555 empty (artifacts/ac10-tree-clean.txt).
+# Wrapper/analysis/prompt edits live only in this repo's bundle scripts/
+# (measurement tooling, not engine code). No dependency added; the only
+# programs run: strata, /usr/bin/time, amd-smi, dmesg, python3, cmp/diff/awk.
+```
 

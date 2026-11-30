@@ -10,3 +10,6 @@ $ wc -w B1 B2 B3
  64 B2.tokens.txt
  64 B3.tokens.txt
 192 total
+
+$ env64 re-verify (dedicated envelope run, 2026-11-30T02:02Z): grep '^gen:' env64.transcript.txt | sed 's/^gen: //' | cmp - B1.tokens.txt
+cmp exit 0 (4th identical 64-token sequence; total 4/4 across B1,B2,B3,env64)
