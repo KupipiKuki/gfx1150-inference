@@ -18,14 +18,16 @@ LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib:
 
 Engine stdout+stderr are joined into OUT_DIR/LABEL.transcript.txt.  The timing
 of record is time.perf_counter() around the subprocess; the raw GNU time
-Elapsed line, Maximum resident set size and Virtual memory size are parsed
-from the -o file and cited alongside it.  Appends (and prints) one TSV row:
+Elapsed line, Maximum resident set size and Swaps are parsed from the -o file
+and cited alongside it.  Appends (and prints) one TSV row:
 
-    label  n_prompt  max_new  exit  wall_s  elapsed_s  vmhwm_kib  vmsize_kib
+    label  n_prompt  max_new  exit  wall_s  elapsed_s  vmhwm_kbytes  swaps
     time_file  transcript_file
 
 into OUT_DIR/runs.tsv.  No engine or source is modified; this is a pure
-client-side timer.
+client-side timer.  (This build of GNU time prints "Maximum resident set size
+(kbytes)" and no Virtual-memory line; the first warm64 attempt, logged in
+commands.log, emitted empty cells under the pre-fix regex and was re-run.)
 """
 import os
 import re
@@ -50,11 +52,11 @@ def parse_time_v(path):
         for part in m.group(1).split(":"):
             s = s * 60 + float(part)
         el = f"{s:.3f}"
-    m = re.search(r"Maximum resident set size \(kib\): (\d+)", txt)
+    m = re.search(r"Maximum resident set size \(kbytes\): (\d+)", txt)
     vmhwm = m.group(1) if m else ""
-    m = re.search(r"Virtual memory size \(kib\): (\d+)", txt)
-    vsize = m.group(1) if m else ""
-    return el, vmhwm, vsize
+    m = re.search(r"Swaps: (\d+)", txt)
+    swaps = m.group(1) if m else ""
+    return el, vmhwm, swaps
 
 
 def main():
@@ -73,8 +75,8 @@ def main():
         rc = subprocess.run(cmd, cwd=STRATA, env=env,
                             stdout=fh, stderr=subprocess.STDOUT).returncode
     wall = time.perf_counter() - t0
-    el, vmhwm, vsize = parse_time_v(timefile)
-    row = [label, n_prompt, max_new, str(rc), f"{wall:.3f}", el, vmhwm, vsize,
+    el, vmhwm, swaps = parse_time_v(timefile)
+    row = [label, n_prompt, max_new, str(rc), f"{wall:.3f}", el, vmhwm, swaps,
            os.path.basename(timefile), os.path.basename(transcript)]
     with open(os.path.join(out_dir, "runs.tsv"), "a", encoding="utf-8") as fh:
         fh.write("\t".join(row) + "\n")

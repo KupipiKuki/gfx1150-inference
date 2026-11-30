@@ -41,3 +41,89 @@ python3 workflow/evidence/HO-STRATA-017/scripts/gen_prompt.py workflow/evidence/
 # 2048  2048  bf7353bc2219c40e875887bf50520b1d2d786e2eb7c977ed7e4292a20df176a0  prompts/prompt_2048.tokens
 # 4095  4095  a1ef44c3b2cf87e1094c9c8b20d53ec31ff68247b806f7f714798576b678063d  prompts/prompt_4095.tokens
 # pattern: token[i] = P1[i % 5], P1 = 549,6077,280,7239,317 (committed generator)
+
+# ---------------------------------------------------------------- wrapper fix (recorded, not hidden)
+# The first warm-up attempt (label warm64, 2026-11-30T00:09Z, transcript+time file kept
+# in the /tmp capture of that commit's tree) parsed empty vmhwm/vmsize columns:
+# the pre-fix regex expected "(kib)" but GNU time prints "Maximum resident set size
+# (kbytes)" and no Virtual-memory line. Fixed in scripts/walltime_run.py in the
+# acceptance-following fix commit (see `git log --oneline --
+# workflow/evidence/HO-STRATA-017/scripts/walltime_run.py`), runs.tsv was reset,
+# and the warm-up was re-run as warm64 with the committed parser. The
+# Elapsed/wall values of the discarded attempt agreed with the re-run; no timed run
+# used the buggy parse.
+
+# ---------------------------------------------------------------- AC-2 + AC-3 (one sequence; the B runs
+# serve both: 64-token determinism pairs + the differential's run B)
+# Every run: wrapper python3 workflow/evidence/HO-STRATA-017/scripts/walltime_run.py
+#           LABEL 5 MAX_NEW p1 /tmp/opencode/HO-STRATA-017/runs
+# Engine line (wrapper): /usr/bin/time -v -o LABEL.time.txt build-deepseek/strata
+#   --native $PACK --tokens 549,6077,280,7239,317 --max-new MAX_NEW --max-context 4096
+# cwd /home/kupipi/Documents/git/strata, LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib
+for spec in "warm64 5 64 p1" "A1 5 1 p1" "B1 5 64 p1" "A2 5 1 p1" "B2 5 64 p1" "A3 5 1 p1" "B3 5 64 p1"; do
+  set -- $spec
+  python3 workflow/evidence/HO-STRATA-017/scripts/walltime_run.py "$@" /tmp/opencode/HO-STRATA-017/runs
+done   # exit 0 each; warm64 discarded (handoff §1.1); pairs A1/B1 A2/B2 A3/B3 measured
+# -> artifacts/runs.tsv, artifacts/runs/*.transcript.txt, artifacts/runs/*.time.txt,
+#    /tmp capture phase2.log kept verbatim
+grep '^gen:' runs/B1.transcript.txt | sed 's/^gen: //' > B1.tokens.txt   # × B2, B3
+cmp B1.tokens.txt B2.tokens.txt ; echo "cmp B1 B2 exit $?"
+cmp B1.tokens.txt B3.tokens.txt ; echo "cmp B1 B3 exit $?"
+# first 16 vs S5 P1 reference:
+awk '{print $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16}' B1.tokens.txt
+# -> artifacts/ac2-determinism.txt (cmp outputs verbatim + first-16 check)
+python3 workflow/evidence/HO-STRATA-017/scripts/analyze.py /tmp/opencode/HO-STRATA-017/runs/runs.tsv
+# -> artifacts/ac3-decode.txt (three pair differentials + median, raw cited)
+
+# ---------------------------------------------------------------- AC-4 prompt differential
+# Same wrapper; token files passed as one long --tokens argv (rev-2 decision 3:
+# the ds path has no --tokens-file). All --max-new 1, --max-context 4096; the
+# largest arm is 4095 + 1 = 4096 = the clamp — 4096 + 1 is NEVER run (§6 guard).
+P=workflow/evidence/HO-STRATA-017/prompts
+OUT=/tmp/opencode/HO-STRATA-017/runs
+for r in 1 2 3; do
+  for n in 512 2048 4095; do
+    python3 workflow/evidence/HO-STRATA-017/scripts/walltime_run.py p${n}r${r} ${n} 1 /tmp/opencode/HO-STRATA-017/prompts/prompt_${n}.tokens $OUT
+  done
+done   # exit 0 each
+python3 workflow/evidence/HO-STRATA-017/scripts/analyze.py $OUT/runs.tsv > /tmp/opencode/HO-STRATA-017/ac4-prompt.txt
+# -> artifacts/ac4-prompt.txt (median wall per length; two per-interval slope
+#    triplets + medians; AC-3 section re-printed from the same TSV)
+
+# ---------------------------------------------------------------- AC-5 + AC-6 envelope (dedicated run:
+# the poller runs only around THIS run, never around a timed pair — §6 "light")
+dmesg -T > /tmp/opencode/HO-STRATA-017/dmesg-before.txt        # exit 0 (readable, verified)
+/usr/bin/amd-smi metric -g 0 -m > /tmp/opencode/HO-STRATA-017/gtt-pre.txt
+touch /tmp/opencode/HO-STRATA-017/gtt-stop.rm && rm -f /tmp/opencode/HO-STRATA-017/gtt-stop.rm
+bash workflow/evidence/HO-STRATA-017/scripts/gtt_poll.sh \
+     /tmp/opencode/HO-STRATA-017/gtt-stop /tmp/opencode/HO-STRATA-017/gtt-poll.tsv &
+POLL=$!
+python3 workflow/evidence/HO-STRATA-017/scripts/walltime_run.py env64 5 64 p1 $OUT
+touch /tmp/opencode/HO-STRATA-017/gtt-stop; wait $POLL          # poller exits 0
+/usr/bin/amd-smi metric -g 0 -m > /tmp/opencode/HO-STRATA-017/gtt-post.txt
+dmesg -T > /tmp/opencode/HO-STRATA-017/dmesg-after.txt
+# peak USED_GTT + cadence:
+awk -F'\t' '$2!="NA"{if($2>m)m=$2; n++; if(p){d=$1-p; s+=d; if(d>mx)mx=d} p=$1}
+     END{printf "samples=%d peak_USED_GTT=%dMB mean_gap=%.2fs max_gap=%.2fs\n", n, m, s/(n-1), mx}' \
+     /tmp/opencode/HO-STRATA-017/gtt-poll.tsv
+# VmHWM of the envelope run: wrapper TSV column 7 / env64.time.txt "Maximum resident"
+# dmesg diff (new lines only) + amdgpu grep:
+diff /tmp/opencode/HO-STRATA-017/dmesg-before.txt /tmp/opencode/HO-STRATA-017/dmesg-after.txt \
+  | grep '^>' > /tmp/opencode/HO-STRATA-017/dmesg-new.txt ; echo "grep exit $? (1 = none new)"
+grep -iE "amdgpu.*(error|reset|fault|timeout|MES|ring)" /tmp/opencode/HO-STRATA-017/dmesg-new.txt
+# -> artifacts/amd-smi-gtt-envelope.txt (pre + poll TSV + post + peak),
+#    artifacts/dmesg-before.txt, artifacts/dmesg-after.txt,
+#    artifacts/dmesg-health.txt (new lines + amdgpu grep),
+#    artifacts/ac5-rss.txt (VmHWM lines), artifacts/runs/env64.*
+
+# ---------------------------------------------------------------- AC-7 HO-007 regression (both builds)
+# Exact HO-016/HO-007 command (q36 path; n 32; context 1024) — cwd Strata:
+LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib ./build-deepseek/strata --native $QWEN --tokens 760,6511,314,9338,369 --n 32 --max-context 1024 > /tmp/opencode/HO-STRATA-017/qwen-build-deepseek.txt 2>&1 ; echo "exit $?"
+LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib ./build-hip/strata --native $QWEN --tokens 760,6511,314,9338,369 --n 32 --max-context 1024 > /tmp/opencode/HO-STRATA-017/qwen-build-hip.txt 2>&1 ; echo "exit $?"
+for f in qwen-build-deepseek qwen-build-hip; do
+  grep '^gen:' /tmp/opencode/HO-STRATA-017/$f.txt | sed 's/^gen: //' > /tmp/opencode/HO-STRATA-017/$f.ids
+  diff /tmp/opencode/HO-STRATA-017/$f.ids workflow/evidence/HO-STRATA-007/artifacts/generated-token-ids.txt
+  echo "$f diff exit $?"
+done
+# -> artifacts/qwen-regression.txt (both transcripts' gen lines + diff exits)
+
