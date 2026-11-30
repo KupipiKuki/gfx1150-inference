@@ -155,6 +155,17 @@ bash workflow/evidence/HO-STRATA-017/scripts/run_ac7.sh > /tmp/opencode/HO-STRAT
 # -> artifacts/ac7.log, artifacts/qwen-regression.txt,
 #    artifacts/qwen-build-{deepseek,hip}.{txt,ids}, artifacts/qwen-gen-lines.txt
 
+# ---------------------------------------------------------------- AC-8 fixed point (DEC-041 §2)
+python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-017 --strict > /tmp/opencode/HO-STRATA-017/cb1.txt 2>&1   # PASS (81 checks, 0 warnings)
+cp /tmp/opencode/HO-STRATA-017/cb1.txt workflow/evidence/HO-STRATA-017/artifacts/check_bundle.txt   # + re-hash + commit
+python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-017 --strict > /tmp/opencode/HO-STRATA-017/cb2.txt 2>&1   # PASS (82): +1 B2 line verifying the artifact itself
+cmp /tmp/opencode/HO-STRATA-017/cb2.txt workflow/evidence/HO-STRATA-017/artifacts/check_bundle.txt  # exit 1 (expected: artifact was cb1)
+cp /tmp/opencode/HO-STRATA-017/cb2.txt workflow/evidence/HO-STRATA-017/artifacts/check_bundle.txt   # + re-hash + commit
+python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-017 --strict > /tmp/opencode/HO-STRATA-017/cb3.txt 2>&1
+cmp /tmp/opencode/HO-STRATA-017/cb3.txt workflow/evidence/HO-STRATA-017/artifacts/check_bundle.txt  # exit 0 = FIXED POINT
+# one more round after the AC-8/AC-4 manifest edits + this commands.log edit:
+# re-hash, commit, fresh --strict, cmp — recorded in the close-out commit message.
+
 # ---------------------------------------------------------------- AC-10 + close-out
 # Strata tree final: rev-parse 3c2f89555..., status --porcelain empty,
 # git diff --stat 3c2f89555 empty (artifacts/ac10-tree-clean.txt).
