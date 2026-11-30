@@ -10,6 +10,7 @@ PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-017/artifacts/ac4-prompt.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-017/artifacts/ac5-rss.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-017/artifacts/ac7.log
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-017/artifacts/amd-smi-gtt-envelope.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-017/artifacts/check_bundle.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-017/artifacts/dmesg-after.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-017/artifacts/dmesg-before.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-017/artifacts/dmesg-health.txt
@@ -79,4 +80,4 @@ PASS B6-pins pin ok: 3c2f89555ad5723e4ecfa8e1995fc8921d93b556:src/deepseek/ds_en
 PASS B6-pins pin ok: 3c2f89555ad5723e4ecfa8e1995fc8921d93b556:src/program/generate.cpp
 PASS B7-secrets no credential-shaped strings
 PASS B8-read-only git status unchanged
-RESULT: PASS (81 checks, 0 warnings)
+RESULT: PASS (82 checks, 0 warnings)
