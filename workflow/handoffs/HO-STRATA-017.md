@@ -34,14 +34,22 @@ one named profile, with the raw output in the bundle.
   `/home/kupipi/.cache/huggingface/hub/models--Lucy-in-the-Sky--deepseek-moe-16b-base-Q4_K_M-GGUF/snapshots/1f2b397c…/deepseek-moe-16b-base-q4_k_m.gguf`.
 - Engine: `/home/kupipi/Documents/git/strata/build-deepseek/strata` at
   `3c2f89555` (`8b84f55a…`), `LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib`.
-- **Decode:** prompt P1 (`549,6077,280,7239,317`), **64 greedy tokens**
-  (`--max-new 64`), warm-up run discarded, then **3 measured runs**. Record the
-  engine's own `prompt … tok/s` and `generated … tok/s` lines; report the
-  **median** and the three raw values.
-- **Prompt:** the same P1 prefix extended to **512 / 2048 / 4096 tokens** with a
-  fixed, reproducible pattern; generate 1 token and record the prompt tok/s.
-  Commit the generator and the three token files (or their hashes). The same
-  token sequence must be used for every run.
+- **Decode — external differential timing.** The DeepSeek path prints **no**
+  tok/s line (finding 1, §11), so measure the process wall clock with
+  `/usr/bin/time -v` (or `time.perf_counter` in a committed wrapper):
+  - run **A**: `--max-new 1` (load + prompt + 1 decode step);
+  - run **B**: `--max-new 64` (load + prompt + 64 steps);
+  - `decode_time(63) = wall(B) − wall(A)`; `decode_tok/s = 63 / decode_time(63)`.
+  - Three A/B pairs; report the three values and the **median**. Load, prompt
+    and process overhead cancel in the difference.
+- **Prompt — external differential timing.** Same method, `--max-new 1`, the
+  same P1 prefix extended to **512 / 2048 / 4095 tokens** with a fixed,
+  reproducible pattern. The **slope** `(N2 − N1) / (wall(N2) − wall(N1))` for
+  512→2048 and 2048→4095 is the prompt rate (load and the single decode step
+  cancel). Three repeats; report the medians. **4095 + 1 = 4096 is the safe
+  maximum**: the ds path clamps `max_context` to 4096 and has no fit guard, so
+  4096 + 1 would write out of bounds (finding 2, §11). Commit the generator and
+  the three token files (or their hashes); the same tokens every run.
 - **Determinism:** two runs at the 64-token setting; `cmp` the token lines.
 
 ### 1.2 The resource envelope
@@ -98,8 +106,8 @@ No target numbers: the criteria are **measured, recorded, reproducible**.
 |---|---|---|---|
 | **AC-1** | Engine + binaries pinned | `sha256sum build-deepseek/strata build-hip/strata`; `git rev-parse HEAD`; `git status --porcelain` | `8b84f55a…`, `d58ee239…`, `3c2f89555`, clean |
 | **AC-2** | DeepSeek 64 greedy tokens, deterministic | two runs, `--max-new 64`; `cmp` token lines | identical; the first 16 = S5 P1 (`8913 13 185 40619 …`) |
-| **AC-3** | Decode baseline | 3 measured runs after a discarded warm-up | three raw values + median, each citing the run log |
-| **AC-4** | Prompt baseline | 512 / 2048 / 4096-token prompts, 1 generated token | three prompt tok/s values, same token files, generator committed |
+| **AC-3** | Decode baseline (external differential) | 3 × (`--max-new 1` vs `--max-new 64`), same prompt; `wall(B) − wall(A)` | three decode tok/s values + median, each citing the `/usr/bin/time -v` lines and the committed wrapper |
+| **AC-4** | Prompt baseline (external differential) | 512 / 2048 / **4095**-token prompts, `--max-new 1`, 3 repeats; slope of wall vs length | two slopes (512→2048, 2048→4095) + medians, same token files, generator committed; **never 4096 + 1** |
 | **AC-5** | GTT / RSS envelope | `amd-smi` pre + 0.2 s poll + post; `VmHWM` | peak GTT and RSS recorded; no OOM |
 | **AC-6** | `dmesg` health | `dmesg -T` before/after; `amdgpu` grep | no new error/reset, or the exact lines recorded and escalated |
 | **AC-7** | HO-007 regression, bit-identical | both builds, 32 tokens, `diff` vs HO-007 | identical on both |
@@ -127,6 +135,8 @@ The numbers are a **baseline**, not a guarantee. Say so in the manifest.
   or the token counts. `git status` in the Strata tree must stay clean.
 - **Do not rebuild `build-hip/`.** `build-deepseek/` may be used as built; if it
   must be rebuilt, rebuild only `build-deepseek` and record the command + hash.
+- **Never run `n_prompt + max_new > 4096`** on the ds path: it has no fit
+  guard and writes OOB (finding 2, §11). Use 4095 + 1 as the maximum.
 - The GTT poll must be light (0.2 s) so it does not distort the measurement.
 - No performance claim outside the measured profile; no "faster than" claim; no
   extrapolation to other quants or context lengths.
@@ -291,11 +301,27 @@ The numbers are a **baseline**, not a guarantee. Say so in the manifest.
   tree re-verified clean at `3c2f89555`; `build-hip/` untouched. This handoff
   returns to the Architect for the AC-3/AC-4 revision above.
 
+- **2026-11-29 Architect — re-issued `READY` (rev 2).** The `NEEDS_INFO`
+  rejection (§11 above) is upheld: AC-3/AC-4 cited output the pinned build does
+  not emit, and the 4096 arm is memory-unsafe. Decisions:
+  1. **Timing — option 1a.** External **differential wall clock** (`--max-new 1`
+     vs `--max-new 64`; slope for prompt lengths). No source change, no new
+     build. The load and process overhead cancel in the difference.
+  2. **Context — option 2a.** The prompt baseline tops out at **4095 + 1 = 4096**
+     (the ds path's clamp). **Do not run 4096 + 1.**
+  3. **Mechanism — option 3.** Long `--tokens` argv assembled from committed token
+     files; no `--tokens-file` on the ds path.
+  - **Carried engine finding (not fixed in S6):** `src/deepseek` hard-clamps
+    `max_context` to 4096 and has **no fit guard**; `n_prompt + max_new >
+    max_context` writes/reads past the KV cache (`ds_engine.cu` attention rows).
+    S6 must not exercise it. A separate bugfix handoff should add the guard.
+  - AC-2, AC-5…AC-10 are unchanged and were already testable.
+
 ## 12. Task map after this handoff
 
 | Stage | Handoff | Gate | State |
 |---|---|---|---|
-| **S6/S7** | **this file** | baseline + GTT/`dmesg` envelope + HO-007 bit-identical | **NEEDS_INFO** (2026-11-29, receiver rejection; AC-3/AC-4 checks not testable on `3c2f89555` — §11) |
+| **S6/S7** | **this file** | baseline + GTT/`dmesg` envelope + HO-007 bit-identical | **READY (rev 2)** — AC-3/AC-4 re-issued (§11) |
 | OLMoE | HO-STRATA-018 | tokenizer pre-tokenizer + family path (DEC-032) | held |
 
 ## 13. CODER_TO_QAQC record
