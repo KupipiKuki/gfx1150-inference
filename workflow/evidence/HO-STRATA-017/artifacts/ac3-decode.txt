@@ -1,0 +1,7 @@
+== AC-3 decode differential (P1: 63/(wall(B)-wall(A)), perf_counter s) ==
+pair1: wall(A1)=6.552s wall(B1)=77.986s delta=71.434s -> 0.88 tok/s (time-v cross-check: 0.88)
+pair2: wall(A2)=6.500s wall(B2)=77.022s delta=70.522s -> 0.89 tok/s (time-v cross-check: 0.89)
+pair3: wall(A3)=6.171s wall(B3)=77.482s delta=71.311s -> 0.88 tok/s (time-v cross-check: 0.88)
+median decode: 0.88 tok/s (time-v cross-check median: 0.88)
+
+== AC-4 prompt differential (slope of wall vs length, max-new 1) ==

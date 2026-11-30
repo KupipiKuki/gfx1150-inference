@@ -79,11 +79,14 @@ python3 workflow/evidence/HO-STRATA-017/scripts/analyze.py /tmp/opencode/HO-STRA
 # Same wrapper; token files passed as one long --tokens argv (rev-2 decision 3:
 # the ds path has no --tokens-file). All --max-new 1, --max-context 4096; the
 # largest arm is 4095 + 1 = 4096 = the clamp — 4096 + 1 is NEVER run (§6 guard).
-P=workflow/evidence/HO-STRATA-017/prompts
-OUT=/tmp/opencode/HO-STRATA-017/runs
+# First launch attempt used a /tmp path where no files existed: all nine
+# attempts exited 1 in the wrapper BEFORE the engine was invoked
+# (FileNotFoundError, verbatim in /tmp capture phase4.log, kept as
+# artifacts/ac4-failed-first-launch.log); runs.tsv untouched. Re-launched with
+# the committed bundle files as the argv source:
 for r in 1 2 3; do
   for n in 512 2048 4095; do
-    python3 workflow/evidence/HO-STRATA-017/scripts/walltime_run.py p${n}r${r} ${n} 1 /tmp/opencode/HO-STRATA-017/prompts/prompt_${n}.tokens $OUT
+    python3 workflow/evidence/HO-STRATA-017/scripts/walltime_run.py p${n}r${r} ${n} 1 workflow/evidence/HO-STRATA-017/prompts/prompt_${n}.tokens /tmp/opencode/HO-STRATA-017/runs
   done
 done   # exit 0 each
 python3 workflow/evidence/HO-STRATA-017/scripts/analyze.py $OUT/runs.tsv > /tmp/opencode/HO-STRATA-017/ac4-prompt.txt
