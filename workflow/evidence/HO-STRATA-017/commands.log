@@ -105,38 +105,33 @@ python3 workflow/evidence/HO-STRATA-017/scripts/analyze.py /tmp/opencode/HO-STRA
 
 # ---------------------------------------------------------------- AC-5 + AC-6 envelope (dedicated run:
 # the poller runs only around THIS run, never around a timed pair — §6 "light")
-dmesg -T > /tmp/opencode/HO-STRATA-017/dmesg-before.txt        # exit 0 (readable, verified)
-/usr/bin/amd-smi metric -g 0 -m > /tmp/opencode/HO-STRATA-017/gtt-pre.txt
-touch /tmp/opencode/HO-STRATA-017/gtt-stop.rm && rm -f /tmp/opencode/HO-STRATA-017/gtt-stop.rm
-bash workflow/evidence/HO-STRATA-017/scripts/gtt_poll.sh \
-     /tmp/opencode/HO-STRATA-017/gtt-stop /tmp/opencode/HO-STRATA-017/gtt-poll.tsv &
-POLL=$!
-python3 workflow/evidence/HO-STRATA-017/scripts/walltime_run.py env64 5 64 p1 $OUT
-touch /tmp/opencode/HO-STRATA-017/gtt-stop; wait $POLL          # poller exits 0
-/usr/bin/amd-smi metric -g 0 -m > /tmp/opencode/HO-STRATA-017/gtt-post.txt
-dmesg -T > /tmp/opencode/HO-STRATA-017/dmesg-after.txt
-# peak USED_GTT + cadence:
-awk -F'\t' '$2!="NA"{if($2>m)m=$2; n++; if(p){d=$1-p; s+=d; if(d>mx)mx=d} p=$1}
-     END{printf "samples=%d peak_USED_GTT=%dMB mean_gap=%.2fs max_gap=%.2fs\n", n, m, s/(n-1), mx}' \
-     /tmp/opencode/HO-STRATA-017/gtt-poll.tsv
-# VmHWM of the envelope run: wrapper TSV column 7 / env64.time.txt "Maximum resident"
-# dmesg diff (new lines only) + amdgpu grep:
-diff /tmp/opencode/HO-STRATA-017/dmesg-before.txt /tmp/opencode/HO-STRATA-017/dmesg-after.txt \
-  | grep '^>' > /tmp/opencode/HO-STRATA-017/dmesg-new.txt ; echo "grep exit $? (1 = none new)"
-grep -iE "amdgpu.*(error|reset|fault|timeout|MES|ring)" /tmp/opencode/HO-STRATA-017/dmesg-new.txt
-# -> artifacts/amd-smi-gtt-envelope.txt (pre + poll TSV + post + peak),
-#    artifacts/dmesg-before.txt, artifacts/dmesg-after.txt,
-#    artifacts/dmesg-health.txt (new lines + amdgpu grep),
-#    artifacts/ac5-rss.txt (VmHWM lines), artifacts/runs/env64.*
+# Driver committed as scripts/run_envelope.sh; sequence inside it:
+#   dmesg -T > dmesg-before.txt
+#   /usr/bin/amd-smi metric -g 0 -m > gtt-pre.txt
+#   scripts/gtt_poll.sh $CAP/gtt-stop $CAP/gtt-poll.tsv &      # 0.2 s poll
+#   python3 scripts/walltime_run.py env64 5 64 p1 $CAP/runs    # the run
+#   touch gtt-stop; wait                                        # poller stops
+#   /usr/bin/amd-smi metric -g 0 -m > gtt-post.txt
+#   dmesg -T > dmesg-after.txt
+#   awk peak/cadence over gtt-poll.tsv; grep TOTAL/USED pre/post
+#   grep Elapsed|Maximum resident|Swaps env64.time.txt         # VmHWM
+#   diff dmesg-before dmesg-after | grep '^>'  > dmesg-new.txt
+#   grep -iE "amdgpu.*(error|reset|fault|timeout|MES|ring)" dmesg-new.txt
+bash workflow/evidence/HO-STRATA-017/scripts/run_envelope.sh > /tmp/opencode/HO-STRATA-017/envelope.log 2>&1
+# -> artifacts/amd-smi-gtt-envelope.txt, artifacts/dmesg-{before,after,new}.txt,
+#    artifacts/dmesg-health.txt, artifacts/ac5-rss.txt, artifacts/runs/env64.*
+# NOTE: dmesg ring contains OLD amdgpu gfxhub page-fault lines from Nov 24
+# (pre-session); AC-6 therefore compares before/after snapshots and counts only
+# NEW lines (dmesg-new.txt), not ring history.
 
 # ---------------------------------------------------------------- AC-7 HO-007 regression (both builds)
-# Exact HO-016/HO-007 command (q36 path; n 32; context 1024) — cwd Strata:
-LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib ./build-deepseek/strata --native $QWEN --tokens 760,6511,314,9338,369 --n 32 --max-context 1024 > /tmp/opencode/HO-STRATA-017/qwen-build-deepseek.txt 2>&1 ; echo "exit $?"
-LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib ./build-hip/strata --native $QWEN --tokens 760,6511,314,9338,369 --n 32 --max-context 1024 > /tmp/opencode/HO-STRATA-017/qwen-build-hip.txt 2>&1 ; echo "exit $?"
-for f in qwen-build-deepseek qwen-build-hip; do
-  grep '^gen:' /tmp/opencode/HO-STRATA-017/$f.txt | sed 's/^gen: //' > /tmp/opencode/HO-STRATA-017/$f.ids
-  diff /tmp/opencode/HO-STRATA-017/$f.ids workflow/evidence/HO-STRATA-007/artifacts/generated-token-ids.txt
-  echo "$f diff exit $?"
-done
-# -> artifacts/qwen-regression.txt (both transcripts' gen lines + diff exits)
+# Driver committed as scripts/run_ac7.sh — the exact HO-016/HO-007 command:
+#   LD_LIBRARY_PATH=/opt/rocm/core-10.1 lib:
+#   ./build-deepseek/strata --native $QWEN --tokens 760,6511,314,9338,369 --n 32 --max-context 1024
+#   ./build-hip/strata          (same argv)
+#   grep '^gen:' | sed 's/^gen: //' | diff vs
+#     workflow/evidence/HO-STRATA-007/artifacts/generated-token-ids.txt
+bash workflow/evidence/HO-STRATA-017/scripts/run_ac7.sh > /tmp/opencode/HO-STRATA-017/ac7.log 2>&1
+# -> artifacts/qwen-regression.txt (gen lines + both diff exits),
+#    artifacts/qwen-build-{deepseek,hip}.txt raw transcripts
 
