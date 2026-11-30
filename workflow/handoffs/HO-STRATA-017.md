@@ -42,14 +42,14 @@ one named profile, with the raw output in the bundle.
   - `decode_time(63) = wall(B) − wall(A)`; `decode_tok/s = 63 / decode_time(63)`.
   - Three A/B pairs; report the three values and the **median**. Load, prompt
     and process overhead cancel in the difference.
-- **Prompt — external differential timing.** Same method, `--max-new 1`, the
-  same P1 prefix extended to **512 / 2048 / 4095 tokens** with a fixed,
-  reproducible pattern. The **slope** `(N2 − N1) / (wall(N2) − wall(N1))` for
-  512→2048 and 2048→4095 is the prompt rate (load and the single decode step
-  cancel). Three repeats; report the medians. **4095 + 1 = 4096 is the safe
-  maximum**: the ds path clamps `max_context` to 4096 and has no fit guard, so
-  4096 + 1 would write out of bounds (finding 2, §11). Commit the generator and
-  the three token files (or their hashes); the same tokens every run.
+- **Prompt — external differential timing, time-boxed.** Same method,
+  `--max-new 1`, the same P1 prefix extended to **512 and 2048 tokens** with a
+  fixed, reproducible pattern. One measured run per length: the decode baseline
+  shows ~1.1 s per position, so the original 4095 arm (~75 min/run) is
+  **omitted** and the omission is recorded with its reason (§11). The **slope**
+  `(2048 − 512) / (wall(2048) − wall(512))` is the prompt rate (load and the
+  single decode step cancel). Commit the generator and the two token files; the
+  same tokens every run.
 - **Determinism:** two runs at the 64-token setting; `cmp` the token lines.
 
 ### 1.2 The resource envelope
@@ -107,7 +107,7 @@ No target numbers: the criteria are **measured, recorded, reproducible**.
 | **AC-1** | Engine + binaries pinned | `sha256sum build-deepseek/strata build-hip/strata`; `git rev-parse HEAD`; `git status --porcelain` | `8b84f55a…`, `d58ee239…`, `3c2f89555`, clean |
 | **AC-2** | DeepSeek 64 greedy tokens, deterministic | two runs, `--max-new 64`; `cmp` token lines | identical; the first 16 = S5 P1 (`8913 13 185 40619 …`) |
 | **AC-3** | Decode baseline (external differential) | 3 × (`--max-new 1` vs `--max-new 64`), same prompt; `wall(B) − wall(A)` | three decode tok/s values + median, each citing the `/usr/bin/time -v` lines and the committed wrapper |
-| **AC-4** | Prompt baseline (external differential) | 512 / 2048 / **4095**-token prompts, `--max-new 1`, 3 repeats; slope of wall vs length | two slopes (512→2048, 2048→4095) + medians, same token files, generator committed; **never 4096 + 1** |
+| **AC-4** | Prompt baseline (external differential, time-boxed) | 512 and 2048-token prompts, `--max-new 1`, one run each; slope of wall vs length | the 512→2048 slope + the two wall times, same token files, generator committed; **4095 not measured** and stated as such; **never 4096 + 1** |
 | **AC-5** | GTT / RSS envelope | `amd-smi` pre + 0.2 s poll + post; `VmHWM` | peak GTT and RSS recorded; no OOM |
 | **AC-6** | `dmesg` health | `dmesg -T` before/after; `amdgpu` grep | no new error/reset, or the exact lines recorded and escalated |
 | **AC-7** | HO-007 regression, bit-identical | both builds, 32 tokens, `diff` vs HO-007 | identical on both |
@@ -168,7 +168,7 @@ The numbers are a **baseline**, not a guarantee. Say so in the manifest.
 ## 9. Definition of Done
 
 - [ ] AC-1…AC-10 run; raw output in `test-output.txt`
-- [ ] Decode median + three raw values; prompt 512/2048/4096; GTT/RSS peak;
+- [ ] Decode median + three raw values; prompt 512/2048 (4095 omitted, stated); GTT/RSS peak;
       `dmesg` before/after
 - [ ] Qwen 32 IDs identical on **both** builds
 - [ ] `check_bundle --strict` PASS with the fixed point
@@ -329,6 +329,15 @@ The numbers are a **baseline**, not a guarantee. Say so in the manifest.
   rev-2 AC-4. Execution order: pins → AC-2 (+AC-3 A/B pairs share the 64-token
   B runs) → AC-4 → AC-5/AC-6 envelope run (dedicated, poll not distorting the
   timed pairs) → AC-7 both builds → bundle + gate.
+
+- **2026-11-29 Architect — AC-4 time-box after the decode finding.** AC-3
+  measured **0.88 tok/s** (median of 0.882 / 0.893 / 0.884), i.e. ~1.1 s per
+  position. The 512/2048/4095 × 3 sweep would take ~6 h and the 4095 arm ~75 min
+  per run. AC-4 is time-boxed to **512 and 2048, one run each** (~47 min); the
+  4095 point is **not measured** and the manifest must say so and why. This is a
+  measurement-scope reduction, not a relaxed gate. The 0.88 tok/s is the
+  baseline's headline: DeepSeek is **correct but ~20× slower than Qwen3.6**
+  (20 tok/s) on this build. Fixing it is a separate performance handoff, not S6.
 
 ## 12. Task map after this handoff
 
