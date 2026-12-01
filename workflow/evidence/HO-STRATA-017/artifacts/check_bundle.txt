@@ -1,8 +1,8 @@
 PASS B1-structure manifest.md exists
 PASS B1-structure hashes.txt exists
 PASS B1-structure commands.log exists
-PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-017/artifacts/ac10-tree-clean.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-017/artifacts/ac1-pins.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-017/artifacts/ac10-tree-clean.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-017/artifacts/ac2-determinism.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-017/artifacts/ac3-decode.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-017/artifacts/ac4-failed-first-launch.log
@@ -28,6 +28,7 @@ PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-017/artifacts/qwen-build-hip
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-017/artifacts/qwen-build-hip.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-017/artifacts/qwen-gen-lines.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-017/artifacts/qwen-regression.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-017/artifacts/runs.tsv
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-017/artifacts/runs/A1.time.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-017/artifacts/runs/A1.transcript.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-017/artifacts/runs/A2.time.txt
@@ -51,7 +52,6 @@ PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-017/artifacts/runs/p512r1-ki
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-017/artifacts/runs/p512r1-killed.transcript.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-017/artifacts/runs/p512r1.time.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-017/artifacts/runs/p512r1.transcript.txt
-PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-017/artifacts/runs.tsv
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-017/artifacts/runs/warm64.time.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-017/artifacts/runs/warm64.transcript.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-017/commands.log
@@ -68,6 +68,10 @@ PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-017/scripts/run_ac7.sh
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-017/scripts/run_envelope.sh
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-017/scripts/walltime_run.py
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-017/test-output.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-010/artifacts/runs/run1.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-010/artifacts/tokenizer_parity_table.md
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-014/artifacts/runs/deepseek_f32_p1_4_layers.bin
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-014/scripts/oracle_nodes.cpp
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-007/artifacts/generated-token-ids.txt
 PASS B3-hash-coverage all files listed
 PASS B4-tracked all files tracked
@@ -80,4 +84,4 @@ PASS B6-pins pin ok: 3c2f89555ad5723e4ecfa8e1995fc8921d93b556:src/deepseek/ds_en
 PASS B6-pins pin ok: 3c2f89555ad5723e4ecfa8e1995fc8921d93b556:src/program/generate.cpp
 PASS B7-secrets no credential-shaped strings
 PASS B8-read-only git status unchanged
-RESULT: PASS (82 checks, 0 warnings)
+RESULT: PASS (86 checks, 0 warnings)
