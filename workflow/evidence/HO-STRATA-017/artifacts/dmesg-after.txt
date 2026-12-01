@@ -1,0 +1,1519 @@
+[Sat Nov 21 14:31:01 2026] Linux version 7.0.0-42-generic (buildd@lcy02-amd64-051) (x86_64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #42~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Mon Oct 19 14:43:01 UTC 2 (Ubuntu 7.0.0-42.42~24.04.1-generic 7.0.14)
+[Sat Nov 21 14:31:01 2026] Command line: BOOT_IMAGE=/boot/vmlinuz-7.0.0-42-generic root=UUID=7db4689a-2e27-47f4-a589-25f479d8a2fb ro quiet splash
+[Sat Nov 21 14:31:01 2026] KERNEL supported cpus:
+[Sat Nov 21 14:31:01 2026]   Intel GenuineIntel
+[Sat Nov 21 14:31:01 2026]   AMD AuthenticAMD
+[Sat Nov 21 14:31:01 2026]   Hygon HygonGenuine
+[Sat Nov 21 14:31:01 2026]   Centaur CentaurHauls
+[Sat Nov 21 14:31:01 2026]   zhaoxin   Shanghai  
+[Sat Nov 21 14:31:01 2026] x86/split lock detection: #DB: warning on user-space bus_locks
+[Sat Nov 21 14:31:01 2026] BIOS-provided physical RAM map:
+[Sat Nov 21 14:31:01 2026] BIOS-e820: [mem 0x0000000000000000-0x000000000009ffff]  System RAM
+[Sat Nov 21 14:31:01 2026] BIOS-e820: [mem 0x00000000000a0000-0x00000000000fffff]  device reserved
+[Sat Nov 21 14:31:01 2026] BIOS-e820: [mem 0x0000000000100000-0x0000000009a7efff]  System RAM
+[Sat Nov 21 14:31:01 2026] BIOS-e820: [mem 0x0000000009a7f000-0x0000000009ffffff]  device reserved
+[Sat Nov 21 14:31:01 2026] BIOS-e820: [mem 0x000000000a000000-0x000000000a1fffff]  System RAM
+[Sat Nov 21 14:31:01 2026] BIOS-e820: [mem 0x000000000a200000-0x000000000a23bfff]  ACPI NVS
+[Sat Nov 21 14:31:01 2026] BIOS-e820: [mem 0x000000000a23c000-0x0000000067f7efff]  System RAM
+[Sat Nov 21 14:31:01 2026] BIOS-e820: [mem 0x0000000067f7f000-0x000000006df7efff]  device reserved
+[Sat Nov 21 14:31:01 2026] BIOS-e820: [mem 0x000000006df7f000-0x000000006e07efff]  ACPI data
+[Sat Nov 21 14:31:01 2026] BIOS-e820: [mem 0x000000006e07f000-0x000000007007efff]  ACPI NVS
+[Sat Nov 21 14:31:01 2026] BIOS-e820: [mem 0x000000007007f000-0x00000000781fefff]  device reserved
+[Sat Nov 21 14:31:01 2026] BIOS-e820: [mem 0x00000000781ff000-0x0000000079ff6fff]  System RAM
+[Sat Nov 21 14:31:01 2026] BIOS-e820: [mem 0x0000000079ff7000-0x0000000079ffcfff]  device reserved
+[Sat Nov 21 14:31:01 2026] BIOS-e820: [mem 0x0000000079ffd000-0x0000000079ffefff]  System RAM
+[Sat Nov 21 14:31:01 2026] BIOS-e820: [mem 0x0000000079fff000-0x000000007bffffff]  device reserved
+[Sat Nov 21 14:31:01 2026] BIOS-e820: [gap 0x000000007c000000-0x000000007d674fff]
+[Sat Nov 21 14:31:01 2026] BIOS-e820: [mem 0x000000007d675000-0x000000007d6fffff]  device reserved
+[Sat Nov 21 14:31:01 2026] BIOS-e820: [gap 0x000000007d700000-0x000000007d7fffff]
+[Sat Nov 21 14:31:01 2026] BIOS-e820: [mem 0x000000007d800000-0x000000007fffffff]  device reserved
+[Sat Nov 21 14:31:01 2026] BIOS-e820: [gap 0x0000000080000000-0x00000000dfffffff]
+[Sat Nov 21 14:31:01 2026] BIOS-e820: [mem 0x00000000e0000000-0x00000000efffffff]  device reserved
+[Sat Nov 21 14:31:01 2026] BIOS-e820: [gap 0x00000000f0000000-0x00000000fcffffff]
+[Sat Nov 21 14:31:01 2026] BIOS-e820: [mem 0x00000000fd000000-0x00000000ffffffff]  device reserved
+[Sat Nov 21 14:31:01 2026] BIOS-e820: [mem 0x0000000100000000-0x00000017fe17ffff]  System RAM
+[Sat Nov 21 14:31:01 2026] BIOS-e820: [gap 0x00000017fe180000-0x00000017ff1bffff]
+[Sat Nov 21 14:31:01 2026] BIOS-e820: [mem 0x00000017ff1c0000-0x00000018a01fffff]  device reserved
+[Sat Nov 21 14:31:01 2026] NX (Execute Disable) protection: active
+[Sat Nov 21 14:31:01 2026] APIC: Static calls initialized
+[Sat Nov 21 14:31:01 2026] efi: EFI v2.9 by American Megatrends
+[Sat Nov 21 14:31:01 2026] efi: ACPI=0x6e07e000 ACPI 2.0=0x6e07e014 TPMFinalLog=0x70035000 SMBIOS=0x77e5e000 SMBIOS 3.0=0x77e5d000 MEMATTR=0x628b5018 ESRT=0x62903c98 MOKvar=0x77e49000 INITRD=0x5afa6298 RNG=0x6e01f018 TPMEventLog=0x6e011018 
+[Sat Nov 21 14:31:01 2026] random: crng init done
+[Sat Nov 21 14:31:01 2026] efi: Remove mem61: MMIO range=[0xe0000000-0xefffffff] (256MB) from e820 map
+[Sat Nov 21 14:31:01 2026] e820: remove [mem 0xe0000000-0xefffffff] device reserved
+[Sat Nov 21 14:31:01 2026] efi: Remove mem62: MMIO range=[0xfd000000-0xfedfffff] (30MB) from e820 map
+[Sat Nov 21 14:31:01 2026] e820: remove [mem 0xfd000000-0xfedfffff] device reserved
+[Sat Nov 21 14:31:01 2026] efi: Not removing mem63: MMIO range=[0xfee00000-0xfee00fff] (4KB) from e820 map
+[Sat Nov 21 14:31:01 2026] efi: Remove mem64: MMIO range=[0xfee01000-0xffffffff] (17MB) from e820 map
+[Sat Nov 21 14:31:01 2026] e820: remove [mem 0xfee01000-0xffffffff] device reserved
+[Sat Nov 21 14:31:01 2026] efi: Remove mem66: MMIO range=[0x1880000000-0x18a01fffff] (514MB) from e820 map
+[Sat Nov 21 14:31:01 2026] e820: remove [mem 0x1880000000-0x18a01fffff] device reserved
+[Sat Nov 21 14:31:01 2026] SMBIOS 3.7.0 present.
+[Sat Nov 21 14:31:01 2026] DMI: Micro Computer (HK) Tech Limited AI Series/F8BAC, BIOS 1.08 05/19/2026
+[Sat Nov 21 14:31:01 2026] DMI: Memory slots populated: 2/2
+[Sat Nov 21 14:31:01 2026] secureboot: Secure boot disabled
+[Sat Nov 21 14:31:01 2026] tsc: Fast TSC calibration using PIT
+[Sat Nov 21 14:31:01 2026] tsc: Detected 1996.187 MHz processor
+[Sat Nov 21 14:31:01 2026] e820: update [mem 0x00000000-0x00000fff] System RAM ==> device reserved
+[Sat Nov 21 14:31:01 2026] e820: remove [mem 0x000a0000-0x000fffff] System RAM
+[Sat Nov 21 14:31:01 2026] last_pfn = 0x17fe180 max_arch_pfn = 0x400000000
+[Sat Nov 21 14:31:01 2026] MTRR map: 6 entries (3 fixed + 3 variable; max 20), built from 9 variable MTRRs
+[Sat Nov 21 14:31:01 2026] x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
+[Sat Nov 21 14:31:01 2026] last_pfn = 0x79fff max_arch_pfn = 0x400000000
+[Sat Nov 21 14:31:01 2026] esrt: Reserving ESRT space from 0x0000000062903c98 to 0x0000000062903cd0.
+[Sat Nov 21 14:31:01 2026] e820: update [mem 0x62903000-0x62903fff] System RAM ==> device reserved
+[Sat Nov 21 14:31:01 2026] Using GB pages for direct mapping
+[Sat Nov 21 14:31:01 2026] secureboot: Secure boot disabled
+[Sat Nov 21 14:31:01 2026] RAMDISK: [mem 0x4ae99000-0x50371fff]
+[Sat Nov 21 14:31:01 2026] ACPI: Early table checksum verification disabled
+[Sat Nov 21 14:31:01 2026] ACPI: RSDP 0x000000006E07E014 000024 (v02 ALASKA)
+[Sat Nov 21 14:31:01 2026] ACPI: XSDT 0x000000006E07D728 000154 (v01 ALASKA A M I    01072009 AMI  01000013)
+[Sat Nov 21 14:31:01 2026] ACPI: FACP 0x000000006E072000 000114 (v06 ALASKA A M I    01072009 AMI  00010013)
+[Sat Nov 21 14:31:01 2026] ACPI: DSDT 0x000000006E06A000 007718 (v02 ALASKA A M I    01072009 INTL 20220331)
+[Sat Nov 21 14:31:01 2026] ACPI: FACS 0x000000006F81A000 000040
+[Sat Nov 21 14:31:01 2026] ACPI: MSDM 0x000000006E07C000 000055 (v03 ALASKA A M I    01072009 AMI  01000013)
+[Sat Nov 21 14:31:01 2026] ACPI: SSDT 0x000000006E074000 007F18 (v02 AMD    AmdTable 00000002 MSFT 05000000)
+[Sat Nov 21 14:31:01 2026] ACPI: SSDT 0x000000006E073000 000309 (v02 ALASKA CPUSSDT  01072009 AMI  01072009)
+[Sat Nov 21 14:31:01 2026] ACPI: FIDT 0x000000006E069000 00009C (v01 ALASKA A M I    01072009 AMI  00010013)
+[Sat Nov 21 14:31:01 2026] ACPI: MCFG 0x000000006E068000 00003C (v01 ALASKA A M I    01072009 MSFT 00010013)
+[Sat Nov 21 14:31:01 2026] ACPI: HPET 0x000000006E067000 000038 (v01 ALASKA A M I    01072009 AMI  00000005)
+[Sat Nov 21 14:31:01 2026] ACPI: UEFI 0x000000006F818000 000048 (v01 ALASKA A M I    01072009 AMI  01000013)
+[Sat Nov 21 14:31:01 2026] ACPI: FPDT 0x000000006E066000 000044 (v01 ALASKA A M I    01072009 AMI  01000013)
+[Sat Nov 21 14:31:01 2026] ACPI: ABLT 0x000000006E065000 0002C2 (v00                 00000000      00000000)
+[Sat Nov 21 14:31:01 2026] ACPI: VFCT 0x000000006E05F000 005484 (v01 ALASKA A M I    00000001 AMD  33504F47)
+[Sat Nov 21 14:31:01 2026] ACPI: BGRT 0x000000006E05E000 000038 (v01 ALASKA A M I    01072009 AMI  00010013)
+[Sat Nov 21 14:31:01 2026] ACPI: SSDT 0x000000006E05D000 00021A (v02 AMD    Hetero   00000001 INTL 20220331)
+[Sat Nov 21 14:31:01 2026] ACPI: PCCT 0x000000006E05C000 0000D4 (v02 AMD    AmdTable 00000001 AMD  00000001)
+[Sat Nov 21 14:31:01 2026] ACPI: SSDT 0x000000006E054000 007EA6 (v02 AMD    AMD CPU  00000001 AMD  00000001)
+[Sat Nov 21 14:31:01 2026] ACPI: TPM2 0x000000006E053000 000050 (v05 ALASKA A M I    00000001 AMI  00000000)
+[Sat Nov 21 14:31:01 2026] ACPI: SSDT 0x000000006E051000 00169E (v02 AMD    CPMDFIG2 00000001 INTL 20220331)
+[Sat Nov 21 14:31:01 2026] ACPI: SSDT 0x000000006E04E000 002AA6 (v02 AMD    CDFAAIG2 00000001 INTL 20220331)
+[Sat Nov 21 14:31:01 2026] ACPI: SSDT 0x000000006E04D000 000F8C (v02 AMD    OEMACP   00000001 INTL 20220331)
+[Sat Nov 21 14:31:01 2026] ACPI: SSDT 0x000000006E043000 009A53 (v02 AMD    CPMCMN   00000001 INTL 20220331)
+[Sat Nov 21 14:31:01 2026] ACPI: SSDT 0x000000006E040000 0023E0 (v02 AMD    AOD      00000001 INTL 20220331)
+[Sat Nov 21 14:31:01 2026] ACPI: WSMT 0x000000006E03F000 000028 (v01 ALASKA A M I    01072009 AMI  00010013)
+[Sat Nov 21 14:31:01 2026] ACPI: APIC 0x000000006E03E000 000128 (v06 ALASKA A M I    01072009 AMI  00010013)
+[Sat Nov 21 14:31:01 2026] ACPI: SSDT 0x000000006E03D000 00010D (v02 MSFT   MHSP     00000004 INTL 20220331)
+[Sat Nov 21 14:31:01 2026] ACPI: IVRS 0x000000006E03C000 0001F6 (v02 AMD    AmdTable 00000001 AMD  00000001)
+[Sat Nov 21 14:31:01 2026] ACPI: SSDT 0x000000006E03B000 00096A (v02 AMD    CPMMSOSC 00000001 INTL 20220331)
+[Sat Nov 21 14:31:01 2026] ACPI: SSDT 0x000000006E03A000 000F5C (v02 AMD    CPMACPV8 00000001 INTL 20220331)
+[Sat Nov 21 14:31:01 2026] ACPI: SSDT 0x000000006E039000 000500 (v02 AMD    MEMTOOL0 00000002 INTL 20220331)
+[Sat Nov 21 14:31:01 2026] ACPI: SSDT 0x000000006E038000 0008ED (v02 AMD    THERMAL0 00000001 INTL 20220331)
+[Sat Nov 21 14:31:01 2026] ACPI: SSDT 0x000000006E036000 00101C (v02 AMD    GPP_PME_ 00000001 INTL 20220331)
+[Sat Nov 21 14:31:01 2026] ACPI: SSDT 0x000000006E02C000 0097D1 (v02 AMD    INTGPPC_ 00000001 INTL 20220331)
+[Sat Nov 21 14:31:01 2026] ACPI: SSDT 0x000000006E027000 004608 (v02 AMD    INTGPPA_ 00000001 INTL 20220331)
+[Sat Nov 21 14:31:01 2026] ACPI: SSDT 0x000000006E026000 000A21 (v02 AMD    CPMGPIO0 00000001 INTL 20220331)
+[Sat Nov 21 14:31:01 2026] ACPI: SSDT 0x000000006E025000 00008D (v02 AMD    CPMMSLPI 00000001 INTL 20220331)
+[Sat Nov 21 14:31:01 2026] ACPI: SSDT 0x000000006E024000 000509 (v02 AMD    CPMSFAML 00000001 INTL 20220331)
+[Sat Nov 21 14:31:01 2026] ACPI: SSDT 0x000000006E023000 000CAE (v02 AMD    NVME     00000001 INTL 20220331)
+[Sat Nov 21 14:31:01 2026] ACPI: SSDT 0x000000006E022000 0005BB (v02 AMD    GpMsSsdt 00000001 INTL 20220331)
+[Sat Nov 21 14:31:01 2026] ACPI: SSDT 0x000000006E020000 00160B (v02 AMD    UPEP     00000001 INTL 20220331)
+[Sat Nov 21 14:31:01 2026] ACPI: Reserving FACP table memory at [mem 0x6e072000-0x6e072113]
+[Sat Nov 21 14:31:01 2026] ACPI: Reserving DSDT table memory at [mem 0x6e06a000-0x6e071717]
+[Sat Nov 21 14:31:01 2026] ACPI: Reserving FACS table memory at [mem 0x6f81a000-0x6f81a03f]
+[Sat Nov 21 14:31:01 2026] ACPI: Reserving MSDM table memory at [mem 0x6e07c000-0x6e07c054]
+[Sat Nov 21 14:31:01 2026] ACPI: Reserving SSDT table memory at [mem 0x6e074000-0x6e07bf17]
+[Sat Nov 21 14:31:01 2026] ACPI: Reserving SSDT table memory at [mem 0x6e073000-0x6e073308]
+[Sat Nov 21 14:31:01 2026] ACPI: Reserving FIDT table memory at [mem 0x6e069000-0x6e06909b]
+[Sat Nov 21 14:31:01 2026] ACPI: Reserving MCFG table memory at [mem 0x6e068000-0x6e06803b]
+[Sat Nov 21 14:31:01 2026] ACPI: Reserving HPET table memory at [mem 0x6e067000-0x6e067037]
+[Sat Nov 21 14:31:01 2026] ACPI: Reserving UEFI table memory at [mem 0x6f818000-0x6f818047]
+[Sat Nov 21 14:31:01 2026] ACPI: Reserving FPDT table memory at [mem 0x6e066000-0x6e066043]
+[Sat Nov 21 14:31:01 2026] ACPI: Reserving ABLT table memory at [mem 0x6e065000-0x6e0652c1]
+[Sat Nov 21 14:31:01 2026] ACPI: Reserving VFCT table memory at [mem 0x6e05f000-0x6e064483]
+[Sat Nov 21 14:31:01 2026] ACPI: Reserving BGRT table memory at [mem 0x6e05e000-0x6e05e037]
+[Sat Nov 21 14:31:01 2026] ACPI: Reserving SSDT table memory at [mem 0x6e05d000-0x6e05d219]
+[Sat Nov 21 14:31:01 2026] ACPI: Reserving PCCT table memory at [mem 0x6e05c000-0x6e05c0d3]
+[Sat Nov 21 14:31:01 2026] ACPI: Reserving SSDT table memory at [mem 0x6e054000-0x6e05bea5]
+[Sat Nov 21 14:31:01 2026] ACPI: Reserving TPM2 table memory at [mem 0x6e053000-0x6e05304f]
+[Sat Nov 21 14:31:01 2026] ACPI: Reserving SSDT table memory at [mem 0x6e051000-0x6e05269d]
+[Sat Nov 21 14:31:01 2026] ACPI: Reserving SSDT table memory at [mem 0x6e04e000-0x6e050aa5]
+[Sat Nov 21 14:31:01 2026] ACPI: Reserving SSDT table memory at [mem 0x6e04d000-0x6e04df8b]
+[Sat Nov 21 14:31:01 2026] ACPI: Reserving SSDT table memory at [mem 0x6e043000-0x6e04ca52]
+[Sat Nov 21 14:31:01 2026] ACPI: Reserving SSDT table memory at [mem 0x6e040000-0x6e0423df]
+[Sat Nov 21 14:31:01 2026] ACPI: Reserving WSMT table memory at [mem 0x6e03f000-0x6e03f027]
+[Sat Nov 21 14:31:01 2026] ACPI: Reserving APIC table memory at [mem 0x6e03e000-0x6e03e127]
+[Sat Nov 21 14:31:01 2026] ACPI: Reserving SSDT table memory at [mem 0x6e03d000-0x6e03d10c]
+[Sat Nov 21 14:31:01 2026] ACPI: Reserving IVRS table memory at [mem 0x6e03c000-0x6e03c1f5]
+[Sat Nov 21 14:31:01 2026] ACPI: Reserving SSDT table memory at [mem 0x6e03b000-0x6e03b969]
+[Sat Nov 21 14:31:01 2026] ACPI: Reserving SSDT table memory at [mem 0x6e03a000-0x6e03af5b]
+[Sat Nov 21 14:31:01 2026] ACPI: Reserving SSDT table memory at [mem 0x6e039000-0x6e0394ff]
+[Sat Nov 21 14:31:01 2026] ACPI: Reserving SSDT table memory at [mem 0x6e038000-0x6e0388ec]
+[Sat Nov 21 14:31:01 2026] ACPI: Reserving SSDT table memory at [mem 0x6e036000-0x6e03701b]
+[Sat Nov 21 14:31:01 2026] ACPI: Reserving SSDT table memory at [mem 0x6e02c000-0x6e0357d0]
+[Sat Nov 21 14:31:01 2026] ACPI: Reserving SSDT table memory at [mem 0x6e027000-0x6e02b607]
+[Sat Nov 21 14:31:01 2026] ACPI: Reserving SSDT table memory at [mem 0x6e026000-0x6e026a20]
+[Sat Nov 21 14:31:01 2026] ACPI: Reserving SSDT table memory at [mem 0x6e025000-0x6e02508c]
+[Sat Nov 21 14:31:01 2026] ACPI: Reserving SSDT table memory at [mem 0x6e024000-0x6e024508]
+[Sat Nov 21 14:31:01 2026] ACPI: Reserving SSDT table memory at [mem 0x6e023000-0x6e023cad]
+[Sat Nov 21 14:31:01 2026] ACPI: Reserving SSDT table memory at [mem 0x6e022000-0x6e0225ba]
+[Sat Nov 21 14:31:01 2026] ACPI: Reserving SSDT table memory at [mem 0x6e020000-0x6e02160a]
+[Sat Nov 21 14:31:01 2026] No NUMA configuration found
+[Sat Nov 21 14:31:01 2026] Faking a node at [mem 0x0000000000000000-0x00000017fe17ffff]
+[Sat Nov 21 14:31:01 2026] NODE_DATA(0) allocated [mem 0x17fe155280-0x17fe17ffff]
+[Sat Nov 21 14:31:01 2026] ACPI: PM-Timer IO Port: 0x808
+[Sat Nov 21 14:31:01 2026] ACPI: LAPIC_NMI (acpi_id[0xff] high edge lint[0x1])
+[Sat Nov 21 14:31:01 2026] IOAPIC[0]: apic_id 33, version 33, address 0xfec00000, GSI 0-23
+[Sat Nov 21 14:31:01 2026] IOAPIC[1]: apic_id 34, version 33, address 0xfec01000, GSI 24-55
+[Sat Nov 21 14:31:01 2026] ACPI: INT_SRC_OVR (bus 0 bus_irq 0 global_irq 2 dfl dfl)
+[Sat Nov 21 14:31:01 2026] ACPI: INT_SRC_OVR (bus 0 bus_irq 1 global_irq 1 low edge)
+[Sat Nov 21 14:31:01 2026] ACPI: INT_SRC_OVR (bus 0 bus_irq 9 global_irq 9 low level)
+[Sat Nov 21 14:31:01 2026] ACPI: Using ACPI (MADT) for SMP configuration information
+[Sat Nov 21 14:31:01 2026] ACPI: HPET id: 0x10228201 base: 0xfed00000
+[Sat Nov 21 14:31:01 2026] e820: update [mem 0x627f1000-0x62889fff] System RAM ==> device reserved
+[Sat Nov 21 14:31:01 2026] CPU topo: Max. logical packages:   1
+[Sat Nov 21 14:31:01 2026] CPU topo: Max. logical nodes:      1
+[Sat Nov 21 14:31:01 2026] CPU topo: Num. nodes per package:  1
+[Sat Nov 21 14:31:01 2026] CPU topo: Max. logical dies:       1
+[Sat Nov 21 14:31:01 2026] CPU topo: Max. dies per package:   1
+[Sat Nov 21 14:31:01 2026] CPU topo: Max. threads per core:   2
+[Sat Nov 21 14:31:01 2026] CPU topo: Num. cores per package:    12
+[Sat Nov 21 14:31:01 2026] CPU topo: Num. threads per package:  24
+[Sat Nov 21 14:31:01 2026] CPU topo: Allowing 24 present CPUs plus 0 hotplug CPUs
+[Sat Nov 21 14:31:01 2026] PM: hibernation: Registered nosave memory: [mem 0x00000000-0x00000fff]
+[Sat Nov 21 14:31:01 2026] PM: hibernation: Registered nosave memory: [mem 0x000a0000-0x000fffff]
+[Sat Nov 21 14:31:01 2026] PM: hibernation: Registered nosave memory: [mem 0x09a7f000-0x09ffffff]
+[Sat Nov 21 14:31:01 2026] PM: hibernation: Registered nosave memory: [mem 0x0a200000-0x0a23bfff]
+[Sat Nov 21 14:31:01 2026] PM: hibernation: Registered nosave memory: [mem 0x627f1000-0x62889fff]
+[Sat Nov 21 14:31:01 2026] PM: hibernation: Registered nosave memory: [mem 0x62903000-0x62903fff]
+[Sat Nov 21 14:31:01 2026] PM: hibernation: Registered nosave memory: [mem 0x67f7f000-0x781fefff]
+[Sat Nov 21 14:31:01 2026] PM: hibernation: Registered nosave memory: [mem 0x79ff7000-0x79ffcfff]
+[Sat Nov 21 14:31:01 2026] PM: hibernation: Registered nosave memory: [mem 0x79fff000-0xffffffff]
+[Sat Nov 21 14:31:01 2026] [gap 0x80000000-0xfedfffff] available for PCI devices
+[Sat Nov 21 14:31:01 2026] Booting paravirtualized kernel on bare hardware
+[Sat Nov 21 14:31:01 2026] clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1910969940391419 ns
+[Sat Nov 21 14:31:01 2026] Zone ranges:
+[Sat Nov 21 14:31:01 2026]   DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+[Sat Nov 21 14:31:01 2026]   DMA32    [mem 0x0000000001000000-0x00000000ffffffff]
+[Sat Nov 21 14:31:01 2026]   Normal   [mem 0x0000000100000000-0x00000017fe17ffff]
+[Sat Nov 21 14:31:01 2026]   Device   empty
+[Sat Nov 21 14:31:01 2026] Movable zone start for each node
+[Sat Nov 21 14:31:01 2026] Early memory node ranges
+[Sat Nov 21 14:31:01 2026]   node   0: [mem 0x0000000000001000-0x000000000009ffff]
+[Sat Nov 21 14:31:01 2026]   node   0: [mem 0x0000000000100000-0x0000000009a7efff]
+[Sat Nov 21 14:31:01 2026]   node   0: [mem 0x000000000a000000-0x000000000a1fffff]
+[Sat Nov 21 14:31:01 2026]   node   0: [mem 0x000000000a23c000-0x0000000067f7efff]
+[Sat Nov 21 14:31:01 2026]   node   0: [mem 0x00000000781ff000-0x0000000079ff6fff]
+[Sat Nov 21 14:31:01 2026]   node   0: [mem 0x0000000079ffd000-0x0000000079ffefff]
+[Sat Nov 21 14:31:01 2026]   node   0: [mem 0x0000000100000000-0x00000017fe17ffff]
+[Sat Nov 21 14:31:01 2026] Initmem setup node 0 [mem 0x0000000000001000-0x00000017fe17ffff]
+[Sat Nov 21 14:31:01 2026] On node 0, zone DMA: 1 pages in unavailable ranges
+[Sat Nov 21 14:31:01 2026] On node 0, zone DMA: 96 pages in unavailable ranges
+[Sat Nov 21 14:31:01 2026] On node 0, zone DMA32: 1409 pages in unavailable ranges
+[Sat Nov 21 14:31:01 2026] On node 0, zone DMA32: 60 pages in unavailable ranges
+[Sat Nov 21 14:31:01 2026] On node 0, zone DMA32: 640 pages in unavailable ranges
+[Sat Nov 21 14:31:01 2026] On node 0, zone DMA32: 6 pages in unavailable ranges
+[Sat Nov 21 14:31:01 2026] On node 0, zone Normal: 24577 pages in unavailable ranges
+[Sat Nov 21 14:31:01 2026] On node 0, zone Normal: 7808 pages in unavailable ranges
+[Sat Nov 21 14:31:01 2026] setup_percpu: NR_CPUS:8192 nr_cpumask_bits:24 nr_cpu_ids:24 nr_node_ids:1
+[Sat Nov 21 14:31:01 2026] percpu: Embedded 85 pages/cpu s225280 r8192 d114688 u524288
+[Sat Nov 21 14:31:01 2026] pcpu-alloc: s225280 r8192 d114688 u524288 alloc=1*2097152
+[Sat Nov 21 14:31:01 2026] pcpu-alloc: [0] 00 01 02 03 [0] 04 05 06 07 
+[Sat Nov 21 14:31:01 2026] pcpu-alloc: [0] 08 09 10 11 [0] 12 13 14 15 
+[Sat Nov 21 14:31:01 2026] pcpu-alloc: [0] 16 17 18 19 [0] 20 21 22 23 
+[Sat Nov 21 14:31:01 2026] Kernel command line: BOOT_IMAGE=/boot/vmlinuz-7.0.0-42-generic root=UUID=7db4689a-2e27-47f4-a589-25f479d8a2fb ro quiet splash
+[Sat Nov 21 14:31:01 2026] Unknown kernel command line parameters "splash", will be passed to user space.
+[Sat Nov 21 14:31:01 2026] printk: log buffer data + meta data: 262144 + 1114112 = 1376256 bytes
+[Sat Nov 21 14:31:01 2026] Dentry cache hash table entries: 8388608 (order: 14, 67108864 bytes, linear)
+[Sat Nov 21 14:31:01 2026] Inode-cache hash table entries: 4194304 (order: 13, 33554432 bytes, linear)
+[Sat Nov 21 14:31:01 2026] software IO TLB: area num 32.
+[Sat Nov 21 14:31:01 2026] Fallback order for Node 0: 0 
+[Sat Nov 21 14:31:01 2026] Built 1 zonelists, mobility grouping on.  Total pages: 24541403
+[Sat Nov 21 14:31:01 2026] Policy zone: Normal
+[Sat Nov 21 14:31:01 2026] mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+[Sat Nov 21 14:31:02 2026] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=24, Nodes=1
+[Sat Nov 21 14:31:02 2026] ftrace: allocating 64018 entries in 252 pages
+[Sat Nov 21 14:31:02 2026] ftrace: allocated 252 pages with 6 groups
+[Sat Nov 21 14:31:02 2026] Dynamic Preempt: lazy
+[Sat Nov 21 14:31:02 2026] rcu: Preemptible hierarchical RCU implementation.
+[Sat Nov 21 14:31:02 2026] rcu: 	RCU restricting CPUs from NR_CPUS=8192 to nr_cpu_ids=24.
+[Sat Nov 21 14:31:02 2026] 	Trampoline variant of Tasks RCU enabled.
+[Sat Nov 21 14:31:02 2026] 	Rude variant of Tasks RCU enabled.
+[Sat Nov 21 14:31:02 2026] 	Tracing variant of Tasks RCU enabled.
+[Sat Nov 21 14:31:02 2026] rcu: RCU calculated value of scheduler-enlistment delay is 100 jiffies.
+[Sat Nov 21 14:31:02 2026] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=24
+[Sat Nov 21 14:31:02 2026] RCU Tasks: Setting shift to 5 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=24.
+[Sat Nov 21 14:31:02 2026] RCU Tasks Rude: Setting shift to 5 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=24.
+[Sat Nov 21 14:31:02 2026] NR_IRQS: 524544, nr_irqs: 1160, preallocated irqs: 16
+[Sat Nov 21 14:31:02 2026] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[Sat Nov 21 14:31:02 2026] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+[Sat Nov 21 14:31:02 2026] Console: colour dummy device 80x25
+[Sat Nov 21 14:31:02 2026] printk: legacy console [tty0] enabled
+[Sat Nov 21 14:31:02 2026] ACPI: Core revision 20251212
+[Sat Nov 21 14:31:02 2026] clocksource: hpet: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 133484873504 ns
+[Sat Nov 21 14:31:02 2026] APIC: Switch to symmetric I/O mode setup
+[Sat Nov 21 14:31:02 2026] AMD-Vi: ivrs, add hid:AMDI0020, uid:ID00, rdevid:0xa0
+[Sat Nov 21 14:31:02 2026] AMD-Vi: ivrs, add hid:AMDI0020, uid:ID01, rdevid:0xa0
+[Sat Nov 21 14:31:02 2026] AMD-Vi: ivrs, add hid:AMDI0020, uid:ID02, rdevid:0xa0
+[Sat Nov 21 14:31:02 2026] AMD-Vi: ivrs, add hid:AMDI0020, uid:ID03, rdevid:0x98
+[Sat Nov 21 14:31:02 2026] AMD-Vi: ivrs, add hid:MSFT0201, uid:1, rdevid:0x60
+[Sat Nov 21 14:31:02 2026] AMD-Vi: ivrs, add hid:AMDI0020, uid:ID04, rdevid:0x98
+[Sat Nov 21 14:31:02 2026] AMD-Vi: Using global IVHD EFR:0x246577efa2254afa, EFR2:0x10
+[Sat Nov 21 14:31:02 2026] ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+[Sat Nov 21 14:31:02 2026] clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x398c389c406, max_idle_ns: 881590727034 ns
+[Sat Nov 21 14:31:02 2026] Calibrating delay loop (skipped), value calculated using timer frequency.. 3992.37 BogoMIPS (lpj=1996187)
+[Sat Nov 21 14:31:02 2026] x86/cpu: User Mode Instruction Prevention (UMIP) activated
+[Sat Nov 21 14:31:02 2026] LVT offset 1 assigned for vector 0xf9
+[Sat Nov 21 14:31:02 2026] LVT offset 2 assigned for vector 0xf4
+[Sat Nov 21 14:31:02 2026] Last level iTLB entries: 4KB 64, 2MB 64, 4MB 32
+[Sat Nov 21 14:31:02 2026] Last level dTLB entries: 4KB 128, 2MB 128, 4MB 64, 1GB 0
+[Sat Nov 21 14:31:02 2026] process: using mwait in idle threads
+[Sat Nov 21 14:31:02 2026] mitigations: Enabled attack vectors: user_kernel, user_user, guest_host, guest_guest, SMT mitigations: auto
+[Sat Nov 21 14:31:02 2026] Speculative Store Bypass: Mitigation: Speculative Store Bypass disabled via prctl
+[Sat Nov 21 14:31:02 2026] Spectre V2 : Mitigation: Enhanced / Automatic IBRS
+[Sat Nov 21 14:31:02 2026] Spectre V2 : User space: Mitigation: STIBP always-on protection
+[Sat Nov 21 14:31:02 2026] Speculative Return Stack Overflow: Mitigation: IBPB on VMEXIT only
+[Sat Nov 21 14:31:02 2026] VMSCAPE: Mitigation: IBPB on VMEXIT
+[Sat Nov 21 14:31:02 2026] Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+[Sat Nov 21 14:31:02 2026] Spectre V2 : Enabling IBPB for BPF
+[Sat Nov 21 14:31:02 2026] Spectre V2 : mitigation: Enabling conditional Indirect Branch Prediction Barrier
+[Sat Nov 21 14:31:02 2026] x86/fpu: Supporting XSAVE feature 0x001: 'x87 floating point registers'
+[Sat Nov 21 14:31:02 2026] x86/fpu: Supporting XSAVE feature 0x002: 'SSE registers'
+[Sat Nov 21 14:31:02 2026] x86/fpu: Supporting XSAVE feature 0x004: 'AVX registers'
+[Sat Nov 21 14:31:02 2026] x86/fpu: Supporting XSAVE feature 0x020: 'AVX-512 opmask'
+[Sat Nov 21 14:31:02 2026] x86/fpu: Supporting XSAVE feature 0x040: 'AVX-512 Hi256'
+[Sat Nov 21 14:31:02 2026] x86/fpu: Supporting XSAVE feature 0x080: 'AVX-512 ZMM_Hi256'
+[Sat Nov 21 14:31:02 2026] x86/fpu: Supporting XSAVE feature 0x200: 'Protection Keys User registers'
+[Sat Nov 21 14:31:02 2026] x86/fpu: Supporting XSAVE feature 0x800: 'Control-flow User registers'
+[Sat Nov 21 14:31:02 2026] x86/fpu: Supporting XSAVE feature 0x1000: 'Control-flow Kernel registers (KVM only)'
+[Sat Nov 21 14:31:02 2026] x86/fpu: xstate_offset[2]:  576, xstate_sizes[2]:  256
+[Sat Nov 21 14:31:02 2026] x86/fpu: xstate_offset[5]:  832, xstate_sizes[5]:   64
+[Sat Nov 21 14:31:02 2026] x86/fpu: xstate_offset[6]:  896, xstate_sizes[6]:  512
+[Sat Nov 21 14:31:02 2026] x86/fpu: xstate_offset[7]: 1408, xstate_sizes[7]: 1024
+[Sat Nov 21 14:31:02 2026] x86/fpu: xstate_offset[9]: 2432, xstate_sizes[9]:    8
+[Sat Nov 21 14:31:02 2026] x86/fpu: xstate_offset[11]: 2440, xstate_sizes[11]:   16
+[Sat Nov 21 14:31:02 2026] x86/fpu: xstate_offset[12]: 2456, xstate_sizes[12]:   24
+[Sat Nov 21 14:31:02 2026] x86/fpu: Enabled xstate features 0x1ae7, context size is 2480 bytes, using 'compacted' format.
+[Sat Nov 21 14:31:02 2026] Freeing SMP alternatives memory: 56K
+[Sat Nov 21 14:31:02 2026] pid_max: default: 32768 minimum: 301
+[Sat Nov 21 14:31:02 2026] landlock: Up and running.
+[Sat Nov 21 14:31:02 2026] Yama: becoming mindful.
+[Sat Nov 21 14:31:02 2026] AppArmor: AppArmor initialized
+[Sat Nov 21 14:31:02 2026] AppArmor: AppArmor secmark mediation reserved: ready to be enabled
+[Sat Nov 21 14:31:02 2026] LSM support for eBPF active
+[Sat Nov 21 14:31:02 2026] Mount-cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[Sat Nov 21 14:31:02 2026] Mountpoint-cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[Sat Nov 21 14:31:02 2026] VFS: Finished mounting rootfs on nullfs
+[Sat Nov 21 14:31:02 2026] smpboot: CPU0: AMD Ryzen AI 9 HX 370 w/ Radeon 890M (family: 0x1a, model: 0x24, stepping: 0x0)
+[Sat Nov 21 14:31:02 2026] Performance Events: Fam17h+ 16-deep LBR, core perfctr, AMD PMU driver.
+[Sat Nov 21 14:31:02 2026] ... version:                   2
+[Sat Nov 21 14:31:02 2026] ... bit width:                 48
+[Sat Nov 21 14:31:02 2026] ... generic counters:          6
+[Sat Nov 21 14:31:02 2026] ... generic bitmap:            000000000000003f
+[Sat Nov 21 14:31:02 2026] ... fixed-purpose counters:    0
+[Sat Nov 21 14:31:02 2026] ... fixed-purpose bitmap:      0000000000000000
+[Sat Nov 21 14:31:02 2026] ... value mask:                0000ffffffffffff
+[Sat Nov 21 14:31:02 2026] ... max period:                00007fffffffffff
+[Sat Nov 21 14:31:02 2026] ... global_ctrl mask:          000000000000003f
+[Sat Nov 21 14:31:02 2026] signal: max sigframe size: 3376
+[Sat Nov 21 14:31:02 2026] rcu: Hierarchical SRCU implementation.
+[Sat Nov 21 14:31:02 2026] rcu: 	Max phase no-delay instances is 400.
+[Sat Nov 21 14:31:02 2026] Timer migration: 2 hierarchy levels; 8 children per group; 2 crossnode level
+[Sat Nov 21 14:31:02 2026] NMI watchdog: Enabled. Permanently consumes one hw-PMU counter.
+[Sat Nov 21 14:31:02 2026] smp: Bringing up secondary CPUs ...
+[Sat Nov 21 14:31:02 2026] smpboot: x86: Booting SMP configuration:
+[Sat Nov 21 14:31:02 2026] .... node  #0, CPUs:        #1  #2  #3  #4  #5  #6  #7  #8  #9 #10 #11 #12 #13 #14 #15 #16 #17 #18 #19 #20 #21 #22 #23
+[Sat Nov 21 14:31:02 2026] Spectre V2 : Update user space SMT mitigation: STIBP always-on
+[Sat Nov 21 14:31:02 2026] smp: Brought up 1 node, 24 CPUs
+[Sat Nov 21 14:31:02 2026] smpboot: Total of 24 processors activated (95816.97 BogoMIPS)
+[Sat Nov 21 14:31:02 2026] Memory: 89002268K/98165612K available (23261K kernel code, 4945K rwdata, 16652K rodata, 5436K init, 5724K bss, 9126756K reserved, 0K cma-reserved)
+[Sat Nov 21 14:31:02 2026] devtmpfs: initialized
+[Sat Nov 21 14:31:02 2026] x86/mm: Memory block size: 2048MB
+[Sat Nov 21 14:31:02 2026] ACPI: PM: Registering ACPI NVS region [mem 0x0a200000-0x0a23bfff] (245760 bytes)
+[Sat Nov 21 14:31:02 2026] ACPI: PM: Registering ACPI NVS region [mem 0x6e07f000-0x7007efff] (33554432 bytes)
+[Sat Nov 21 14:31:02 2026] posixtimers hash table entries: 16384 (order: 6, 262144 bytes, linear)
+[Sat Nov 21 14:31:02 2026] futex hash table entries: 8192 (524288 bytes on 1 NUMA nodes, total 512 KiB, linear).
+[Sat Nov 21 14:31:02 2026] PM: RTC time: 19:31:02, date: 2026-11-21
+[Sat Nov 21 14:31:02 2026] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[Sat Nov 21 14:31:02 2026] DMA: preallocated 4096 KiB GFP_KERNEL pool for atomic allocations
+[Sat Nov 21 14:31:02 2026] DMA: preallocated 4096 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[Sat Nov 21 14:31:02 2026] DMA: preallocated 4096 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[Sat Nov 21 14:31:02 2026] audit: initializing netlink subsys (disabled)
+[Sat Nov 21 14:31:02 2026] audit: type=2000 audit(1795289462.143:1): state=initialized audit_enabled=0 res=1
+[Sat Nov 21 14:31:02 2026] thermal_sys: Registered thermal governor 'fair_share'
+[Sat Nov 21 14:31:02 2026] thermal_sys: Registered thermal governor 'bang_bang'
+[Sat Nov 21 14:31:02 2026] thermal_sys: Registered thermal governor 'step_wise'
+[Sat Nov 21 14:31:02 2026] thermal_sys: Registered thermal governor 'user_space'
+[Sat Nov 21 14:31:02 2026] thermal_sys: Registered thermal governor 'power_allocator'
+[Sat Nov 21 14:31:02 2026] cpuidle: using governor ladder
+[Sat Nov 21 14:31:02 2026] cpuidle: using governor menu
+[Sat Nov 21 14:31:02 2026] Detected 1 PCC Subspaces
+[Sat Nov 21 14:31:02 2026] Registering PCC driver as Mailbox controller
+[Sat Nov 21 14:31:02 2026] efi: Freeing EFI boot services memory: 173600K
+[Sat Nov 21 14:31:02 2026] acpiphp: ACPI Hot Plug PCI Controller Driver version: 0.5
+[Sat Nov 21 14:31:02 2026] PCI: ECAM [mem 0xe0000000-0xefffffff] (base 0xe0000000) for domain 0000 [bus 00-ff]
+[Sat Nov 21 14:31:02 2026] PCI: Using configuration type 1 for base access
+[Sat Nov 21 14:31:02 2026] kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+[Sat Nov 21 14:31:02 2026] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[Sat Nov 21 14:31:02 2026] HugeTLB: 16380 KiB vmemmap can be freed for a 1.00 GiB page
+[Sat Nov 21 14:31:02 2026] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[Sat Nov 21 14:31:02 2026] HugeTLB: 28 KiB vmemmap can be freed for a 2.00 MiB page
+[Sat Nov 21 14:31:02 2026] ACPI: Added _OSI(Module Device)
+[Sat Nov 21 14:31:02 2026] ACPI: Added _OSI(Processor Device)
+[Sat Nov 21 14:31:02 2026] ACPI: Added _OSI(Processor Aggregator Device)
+[Sat Nov 21 14:31:02 2026] ACPI: 24 ACPI AML tables successfully acquired and loaded
+[Sat Nov 21 14:31:02 2026] ACPI: \_SB_: platform _OSC: OS support mask [006e7eff]
+[Sat Nov 21 14:31:02 2026] ACPI: \_SB_: platform _OSC: OS control mask [006e7e7f]
+[Sat Nov 21 14:31:02 2026] ACPI: USB4 _OSC: OS supports USB3+ DisplayPort+ PCIe+ XDomain+
+[Sat Nov 21 14:31:02 2026] ACPI: USB4 _OSC: OS controls USB3+ DisplayPort+ PCIe+ XDomain+
+[Sat Nov 21 14:31:02 2026] ACPI: EC: EC started
+[Sat Nov 21 14:31:02 2026] ACPI: EC: interrupt blocked
+[Sat Nov 21 14:31:02 2026] ACPI: EC: EC_CMD/EC_SC=0x66, EC_DATA=0x62
+[Sat Nov 21 14:31:02 2026] ACPI: \_SB_.PCI0.SBRG.EC0_: Boot DSDT EC used to handle transactions
+[Sat Nov 21 14:31:02 2026] ACPI: Interpreter enabled
+[Sat Nov 21 14:31:02 2026] ACPI: PM: (supports S0 S4 S5)
+[Sat Nov 21 14:31:02 2026] ACPI: Using IOAPIC for interrupt routing
+[Sat Nov 21 14:31:02 2026] PCI: Using host bridge windows from ACPI; if necessary, use "pci=nocrs" and report a bug
+[Sat Nov 21 14:31:02 2026] PCI: Ignoring E820 reservations for host bridge windows
+[Sat Nov 21 14:31:02 2026] ACPI: Enabled 3 GPEs in block 00 to 1F
+[Sat Nov 21 14:31:02 2026] ACPI: \_SB_.PCI0.GPP0.PWRS: New power resource
+[Sat Nov 21 14:31:02 2026] ACPI: \_SB_.PCI0.GPP0.SWUS.PWRS: New power resource
+[Sat Nov 21 14:31:02 2026] ACPI: \_SB_.PCI0.GPP1.PWRS: New power resource
+[Sat Nov 21 14:31:02 2026] ACPI: \_SB_.PCI0.GPP1.SWUS.PWRS: New power resource
+[Sat Nov 21 14:31:02 2026] ACPI: \_SB_.PCI0.GPP3.P0NV: New power resource
+[Sat Nov 21 14:31:02 2026] ACPI: \_SB_.PCI0.GPPA.PWRS: New power resource
+[Sat Nov 21 14:31:02 2026] ACPI: \_SB_.PCI0.GPPA.VGA_.PWRS: New power resource
+[Sat Nov 21 14:31:02 2026] ACPI: \_SB_.PCI0.GPPA.ACP_.PWRS: New power resource
+[Sat Nov 21 14:31:02 2026] ACPI: \_SB_.PCI0.GPPA.AZAL.PWRS: New power resource
+[Sat Nov 21 14:31:02 2026] ACPI: \_SB_.PCI0.GPPA.HDAU.PWRS: New power resource
+[Sat Nov 21 14:31:02 2026] ACPI: \_SB_.PCI0.GPPA.XHC1.PWRS: New power resource
+[Sat Nov 21 14:31:02 2026] ACPI: \_SB_.PCI0.GPPC.XHC0.PWRS: New power resource
+[Sat Nov 21 14:31:02 2026] ACPI: \_SB_.PCI0.GPPC.XHC3.PWRS: New power resource
+[Sat Nov 21 14:31:02 2026] ACPI: \_SB_.PCI0.GPPC.XHC4.PWRS: New power resource
+[Sat Nov 21 14:31:02 2026] ACPI: \_SB_.PCI0.GPPC.NHI0.PWRS: New power resource
+[Sat Nov 21 14:31:02 2026] ACPI: \_SB_.PCI0.GPPC.NHI1.PWRS: New power resource
+[Sat Nov 21 14:31:02 2026] ACPI: PCI Root Bridge [PCI0] (domain 0000 [bus 00-ff])
+[Sat Nov 21 14:31:02 2026] acpi PNP0A08:00: _OSC: OS supports [ExtendedConfig ASPM ClockPM Segments MSI EDR HPX-Type3]
+[Sat Nov 21 14:31:02 2026] acpi PNP0A08:00: _OSC: platform does not support [SHPCHotplug AER LTR DPC]
+[Sat Nov 21 14:31:02 2026] acpi PNP0A08:00: _OSC: OS now controls [PCIeHotplug PME PCIeCapability]
+[Sat Nov 21 14:31:02 2026] PCI host bridge to bus 0000:00
+[Sat Nov 21 14:31:02 2026] pci_bus 0000:00: root bus resource [io  0x0000-0x03af window]
+[Sat Nov 21 14:31:02 2026] pci_bus 0000:00: root bus resource [io  0x03e0-0x0cf7 window]
+[Sat Nov 21 14:31:02 2026] pci_bus 0000:00: root bus resource [io  0x03b0-0x03df window]
+[Sat Nov 21 14:31:02 2026] pci_bus 0000:00: root bus resource [io  0x0d00-0xffff window]
+[Sat Nov 21 14:31:02 2026] pci_bus 0000:00: root bus resource [mem 0x000a0000-0x000dffff window]
+[Sat Nov 21 14:31:02 2026] pci_bus 0000:00: root bus resource [mem 0x80000000-0xdfffffff window]
+[Sat Nov 21 14:31:02 2026] pci_bus 0000:00: root bus resource [mem 0xf0000000-0xfcffffff window]
+[Sat Nov 21 14:31:02 2026] pci_bus 0000:00: root bus resource [mem 0x1880000000-0x97ffffffff window]
+[Sat Nov 21 14:31:02 2026] pci_bus 0000:00: root bus resource [bus 00-ff]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:00.0: [1022:1507] type 00 class 0x060000 conventional PCI endpoint
+[Sat Nov 21 14:31:02 2026] pci 0000:00:00.2: [1022:1508] type 00 class 0x080600 conventional PCI endpoint
+[Sat Nov 21 14:31:02 2026] pci 0000:00:01.0: [1022:1509] type 00 class 0x060000 conventional PCI endpoint
+[Sat Nov 21 14:31:02 2026] pci 0000:00:01.1: [1022:150a] type 01 class 0x060400 PCIe Root Port
+[Sat Nov 21 14:31:02 2026] pci 0000:00:01.1: PCI bridge to [bus 01-60]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:01.1:   bridge window [io  0x9000-0xcfff]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:01.1:   bridge window [mem 0xc4000000-0xdbffffff]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:01.1:   bridge window [mem 0x7000000000-0x8fffffffff 64bit pref]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:01.1: enabling Extended Tags
+[Sat Nov 21 14:31:02 2026] pci 0000:00:01.1: PME# supported from D0 D3hot D3cold
+[Sat Nov 21 14:31:02 2026] pci 0000:00:01.2: [1022:150a] type 01 class 0x060400 PCIe Root Port
+[Sat Nov 21 14:31:02 2026] pci 0000:00:01.2: PCI bridge to [bus 61-c0]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:01.2:   bridge window [io  0x5000-0x8fff]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:01.2:   bridge window [mem 0xac000000-0xc3ffffff]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:01.2:   bridge window [mem 0x5000000000-0x6fffffffff 64bit pref]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:01.2: enabling Extended Tags
+[Sat Nov 21 14:31:02 2026] pci 0000:00:01.2: PME# supported from D0 D3hot D3cold
+[Sat Nov 21 14:31:02 2026] pci 0000:00:02.0: [1022:1509] type 00 class 0x060000 conventional PCI endpoint
+[Sat Nov 21 14:31:02 2026] pci 0000:00:02.1: [1022:150b] type 01 class 0x060400 PCIe Root Port
+[Sat Nov 21 14:31:02 2026] pci 0000:00:02.1: PCI bridge to [bus c1]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:02.1:   bridge window [mem 0xdd200000-0xdd2fffff]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:02.1: PME# supported from D0 D3hot D3cold
+[Sat Nov 21 14:31:02 2026] pci 0000:00:02.3: [1022:150b] type 01 class 0x060400 PCIe Root Port
+[Sat Nov 21 14:31:02 2026] pci 0000:00:02.3: PCI bridge to [bus c2]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:02.3:   bridge window [mem 0xdc600000-0xdc8fffff]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:02.3: PME# supported from D0 D3hot D3cold
+[Sat Nov 21 14:31:02 2026] pci 0000:00:02.4: [1022:150b] type 01 class 0x060400 PCIe Root Port
+[Sat Nov 21 14:31:02 2026] pci 0000:00:02.4: PCI bridge to [bus c3]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:02.4:   bridge window [io  0xf000-0xffff]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:02.4:   bridge window [mem 0xdd100000-0xdd1fffff]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:02.4: enabling Extended Tags
+[Sat Nov 21 14:31:02 2026] pci 0000:00:02.4: PME# supported from D0 D3hot D3cold
+[Sat Nov 21 14:31:02 2026] pci 0000:00:02.5: [1022:150b] type 01 class 0x060400 PCIe Root Port
+[Sat Nov 21 14:31:02 2026] pci 0000:00:02.5: PCI bridge to [bus c4]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:02.5:   bridge window [io  0xe000-0xefff]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:02.5:   bridge window [mem 0xdd000000-0xdd0fffff]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:02.5: enabling Extended Tags
+[Sat Nov 21 14:31:02 2026] pci 0000:00:02.5: PME# supported from D0 D3hot D3cold
+[Sat Nov 21 14:31:02 2026] pci 0000:00:03.0: [1022:1509] type 00 class 0x060000 conventional PCI endpoint
+[Sat Nov 21 14:31:02 2026] pci 0000:00:08.0: [1022:1509] type 00 class 0x060000 conventional PCI endpoint
+[Sat Nov 21 14:31:02 2026] pci 0000:00:08.1: [1022:150c] type 01 class 0x060400 PCIe Root Port
+[Sat Nov 21 14:31:02 2026] pci 0000:00:08.1: PCI bridge to [bus c5]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:08.1:   bridge window [io  0xd000-0xdfff]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:08.1:   bridge window [mem 0xdc000000-0xdc5fffff]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:08.1:   bridge window [mem 0x9000000000-0x900fffffff 64bit pref]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:08.1: enabling Extended Tags
+[Sat Nov 21 14:31:02 2026] pci 0000:00:08.1: PME# supported from D0 D3hot D3cold
+[Sat Nov 21 14:31:02 2026] pci 0000:00:08.2: [1022:150c] type 01 class 0x060400 PCIe Root Port
+[Sat Nov 21 14:31:02 2026] pci 0000:00:08.2: PCI bridge to [bus c6]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:08.2:   bridge window [mem 0xdce00000-0xdcffffff]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:08.2:   bridge window [mem 0x9010000000-0x90100fffff 64bit pref]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:08.2: enabling Extended Tags
+[Sat Nov 21 14:31:02 2026] pci 0000:00:08.2: PME# supported from D0 D3hot D3cold
+[Sat Nov 21 14:31:02 2026] pci 0000:00:08.3: [1022:150c] type 01 class 0x060400 PCIe Root Port
+[Sat Nov 21 14:31:02 2026] pci 0000:00:08.3: PCI bridge to [bus c7]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:08.3:   bridge window [mem 0xdca00000-0xdcdfffff]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:08.3: enabling Extended Tags
+[Sat Nov 21 14:31:02 2026] pci 0000:00:08.3: PME# supported from D0 D3hot D3cold
+[Sat Nov 21 14:31:02 2026] pci 0000:00:14.0: [1022:790b] type 00 class 0x0c0500 conventional PCI endpoint
+[Sat Nov 21 14:31:02 2026] pci 0000:00:14.3: [1022:790e] type 00 class 0x060100 conventional PCI endpoint
+[Sat Nov 21 14:31:02 2026] pci 0000:00:18.0: [1022:16f8] type 00 class 0x060000 conventional PCI endpoint
+[Sat Nov 21 14:31:02 2026] pci 0000:00:18.1: [1022:16f9] type 00 class 0x060000 conventional PCI endpoint
+[Sat Nov 21 14:31:02 2026] pci 0000:00:18.2: [1022:16fa] type 00 class 0x060000 conventional PCI endpoint
+[Sat Nov 21 14:31:02 2026] pci 0000:00:18.3: [1022:16fb] type 00 class 0x060000 conventional PCI endpoint
+[Sat Nov 21 14:31:02 2026] pci 0000:00:18.4: [1022:16fc] type 00 class 0x060000 conventional PCI endpoint
+[Sat Nov 21 14:31:02 2026] pci 0000:00:18.5: [1022:16fd] type 00 class 0x060000 conventional PCI endpoint
+[Sat Nov 21 14:31:02 2026] pci 0000:00:18.6: [1022:16fe] type 00 class 0x060000 conventional PCI endpoint
+[Sat Nov 21 14:31:02 2026] pci 0000:00:18.7: [1022:16ff] type 00 class 0x060000 conventional PCI endpoint
+[Sat Nov 21 14:31:02 2026] pci 0000:00:01.1: PCI bridge to [bus 01-60]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:01.2: PCI bridge to [bus 61-c0]
+[Sat Nov 21 14:31:02 2026] pci 0000:c1:00.0: [2646:502d] type 00 class 0x010802 PCIe Endpoint
+[Sat Nov 21 14:31:02 2026] pci 0000:c1:00.0: BAR 0 [mem 0xdd200000-0xdd203fff 64bit]
+[Sat Nov 21 14:31:02 2026] pci 0000:c1:00.0: PME# supported from D0 D3hot D3cold
+[Sat Nov 21 14:31:02 2026] pci 0000:00:02.1: PCI bridge to [bus c1]
+[Sat Nov 21 14:31:02 2026] pci 0000:c2:00.0: [14c3:7925] type 00 class 0x028000 PCIe Endpoint
+[Sat Nov 21 14:31:02 2026] pci 0000:c2:00.0: BAR 0 [mem 0xdc600000-0xdc7fffff 64bit]
+[Sat Nov 21 14:31:02 2026] pci 0000:c2:00.0: BAR 2 [mem 0xdc800000-0xdc807fff 64bit]
+[Sat Nov 21 14:31:02 2026] pci 0000:c2:00.0: PME# supported from D0 D3hot D3cold
+[Sat Nov 21 14:31:02 2026] pci 0000:00:02.3: PCI bridge to [bus c2]
+[Sat Nov 21 14:31:02 2026] pci 0000:c3:00.0: [10ec:8125] type 00 class 0x020000 PCIe Endpoint
+[Sat Nov 21 14:31:02 2026] pci 0000:c3:00.0: BAR 0 [io  0xf000-0xf0ff]
+[Sat Nov 21 14:31:02 2026] pci 0000:c3:00.0: BAR 2 [mem 0xdd100000-0xdd10ffff 64bit]
+[Sat Nov 21 14:31:02 2026] pci 0000:c3:00.0: BAR 4 [mem 0xdd110000-0xdd113fff 64bit]
+[Sat Nov 21 14:31:02 2026] pci 0000:c3:00.0: supports D1 D2
+[Sat Nov 21 14:31:02 2026] pci 0000:c3:00.0: PME# supported from D0 D1 D2 D3hot D3cold
+[Sat Nov 21 14:31:02 2026] pci 0000:00:02.4: PCI bridge to [bus c3]
+[Sat Nov 21 14:31:02 2026] pci 0000:c4:00.0: [10ec:8125] type 00 class 0x020000 PCIe Endpoint
+[Sat Nov 21 14:31:02 2026] pci 0000:c4:00.0: BAR 0 [io  0xe000-0xe0ff]
+[Sat Nov 21 14:31:02 2026] pci 0000:c4:00.0: BAR 2 [mem 0xdd000000-0xdd00ffff 64bit]
+[Sat Nov 21 14:31:02 2026] pci 0000:c4:00.0: BAR 4 [mem 0xdd010000-0xdd013fff 64bit]
+[Sat Nov 21 14:31:02 2026] pci 0000:c4:00.0: supports D1 D2
+[Sat Nov 21 14:31:02 2026] pci 0000:c4:00.0: PME# supported from D0 D1 D2 D3hot D3cold
+[Sat Nov 21 14:31:02 2026] pci 0000:00:02.5: PCI bridge to [bus c4]
+[Sat Nov 21 14:31:02 2026] pci 0000:c5:00.0: [1002:150e] type 00 class 0x038000 PCIe Legacy Endpoint
+[Sat Nov 21 14:31:02 2026] pci 0000:c5:00.0: BAR 0 [mem 0x9000000000-0x900fffffff 64bit pref]
+[Sat Nov 21 14:31:02 2026] pci 0000:c5:00.0: BAR 2 [mem 0xdc000000-0xdc1fffff 64bit pref]
+[Sat Nov 21 14:31:02 2026] pci 0000:c5:00.0: BAR 4 [io  0xd000-0xd0ff]
+[Sat Nov 21 14:31:02 2026] pci 0000:c5:00.0: BAR 5 [mem 0xdc500000-0xdc57ffff]
+[Sat Nov 21 14:31:02 2026] pci 0000:c5:00.0: enabling Extended Tags
+[Sat Nov 21 14:31:02 2026] pci 0000:c5:00.0: PME# supported from D1 D2 D3hot D3cold
+[Sat Nov 21 14:31:02 2026] pci 0000:c5:00.1: [1002:1640] type 00 class 0x040300 PCIe Legacy Endpoint
+[Sat Nov 21 14:31:02 2026] pci 0000:c5:00.1: BAR 0 [mem 0xdc588000-0xdc58bfff]
+[Sat Nov 21 14:31:02 2026] pci 0000:c5:00.1: enabling Extended Tags
+[Sat Nov 21 14:31:02 2026] pci 0000:c5:00.1: PME# supported from D1 D2 D3hot D3cold
+[Sat Nov 21 14:31:02 2026] pci 0000:c5:00.2: [1022:17e0] type 00 class 0x108000 PCIe Endpoint
+[Sat Nov 21 14:31:02 2026] pci 0000:c5:00.2: BAR 2 [mem 0xdc400000-0xdc4fffff]
+[Sat Nov 21 14:31:02 2026] pci 0000:c5:00.2: BAR 5 [mem 0xdc58e000-0xdc58ffff]
+[Sat Nov 21 14:31:02 2026] pci 0000:c5:00.2: enabling Extended Tags
+[Sat Nov 21 14:31:02 2026] pci 0000:c5:00.4: [1022:151e] type 00 class 0x0c0330 PCIe Endpoint
+[Sat Nov 21 14:31:02 2026] pci 0000:c5:00.4: BAR 0 [mem 0xdc300000-0xdc3fffff 64bit]
+[Sat Nov 21 14:31:02 2026] pci 0000:c5:00.4: enabling Extended Tags
+[Sat Nov 21 14:31:02 2026] pci 0000:c5:00.4: PME# supported from D0 D3hot D3cold
+[Sat Nov 21 14:31:02 2026] pci 0000:c5:00.6: [1022:15e3] type 00 class 0x040300 PCIe Endpoint
+[Sat Nov 21 14:31:02 2026] pci 0000:c5:00.6: BAR 0 [mem 0xdc580000-0xdc587fff]
+[Sat Nov 21 14:31:02 2026] pci 0000:c5:00.6: enabling Extended Tags
+[Sat Nov 21 14:31:02 2026] pci 0000:c5:00.6: PME# supported from D0 D3hot D3cold
+[Sat Nov 21 14:31:02 2026] pci 0000:c5:00.7: [1022:164a] type 00 class 0x118000 PCIe Endpoint
+[Sat Nov 21 14:31:02 2026] pci 0000:c5:00.7: BAR 2 [mem 0xdc200000-0xdc2fffff]
+[Sat Nov 21 14:31:02 2026] pci 0000:c5:00.7: BAR 5 [mem 0xdc58c000-0xdc58dfff]
+[Sat Nov 21 14:31:02 2026] pci 0000:c5:00.7: enabling Extended Tags
+[Sat Nov 21 14:31:02 2026] pci 0000:00:08.1: PCI bridge to [bus c5]
+[Sat Nov 21 14:31:02 2026] pci 0000:c6:00.0: [1022:150d] type 00 class 0x130000 PCIe Endpoint
+[Sat Nov 21 14:31:02 2026] pci 0000:c6:00.0: enabling Extended Tags
+[Sat Nov 21 14:31:02 2026] pci 0000:c6:00.1: [1022:17f0] type 00 class 0x118000 PCIe Endpoint
+[Sat Nov 21 14:31:02 2026] pci 0000:c6:00.1: BAR 0 [mem 0xdce00000-0xdcefffff]
+[Sat Nov 21 14:31:02 2026] pci 0000:c6:00.1: BAR 1 [mem 0xdcf00000-0xdcf01fff]
+[Sat Nov 21 14:31:02 2026] pci 0000:c6:00.1: BAR 2 [mem 0x9010000000-0x901007ffff 64bit pref]
+[Sat Nov 21 14:31:02 2026] pci 0000:c6:00.1: BAR 4 [mem 0xdcf03000-0xdcf03fff]
+[Sat Nov 21 14:31:02 2026] pci 0000:c6:00.1: BAR 5 [mem 0xdcf02000-0xdcf02fff]
+[Sat Nov 21 14:31:02 2026] pci 0000:c6:00.1: enabling Extended Tags
+[Sat Nov 21 14:31:02 2026] pci 0000:00:08.2: PCI bridge to [bus c6]
+[Sat Nov 21 14:31:02 2026] pci 0000:c7:00.0: [1022:151f] type 00 class 0x0c0330 PCIe Endpoint
+[Sat Nov 21 14:31:02 2026] pci 0000:c7:00.0: BAR 0 [mem 0xdcc00000-0xdccfffff 64bit]
+[Sat Nov 21 14:31:02 2026] pci 0000:c7:00.0: enabling Extended Tags
+[Sat Nov 21 14:31:02 2026] pci 0000:c7:00.0: PME# supported from D0 D3hot D3cold
+[Sat Nov 21 14:31:02 2026] pci 0000:c7:00.3: [1022:151a] type 00 class 0x0c0330 PCIe Endpoint
+[Sat Nov 21 14:31:02 2026] pci 0000:c7:00.3: BAR 0 [mem 0xdcb00000-0xdcbfffff 64bit]
+[Sat Nov 21 14:31:02 2026] pci 0000:c7:00.3: enabling Extended Tags
+[Sat Nov 21 14:31:02 2026] pci 0000:c7:00.3: PME# supported from D0 D3hot D3cold
+[Sat Nov 21 14:31:02 2026] pci 0000:c7:00.4: [1022:151b] type 00 class 0x0c0330 PCIe Endpoint
+[Sat Nov 21 14:31:02 2026] pci 0000:c7:00.4: BAR 0 [mem 0xdca00000-0xdcafffff 64bit]
+[Sat Nov 21 14:31:02 2026] pci 0000:c7:00.4: enabling Extended Tags
+[Sat Nov 21 14:31:02 2026] pci 0000:c7:00.4: PME# supported from D0 D3hot D3cold
+[Sat Nov 21 14:31:02 2026] pci 0000:c7:00.5: [1022:151c] type 00 class 0x0c0340 PCIe Endpoint
+[Sat Nov 21 14:31:02 2026] pci 0000:c7:00.5: BAR 0 [mem 0xdcd80000-0xdcdfffff 64bit]
+[Sat Nov 21 14:31:02 2026] pci 0000:c7:00.5: enabling Extended Tags
+[Sat Nov 21 14:31:02 2026] pci 0000:c7:00.5: PME# supported from D0 D3hot D3cold
+[Sat Nov 21 14:31:02 2026] pci 0000:c7:00.6: [1022:151d] type 00 class 0x0c0340 PCIe Endpoint
+[Sat Nov 21 14:31:02 2026] pci 0000:c7:00.6: BAR 0 [mem 0xdcd00000-0xdcd7ffff 64bit]
+[Sat Nov 21 14:31:02 2026] pci 0000:c7:00.6: enabling Extended Tags
+[Sat Nov 21 14:31:02 2026] pci 0000:c7:00.6: PME# supported from D0 D3hot D3cold
+[Sat Nov 21 14:31:02 2026] pci 0000:00:08.3: PCI bridge to [bus c7]
+[Sat Nov 21 14:31:02 2026] ACPI: PCI: Interrupt link LNKA configured for IRQ 0
+[Sat Nov 21 14:31:02 2026] ACPI: PCI: Interrupt link LNKB configured for IRQ 0
+[Sat Nov 21 14:31:02 2026] ACPI: PCI: Interrupt link LNKC configured for IRQ 0
+[Sat Nov 21 14:31:02 2026] ACPI: PCI: Interrupt link LNKD configured for IRQ 0
+[Sat Nov 21 14:31:02 2026] ACPI: PCI: Interrupt link LNKE configured for IRQ 0
+[Sat Nov 21 14:31:02 2026] ACPI: PCI: Interrupt link LNKF configured for IRQ 0
+[Sat Nov 21 14:31:02 2026] ACPI: PCI: Interrupt link LNKG configured for IRQ 0
+[Sat Nov 21 14:31:02 2026] ACPI: PCI: Interrupt link LNKH configured for IRQ 0
+[Sat Nov 21 14:31:02 2026] Low-power S0 idle used by default for system suspend
+[Sat Nov 21 14:31:02 2026] ACPI: EC: interrupt unblocked
+[Sat Nov 21 14:31:02 2026] ACPI: EC: event unblocked
+[Sat Nov 21 14:31:02 2026] ACPI: EC: EC_CMD/EC_SC=0x66, EC_DATA=0x62
+[Sat Nov 21 14:31:02 2026] ACPI: EC: GPE=0xb
+[Sat Nov 21 14:31:02 2026] ACPI: \_SB_.PCI0.SBRG.EC0_: Boot DSDT EC initialization complete
+[Sat Nov 21 14:31:02 2026] ACPI: \_SB_.PCI0.SBRG.EC0_: EC: Used to handle transactions and events
+[Sat Nov 21 14:31:02 2026] iommu: Default domain type: Translated
+[Sat Nov 21 14:31:02 2026] iommu: DMA domain TLB invalidation policy: lazy mode
+[Sat Nov 21 14:31:02 2026] SCSI subsystem initialized
+[Sat Nov 21 14:31:02 2026] libata version 3.00 loaded.
+[Sat Nov 21 14:31:02 2026] ACPI: bus type USB registered
+[Sat Nov 21 14:31:02 2026] usbcore: registered new interface driver usbfs
+[Sat Nov 21 14:31:02 2026] usbcore: registered new interface driver hub
+[Sat Nov 21 14:31:02 2026] usbcore: registered new device driver usb
+[Sat Nov 21 14:31:02 2026] pps_core: LinuxPPS API ver. 1 registered
+[Sat Nov 21 14:31:02 2026] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[Sat Nov 21 14:31:02 2026] PTP clock support registered
+[Sat Nov 21 14:31:02 2026] EDAC MC: Ver: 3.0.0
+[Sat Nov 21 14:31:02 2026] efivars: Registered efivars operations
+[Sat Nov 21 14:31:02 2026] NetLabel: Initializing
+[Sat Nov 21 14:31:02 2026] NetLabel:  domain hash size = 128
+[Sat Nov 21 14:31:02 2026] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+[Sat Nov 21 14:31:02 2026] NetLabel:  unlabeled traffic allowed by default
+[Sat Nov 21 14:31:02 2026] mctp: management component transport protocol core
+[Sat Nov 21 14:31:02 2026] NET: Registered PF_MCTP protocol family
+[Sat Nov 21 14:31:02 2026] PCI: Using ACPI for IRQ routing
+[Sat Nov 21 14:31:02 2026] PCI: pci_cache_line_size set to 64 bytes
+[Sat Nov 21 14:31:02 2026] e820: register RAM buffer resource [mem 0x09a7f000-0x0bffffff]
+[Sat Nov 21 14:31:02 2026] e820: register RAM buffer resource [mem 0x0a200000-0x0bffffff]
+[Sat Nov 21 14:31:02 2026] e820: register RAM buffer resource [mem 0x627f1000-0x63ffffff]
+[Sat Nov 21 14:31:02 2026] e820: register RAM buffer resource [mem 0x62903000-0x63ffffff]
+[Sat Nov 21 14:31:02 2026] e820: register RAM buffer resource [mem 0x67f7f000-0x67ffffff]
+[Sat Nov 21 14:31:02 2026] e820: register RAM buffer resource [mem 0x79ff7000-0x7bffffff]
+[Sat Nov 21 14:31:02 2026] e820: register RAM buffer resource [mem 0x79fff000-0x7bffffff]
+[Sat Nov 21 14:31:02 2026] e820: register RAM buffer resource [mem 0x17fe180000-0x17ffffffff]
+[Sat Nov 21 14:31:02 2026] vgaarb: loaded
+[Sat Nov 21 14:31:02 2026] hpet0: at MMIO 0xfed00000, IRQs 2, 8, 0
+[Sat Nov 21 14:31:02 2026] hpet0: 3 comparators, 32-bit 14.318180 MHz counter
+[Sat Nov 21 14:31:02 2026] clocksource: Switched to clocksource tsc-early
+[Sat Nov 21 14:31:02 2026] VFS: Disk quotas dquot_6.6.0
+[Sat Nov 21 14:31:02 2026] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[Sat Nov 21 14:31:02 2026] AppArmor: AppArmor Filesystem Enabled
+[Sat Nov 21 14:31:02 2026] acpi PNP0C02:00: Skipped [io  0x0010-0x001f]
+[Sat Nov 21 14:31:02 2026] acpi PNP0C02:00: Skipped [io  0x0022-0x003f]
+[Sat Nov 21 14:31:02 2026] acpi PNP0C02:00: Skipped [io  0x0063]
+[Sat Nov 21 14:31:02 2026] acpi PNP0C02:00: Skipped [io  0x0065]
+[Sat Nov 21 14:31:02 2026] acpi PNP0C02:00: Skipped [io  0x0067-0x006f]
+[Sat Nov 21 14:31:02 2026] acpi PNP0C02:00: Skipped [io  0x0072-0x007f]
+[Sat Nov 21 14:31:02 2026] acpi PNP0C02:00: Skipped [io  0x0080]
+[Sat Nov 21 14:31:02 2026] acpi PNP0C02:00: Skipped [io  0x0084-0x0086]
+[Sat Nov 21 14:31:02 2026] acpi PNP0C02:00: Skipped [io  0x0088]
+[Sat Nov 21 14:31:02 2026] acpi PNP0C02:00: Skipped [io  0x008c-0x008e]
+[Sat Nov 21 14:31:02 2026] acpi PNP0C02:00: Skipped [io  0x0090-0x009f]
+[Sat Nov 21 14:31:02 2026] acpi PNP0C02:00: Skipped [io  0x00a2-0x00bf]
+[Sat Nov 21 14:31:02 2026] acpi PNP0C02:00: Skipped [io  0x00b1]
+[Sat Nov 21 14:31:02 2026] acpi PNP0C02:00: Skipped [io  0x00e0-0x00ef]
+[Sat Nov 21 14:31:02 2026] acpi PNP0C02:00: Reserved [io  0x04d0-0x04d1]
+[Sat Nov 21 14:31:02 2026] acpi PNP0C02:00: Reserved [io  0x040b]
+[Sat Nov 21 14:31:02 2026] acpi PNP0C02:00: Reserved [io  0x04d6]
+[Sat Nov 21 14:31:02 2026] acpi PNP0C02:00: Reserved [io  0x0c00-0x0c01]
+[Sat Nov 21 14:31:02 2026] acpi PNP0C02:00: Reserved [io  0x0c14]
+[Sat Nov 21 14:31:02 2026] acpi PNP0C02:00: Reserved [io  0x0c50-0x0c51]
+[Sat Nov 21 14:31:02 2026] acpi PNP0C02:00: Reserved [io  0x0c52]
+[Sat Nov 21 14:31:02 2026] acpi PNP0C02:00: Reserved [io  0x0c6c]
+[Sat Nov 21 14:31:02 2026] acpi PNP0C02:00: Reserved [io  0x0c6f]
+[Sat Nov 21 14:31:02 2026] acpi PNP0C02:00: Reserved [io  0x0cd0-0x0cd1]
+[Sat Nov 21 14:31:02 2026] acpi PNP0C02:00: Reserved [io  0x0cd2-0x0cd3]
+[Sat Nov 21 14:31:02 2026] acpi PNP0C02:00: Reserved [io  0x0cd4-0x0cd5]
+[Sat Nov 21 14:31:02 2026] acpi PNP0C02:00: Reserved [io  0x0cd6-0x0cd7]
+[Sat Nov 21 14:31:02 2026] acpi PNP0C02:00: Reserved [io  0x0cd8-0x0cdf]
+[Sat Nov 21 14:31:02 2026] acpi PNP0C02:00: Reserved [io  0x0800-0x089f]
+[Sat Nov 21 14:31:02 2026] acpi PNP0C02:00: Reserved [io  0x0b00-0x0b0f]
+[Sat Nov 21 14:31:02 2026] acpi PNP0C02:00: Reserved [io  0x0b20-0x0b3f]
+[Sat Nov 21 14:31:02 2026] acpi PNP0C02:00: Reserved [io  0x0900-0x090f]
+[Sat Nov 21 14:31:02 2026] acpi PNP0C02:00: Reserved [io  0x0910-0x091f]
+[Sat Nov 21 14:31:02 2026] acpi PNP0C02:00: Could not reserve [mem 0xfec00000-0xfec00fff]
+[Sat Nov 21 14:31:02 2026] acpi PNP0C02:00: Could not reserve [mem 0xfec01000-0xfec01fff]
+[Sat Nov 21 14:31:02 2026] acpi PNP0C02:00: Reserved [mem 0xfedc0000-0xfedc0fff]
+[Sat Nov 21 14:31:02 2026] acpi PNP0C02:00: Reserved [mem 0xfee00000-0xfee00fff]
+[Sat Nov 21 14:31:02 2026] acpi PNP0C02:00: Could not reserve [mem 0xfed80000-0xfed8ffff]
+[Sat Nov 21 14:31:02 2026] acpi PNP0C02:00: Reserved [mem 0xfec10000-0xfec10fff]
+[Sat Nov 21 14:31:02 2026] acpi PNP0C02:00: Reserved [mem 0xff000000-0xffffffff]
+[Sat Nov 21 14:31:02 2026] acpi PNP0C02:01: Reserved [mem 0xfd300000-0xfd3fffff]
+[Sat Nov 21 14:31:02 2026] acpi PNP0C02:02: Reserved [mem 0xe0000000-0xefffffff]
+[Sat Nov 21 14:31:02 2026] pnp: PnP ACPI init
+[Sat Nov 21 14:31:02 2026] ACPI: IRQ 1 override to edge, low(!)
+[Sat Nov 21 14:31:02 2026] pnp: PnP ACPI: found 1 devices
+[Sat Nov 21 14:31:02 2026] clocksource: acpi_pm: mask: 0xffffff max_cycles: 0xffffff, max_idle_ns: 2085701024 ns
+[Sat Nov 21 14:31:02 2026] NET: Registered PF_INET protocol family
+[Sat Nov 21 14:31:02 2026] IP idents hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[Sat Nov 21 14:31:02 2026] tcp_listen_portaddr_hash hash table entries: 65536 (order: 8, 1048576 bytes, linear)
+[Sat Nov 21 14:31:02 2026] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[Sat Nov 21 14:31:02 2026] TCP established hash table entries: 524288 (order: 10, 4194304 bytes, linear)
+[Sat Nov 21 14:31:02 2026] TCP bind hash table entries: 65536 (order: 9, 2097152 bytes, linear)
+[Sat Nov 21 14:31:02 2026] TCP: Hash tables configured (established 524288 bind 65536)
+[Sat Nov 21 14:31:02 2026] MPTCP token hash table entries: 65536 (order: 9, 1572864 bytes, linear)
+[Sat Nov 21 14:31:02 2026] UDP hash table entries: 65536 (order: 10, 4194304 bytes, linear)
+[Sat Nov 21 14:31:02 2026] UDP-Lite hash table entries: 65536 (order: 10, 4194304 bytes, linear)
+[Sat Nov 21 14:31:02 2026] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[Sat Nov 21 14:31:02 2026] NET: Registered PF_XDP protocol family
+[Sat Nov 21 14:31:02 2026] pci 0000:00:01.1: PCI bridge to [bus 01-60]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:01.1:   bridge window [io  0x9000-0xcfff]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:01.1:   bridge window [mem 0xc4000000-0xdbffffff]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:01.1:   bridge window [mem 0x7000000000-0x8fffffffff 64bit pref]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:01.2: PCI bridge to [bus 61-c0]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:01.2:   bridge window [io  0x5000-0x8fff]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:01.2:   bridge window [mem 0xac000000-0xc3ffffff]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:01.2:   bridge window [mem 0x5000000000-0x6fffffffff 64bit pref]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:02.1: PCI bridge to [bus c1]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:02.1:   bridge window [mem 0xdd200000-0xdd2fffff]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:02.3: PCI bridge to [bus c2]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:02.3:   bridge window [mem 0xdc600000-0xdc8fffff]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:02.4: PCI bridge to [bus c3]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:02.4:   bridge window [io  0xf000-0xffff]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:02.4:   bridge window [mem 0xdd100000-0xdd1fffff]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:02.5: PCI bridge to [bus c4]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:02.5:   bridge window [io  0xe000-0xefff]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:02.5:   bridge window [mem 0xdd000000-0xdd0fffff]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:08.1: PCI bridge to [bus c5]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:08.1:   bridge window [io  0xd000-0xdfff]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:08.1:   bridge window [mem 0xdc000000-0xdc5fffff]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:08.1:   bridge window [mem 0x9000000000-0x900fffffff 64bit pref]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:08.2: PCI bridge to [bus c6]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:08.2:   bridge window [mem 0xdce00000-0xdcffffff]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:08.2:   bridge window [mem 0x9010000000-0x90100fffff 64bit pref]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:08.3: PCI bridge to [bus c7]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:08.3:   bridge window [mem 0xdca00000-0xdcdfffff]
+[Sat Nov 21 14:31:02 2026] pci_bus 0000:00: resource 4 [io  0x0000-0x03af window]
+[Sat Nov 21 14:31:02 2026] pci_bus 0000:00: resource 5 [io  0x03e0-0x0cf7 window]
+[Sat Nov 21 14:31:02 2026] pci_bus 0000:00: resource 6 [io  0x03b0-0x03df window]
+[Sat Nov 21 14:31:02 2026] pci_bus 0000:00: resource 7 [io  0x0d00-0xffff window]
+[Sat Nov 21 14:31:02 2026] pci_bus 0000:00: resource 8 [mem 0x000a0000-0x000dffff window]
+[Sat Nov 21 14:31:02 2026] pci_bus 0000:00: resource 9 [mem 0x80000000-0xdfffffff window]
+[Sat Nov 21 14:31:02 2026] pci_bus 0000:00: resource 10 [mem 0xf0000000-0xfcffffff window]
+[Sat Nov 21 14:31:02 2026] pci_bus 0000:00: resource 11 [mem 0x1880000000-0x97ffffffff window]
+[Sat Nov 21 14:31:02 2026] pci_bus 0000:01: resource 0 [io  0x9000-0xcfff]
+[Sat Nov 21 14:31:02 2026] pci_bus 0000:01: resource 1 [mem 0xc4000000-0xdbffffff]
+[Sat Nov 21 14:31:02 2026] pci_bus 0000:01: resource 2 [mem 0x7000000000-0x8fffffffff 64bit pref]
+[Sat Nov 21 14:31:02 2026] pci_bus 0000:61: resource 0 [io  0x5000-0x8fff]
+[Sat Nov 21 14:31:02 2026] pci_bus 0000:61: resource 1 [mem 0xac000000-0xc3ffffff]
+[Sat Nov 21 14:31:02 2026] pci_bus 0000:61: resource 2 [mem 0x5000000000-0x6fffffffff 64bit pref]
+[Sat Nov 21 14:31:02 2026] pci_bus 0000:c1: resource 1 [mem 0xdd200000-0xdd2fffff]
+[Sat Nov 21 14:31:02 2026] pci_bus 0000:c2: resource 1 [mem 0xdc600000-0xdc8fffff]
+[Sat Nov 21 14:31:02 2026] pci_bus 0000:c3: resource 0 [io  0xf000-0xffff]
+[Sat Nov 21 14:31:02 2026] pci_bus 0000:c3: resource 1 [mem 0xdd100000-0xdd1fffff]
+[Sat Nov 21 14:31:02 2026] pci_bus 0000:c4: resource 0 [io  0xe000-0xefff]
+[Sat Nov 21 14:31:02 2026] pci_bus 0000:c4: resource 1 [mem 0xdd000000-0xdd0fffff]
+[Sat Nov 21 14:31:02 2026] pci_bus 0000:c5: resource 0 [io  0xd000-0xdfff]
+[Sat Nov 21 14:31:02 2026] pci_bus 0000:c5: resource 1 [mem 0xdc000000-0xdc5fffff]
+[Sat Nov 21 14:31:02 2026] pci_bus 0000:c5: resource 2 [mem 0x9000000000-0x900fffffff 64bit pref]
+[Sat Nov 21 14:31:02 2026] pci_bus 0000:c6: resource 1 [mem 0xdce00000-0xdcffffff]
+[Sat Nov 21 14:31:02 2026] pci_bus 0000:c6: resource 2 [mem 0x9010000000-0x90100fffff 64bit pref]
+[Sat Nov 21 14:31:02 2026] pci_bus 0000:c7: resource 1 [mem 0xdca00000-0xdcdfffff]
+[Sat Nov 21 14:31:02 2026] pci 0000:00:00.0: enhanced atomics disabled
+[Sat Nov 21 14:31:02 2026] pci 0000:c5:00.1: D0 power state depends on 0000:c5:00.0
+[Sat Nov 21 14:31:02 2026] PCI: CLS 64 bytes, default 64
+[Sat Nov 21 14:31:02 2026] pci 0000:00:00.2: AMD-Vi: IOMMU performance counters supported
+[Sat Nov 21 14:31:02 2026] Trying to unpack rootfs image as initramfs...
+[Sat Nov 21 14:31:02 2026] platform MSFT0201:00: Adding to iommu group 0
+[Sat Nov 21 14:31:02 2026] pci 0000:00:01.0: Adding to iommu group 1
+[Sat Nov 21 14:31:02 2026] pci 0000:00:01.1: Adding to iommu group 2
+[Sat Nov 21 14:31:02 2026] pci 0000:00:01.2: Adding to iommu group 3
+[Sat Nov 21 14:31:02 2026] pci 0000:00:02.0: Adding to iommu group 4
+[Sat Nov 21 14:31:02 2026] pci 0000:00:02.1: Adding to iommu group 5
+[Sat Nov 21 14:31:02 2026] pci 0000:00:02.3: Adding to iommu group 6
+[Sat Nov 21 14:31:02 2026] pci 0000:00:02.4: Adding to iommu group 7
+[Sat Nov 21 14:31:02 2026] pci 0000:00:02.5: Adding to iommu group 8
+[Sat Nov 21 14:31:02 2026] pci 0000:00:03.0: Adding to iommu group 9
+[Sat Nov 21 14:31:02 2026] pci 0000:00:08.0: Adding to iommu group 10
+[Sat Nov 21 14:31:02 2026] pci 0000:00:08.1: Adding to iommu group 11
+[Sat Nov 21 14:31:02 2026] pci 0000:00:08.2: Adding to iommu group 12
+[Sat Nov 21 14:31:02 2026] pci 0000:00:08.3: Adding to iommu group 13
+[Sat Nov 21 14:31:02 2026] pci 0000:00:14.0: Adding to iommu group 14
+[Sat Nov 21 14:31:02 2026] pci 0000:00:14.3: Adding to iommu group 14
+[Sat Nov 21 14:31:02 2026] pci 0000:00:18.0: Adding to iommu group 15
+[Sat Nov 21 14:31:02 2026] pci 0000:00:18.1: Adding to iommu group 15
+[Sat Nov 21 14:31:02 2026] pci 0000:00:18.2: Adding to iommu group 15
+[Sat Nov 21 14:31:02 2026] pci 0000:00:18.3: Adding to iommu group 15
+[Sat Nov 21 14:31:02 2026] pci 0000:00:18.4: Adding to iommu group 15
+[Sat Nov 21 14:31:02 2026] pci 0000:00:18.5: Adding to iommu group 15
+[Sat Nov 21 14:31:02 2026] pci 0000:00:18.6: Adding to iommu group 15
+[Sat Nov 21 14:31:02 2026] pci 0000:00:18.7: Adding to iommu group 15
+[Sat Nov 21 14:31:02 2026] pci 0000:c1:00.0: Adding to iommu group 16
+[Sat Nov 21 14:31:02 2026] pci 0000:c2:00.0: Adding to iommu group 17
+[Sat Nov 21 14:31:02 2026] pci 0000:c3:00.0: Adding to iommu group 18
+[Sat Nov 21 14:31:02 2026] pci 0000:c4:00.0: Adding to iommu group 19
+[Sat Nov 21 14:31:02 2026] pci 0000:c5:00.0: Adding to iommu group 20
+[Sat Nov 21 14:31:02 2026] pci 0000:c5:00.1: Adding to iommu group 21
+[Sat Nov 21 14:31:02 2026] pci 0000:c5:00.2: Adding to iommu group 22
+[Sat Nov 21 14:31:02 2026] pci 0000:c5:00.4: Adding to iommu group 23
+[Sat Nov 21 14:31:02 2026] pci 0000:c5:00.6: Adding to iommu group 24
+[Sat Nov 21 14:31:02 2026] pci 0000:c5:00.7: Adding to iommu group 25
+[Sat Nov 21 14:31:02 2026] pci 0000:c6:00.0: Adding to iommu group 26
+[Sat Nov 21 14:31:02 2026] pci 0000:c6:00.1: Adding to iommu group 27
+[Sat Nov 21 14:31:02 2026] pci 0000:c7:00.0: Adding to iommu group 28
+[Sat Nov 21 14:31:02 2026] pci 0000:c7:00.3: Adding to iommu group 29
+[Sat Nov 21 14:31:02 2026] pci 0000:c7:00.4: Adding to iommu group 30
+[Sat Nov 21 14:31:02 2026] pci 0000:c7:00.5: Adding to iommu group 31
+[Sat Nov 21 14:31:02 2026] pci 0000:c7:00.6: Adding to iommu group 32
+[Sat Nov 21 14:31:02 2026] AMD-Vi: Extended features (0x246577efa2254afa, 0x10): PPR NX GT [5] IA GA PC GA_vAPIC
+[Sat Nov 21 14:31:02 2026] AMD-Vi: Interrupt remapping enabled
+[Sat Nov 21 14:31:02 2026] AMD-Vi: Virtual APIC enabled
+[Sat Nov 21 14:31:02 2026] PCI-DMA: Using software bounce buffering for IO (SWIOTLB)
+[Sat Nov 21 14:31:02 2026] software IO TLB: mapped [mem 0x0000000056a88000-0x000000005aa88000] (64MB)
+[Sat Nov 21 14:31:02 2026] LVT offset 0 assigned for vector 0x400
+[Sat Nov 21 14:31:02 2026] perf: AMD IBS detected (0x00081bff)
+[Sat Nov 21 14:31:02 2026] perf/amd_iommu: Detected AMD IOMMU #0 (2 banks, 4 counters/bank).
+[Sat Nov 21 14:31:02 2026] Initialise system trusted keyrings
+[Sat Nov 21 14:31:02 2026] Key type blacklist registered
+[Sat Nov 21 14:31:02 2026] workingset: timestamp_bits=36 max_order=25 bucket_order=0
+[Sat Nov 21 14:31:02 2026] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[Sat Nov 21 14:31:02 2026] fuse: init (API version 7.45)
+[Sat Nov 21 14:31:02 2026] integrity: Platform Keyring initialized
+[Sat Nov 21 14:31:02 2026] integrity: Machine keyring initialized
+[Sat Nov 21 14:31:02 2026] Key type asymmetric registered
+[Sat Nov 21 14:31:02 2026] Asymmetric key parser 'x509' registered
+[Sat Nov 21 14:31:02 2026] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 242)
+[Sat Nov 21 14:31:02 2026] io scheduler mq-deadline registered
+[Sat Nov 21 14:31:02 2026] ledtrig-cpu: registered to indicate activity on CPUs
+[Sat Nov 21 14:31:02 2026] pcieport 0000:00:01.1: PME: Signaling with IRQ 34
+[Sat Nov 21 14:31:02 2026] pcieport 0000:00:01.1: pciehp: Slot #0 AttnBtn- PwrCtrl- MRL- AttnInd- PwrInd- HotPlug+ Surprise+ Interlock- NoCompl+ IbPresDis- LLActRep+
+[Sat Nov 21 14:31:02 2026] pcieport 0000:00:01.2: PME: Signaling with IRQ 35
+[Sat Nov 21 14:31:02 2026] pcieport 0000:00:01.2: pciehp: Slot #0 AttnBtn- PwrCtrl- MRL- AttnInd- PwrInd- HotPlug+ Surprise+ Interlock- NoCompl+ IbPresDis- LLActRep+
+[Sat Nov 21 14:31:02 2026] pcieport 0000:00:02.1: PME: Signaling with IRQ 36
+[Sat Nov 21 14:31:02 2026] pcieport 0000:00:02.3: PME: Signaling with IRQ 37
+[Sat Nov 21 14:31:02 2026] pcieport 0000:00:02.4: PME: Signaling with IRQ 38
+[Sat Nov 21 14:31:02 2026] pcieport 0000:00:02.5: PME: Signaling with IRQ 39
+[Sat Nov 21 14:31:02 2026] pcieport 0000:00:08.1: PME: Signaling with IRQ 40
+[Sat Nov 21 14:31:02 2026] pcieport 0000:00:08.2: PME: Signaling with IRQ 41
+[Sat Nov 21 14:31:02 2026] pcieport 0000:00:08.3: PME: Signaling with IRQ 42
+[Sat Nov 21 14:31:02 2026] input: Power Button as /devices/platform/PNP0C0C:00/input/input0
+[Sat Nov 21 14:31:02 2026] ACPI: button: Power Button [PWRB]
+[Sat Nov 21 14:31:02 2026] Monitor-Mwait will be used to enter C-1 state
+[Sat Nov 21 14:31:02 2026] Estimated ratio of average max frequency by base frequency (times 1024): 1832
+[Sat Nov 21 14:31:02 2026] acpi LNXTHERM:00: registered as thermal_zone0
+[Sat Nov 21 14:31:02 2026] ACPI: thermal: Thermal Zone [TZ01] (45 C)
+[Sat Nov 21 14:31:02 2026] Serial: 8250/16550 driver, 32 ports, IRQ sharing enabled
+[Sat Nov 21 14:31:02 2026] Linux agpgart interface v0.103
+[Sat Nov 21 14:31:02 2026] Freeing initrd memory: 86884K
+[Sat Nov 21 14:31:03 2026] tsc: Refined TSC clocksource calibration: 1996.210 MHz
+[Sat Nov 21 14:31:03 2026] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x398c644582d, max_idle_ns: 881590561398 ns
+[Sat Nov 21 14:31:03 2026] clocksource: Switched to clocksource tsc
+[Sat Nov 21 14:31:03 2026] tpm_crb MSFT0101:00: Disabling hwrng
+[Sat Nov 21 14:31:03 2026] loop: module loaded
+[Sat Nov 21 14:31:03 2026] ACPI: bus type drm_connector registered
+[Sat Nov 21 14:31:03 2026] tun: Universal TUN/TAP device driver, 1.6
+[Sat Nov 21 14:31:03 2026] PPP generic driver version 2.4.2
+[Sat Nov 21 14:31:03 2026] xhci_hcd 0000:c5:00.4: xHCI Host Controller
+[Sat Nov 21 14:31:03 2026] xhci_hcd 0000:c5:00.4: new USB bus registered, assigned bus number 1
+[Sat Nov 21 14:31:03 2026] xhci_hcd 0000:c5:00.4: hcc params 0x0118ffc5 hci version 0x120 quirks 0x0000000200000010
+[Sat Nov 21 14:31:03 2026] xhci_hcd 0000:c5:00.4: xHCI Host Controller
+[Sat Nov 21 14:31:03 2026] xhci_hcd 0000:c5:00.4: new USB bus registered, assigned bus number 2
+[Sat Nov 21 14:31:03 2026] xhci_hcd 0000:c5:00.4: Host supports USB 3.1 Enhanced SuperSpeed
+[Sat Nov 21 14:31:03 2026] usb usb1: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 7.00
+[Sat Nov 21 14:31:03 2026] usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[Sat Nov 21 14:31:03 2026] usb usb1: Product: xHCI Host Controller
+[Sat Nov 21 14:31:03 2026] usb usb1: Manufacturer: Linux 7.0.0-42-generic xhci-hcd
+[Sat Nov 21 14:31:03 2026] usb usb1: SerialNumber: 0000:c5:00.4
+[Sat Nov 21 14:31:03 2026] hub 1-0:1.0: USB hub found
+[Sat Nov 21 14:31:03 2026] hub 1-0:1.0: 1 port detected
+[Sat Nov 21 14:31:03 2026] usb usb2: We don't know the algorithms for LPM for this host, disabling LPM.
+[Sat Nov 21 14:31:03 2026] usb usb2: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 7.00
+[Sat Nov 21 14:31:03 2026] usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[Sat Nov 21 14:31:03 2026] usb usb2: Product: xHCI Host Controller
+[Sat Nov 21 14:31:03 2026] usb usb2: Manufacturer: Linux 7.0.0-42-generic xhci-hcd
+[Sat Nov 21 14:31:03 2026] usb usb2: SerialNumber: 0000:c5:00.4
+[Sat Nov 21 14:31:03 2026] hub 2-0:1.0: USB hub found
+[Sat Nov 21 14:31:03 2026] hub 2-0:1.0: 1 port detected
+[Sat Nov 21 14:31:03 2026] xhci_hcd 0000:c7:00.0: xHCI Host Controller
+[Sat Nov 21 14:31:03 2026] xhci_hcd 0000:c7:00.0: new USB bus registered, assigned bus number 3
+[Sat Nov 21 14:31:03 2026] xhci_hcd 0000:c7:00.0: hcc params 0x0128ffc5 hci version 0x120 quirks 0x0000000200000010
+[Sat Nov 21 14:31:03 2026] xhci_hcd 0000:c7:00.0: xHCI Host Controller
+[Sat Nov 21 14:31:03 2026] xhci_hcd 0000:c7:00.0: new USB bus registered, assigned bus number 4
+[Sat Nov 21 14:31:03 2026] xhci_hcd 0000:c7:00.0: Host supports USB 3.1 Enhanced SuperSpeed
+[Sat Nov 21 14:31:03 2026] usb usb3: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 7.00
+[Sat Nov 21 14:31:03 2026] usb usb3: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[Sat Nov 21 14:31:03 2026] usb usb3: Product: xHCI Host Controller
+[Sat Nov 21 14:31:03 2026] usb usb3: Manufacturer: Linux 7.0.0-42-generic xhci-hcd
+[Sat Nov 21 14:31:03 2026] usb usb3: SerialNumber: 0000:c7:00.0
+[Sat Nov 21 14:31:03 2026] hub 3-0:1.0: USB hub found
+[Sat Nov 21 14:31:03 2026] hub 3-0:1.0: 5 ports detected
+[Sat Nov 21 14:31:03 2026] usb usb4: We don't know the algorithms for LPM for this host, disabling LPM.
+[Sat Nov 21 14:31:03 2026] usb usb4: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 7.00
+[Sat Nov 21 14:31:03 2026] usb usb4: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[Sat Nov 21 14:31:03 2026] usb usb4: Product: xHCI Host Controller
+[Sat Nov 21 14:31:03 2026] usb usb4: Manufacturer: Linux 7.0.0-42-generic xhci-hcd
+[Sat Nov 21 14:31:03 2026] usb usb4: SerialNumber: 0000:c7:00.0
+[Sat Nov 21 14:31:03 2026] hub 4-0:1.0: USB hub found
+[Sat Nov 21 14:31:03 2026] hub 4-0:1.0: 2 ports detected
+[Sat Nov 21 14:31:03 2026] xhci_hcd 0000:c7:00.3: xHCI Host Controller
+[Sat Nov 21 14:31:03 2026] xhci_hcd 0000:c7:00.3: new USB bus registered, assigned bus number 5
+[Sat Nov 21 14:31:03 2026] xhci_hcd 0000:c7:00.3: hcc params 0x0118ffc5 hci version 0x120 quirks 0x0000000200000010
+[Sat Nov 21 14:31:03 2026] xhci_hcd 0000:c7:00.3: xHCI Host Controller
+[Sat Nov 21 14:31:03 2026] xhci_hcd 0000:c7:00.3: new USB bus registered, assigned bus number 6
+[Sat Nov 21 14:31:03 2026] xhci_hcd 0000:c7:00.3: Host supports USB 3.1 Enhanced SuperSpeed
+[Sat Nov 21 14:31:03 2026] usb usb5: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 7.00
+[Sat Nov 21 14:31:03 2026] usb usb5: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[Sat Nov 21 14:31:03 2026] usb usb5: Product: xHCI Host Controller
+[Sat Nov 21 14:31:03 2026] usb usb5: Manufacturer: Linux 7.0.0-42-generic xhci-hcd
+[Sat Nov 21 14:31:03 2026] usb usb5: SerialNumber: 0000:c7:00.3
+[Sat Nov 21 14:31:03 2026] hub 5-0:1.0: USB hub found
+[Sat Nov 21 14:31:03 2026] hub 5-0:1.0: 1 port detected
+[Sat Nov 21 14:31:03 2026] usb usb6: We don't know the algorithms for LPM for this host, disabling LPM.
+[Sat Nov 21 14:31:03 2026] usb usb6: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 7.00
+[Sat Nov 21 14:31:03 2026] usb usb6: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[Sat Nov 21 14:31:03 2026] usb usb6: Product: xHCI Host Controller
+[Sat Nov 21 14:31:03 2026] usb usb6: Manufacturer: Linux 7.0.0-42-generic xhci-hcd
+[Sat Nov 21 14:31:03 2026] usb usb6: SerialNumber: 0000:c7:00.3
+[Sat Nov 21 14:31:03 2026] hub 6-0:1.0: USB hub found
+[Sat Nov 21 14:31:03 2026] hub 6-0:1.0: 1 port detected
+[Sat Nov 21 14:31:03 2026] xhci_hcd 0000:c7:00.4: xHCI Host Controller
+[Sat Nov 21 14:31:03 2026] xhci_hcd 0000:c7:00.4: new USB bus registered, assigned bus number 7
+[Sat Nov 21 14:31:03 2026] xhci_hcd 0000:c7:00.4: hcc params 0x0118ffc5 hci version 0x120 quirks 0x0000000200000010
+[Sat Nov 21 14:31:03 2026] xhci_hcd 0000:c7:00.4: xHCI Host Controller
+[Sat Nov 21 14:31:03 2026] xhci_hcd 0000:c7:00.4: new USB bus registered, assigned bus number 8
+[Sat Nov 21 14:31:03 2026] xhci_hcd 0000:c7:00.4: Host supports USB 3.1 Enhanced SuperSpeed
+[Sat Nov 21 14:31:03 2026] usb usb7: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 7.00
+[Sat Nov 21 14:31:03 2026] usb usb7: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[Sat Nov 21 14:31:03 2026] usb usb7: Product: xHCI Host Controller
+[Sat Nov 21 14:31:03 2026] usb usb7: Manufacturer: Linux 7.0.0-42-generic xhci-hcd
+[Sat Nov 21 14:31:03 2026] usb usb7: SerialNumber: 0000:c7:00.4
+[Sat Nov 21 14:31:03 2026] hub 7-0:1.0: USB hub found
+[Sat Nov 21 14:31:03 2026] hub 7-0:1.0: 1 port detected
+[Sat Nov 21 14:31:03 2026] usb usb8: We don't know the algorithms for LPM for this host, disabling LPM.
+[Sat Nov 21 14:31:03 2026] usb usb8: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 7.00
+[Sat Nov 21 14:31:03 2026] usb usb8: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[Sat Nov 21 14:31:03 2026] usb usb8: Product: xHCI Host Controller
+[Sat Nov 21 14:31:03 2026] usb usb8: Manufacturer: Linux 7.0.0-42-generic xhci-hcd
+[Sat Nov 21 14:31:03 2026] usb usb8: SerialNumber: 0000:c7:00.4
+[Sat Nov 21 14:31:03 2026] hub 8-0:1.0: USB hub found
+[Sat Nov 21 14:31:03 2026] hub 8-0:1.0: 1 port detected
+[Sat Nov 21 14:31:03 2026] i8042: PNP: PS/2 Controller [PNP0303:PS2K] at 0x60,0x64 irq 1
+[Sat Nov 21 14:31:03 2026] i8042: PNP: PS/2 appears to have AUX port disabled, if this is incorrect please boot with i8042.nopnp
+[Sat Nov 21 14:31:03 2026] serio: i8042 KBD port at 0x60,0x64 irq 1
+[Sat Nov 21 14:31:03 2026] mousedev: PS/2 mouse device common for all mice
+[Sat Nov 21 14:31:03 2026] rtc_cmos PNP0B00:00: RTC can wake from S4
+[Sat Nov 21 14:31:03 2026] rtc_cmos PNP0B00:00: registered as rtc0
+[Sat Nov 21 14:31:03 2026] rtc_cmos PNP0B00:00: setting system clock to 2026-11-21T19:31:03 UTC (1795289463)
+[Sat Nov 21 14:31:03 2026] rtc_cmos PNP0B00:00: alarms up to one month, y3k, 114 bytes nvram
+[Sat Nov 21 14:31:03 2026] i2c_dev: i2c /dev entries driver
+[Sat Nov 21 14:31:03 2026] device-mapper: core: CONFIG_IMA_DISABLE_HTABLE is disabled. Duplicate IMA measurements will not be recorded in the IMA log.
+[Sat Nov 21 14:31:03 2026] device-mapper: uevent: version 1.0.3
+[Sat Nov 21 14:31:03 2026] device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+[Sat Nov 21 14:31:03 2026] simple-framebuffer simple-framebuffer.0: [drm] Registered 1 planes with drm panic
+[Sat Nov 21 14:31:03 2026] [drm] Initialized simpledrm 1.0.0 for simple-framebuffer.0 on minor 0
+[Sat Nov 21 14:31:03 2026] fbcon: Deferring console take-over
+[Sat Nov 21 14:31:03 2026] simple-framebuffer simple-framebuffer.0: [drm] fb0: simpledrmdrmfb frame buffer device
+[Sat Nov 21 14:31:03 2026] drop_monitor: Initializing network drop monitor service
+[Sat Nov 21 14:31:03 2026] NET: Registered PF_INET6 protocol family
+[Sat Nov 21 14:31:03 2026] Segment Routing with IPv6
+[Sat Nov 21 14:31:03 2026] In-situ OAM (IOAM) with IPv6
+[Sat Nov 21 14:31:03 2026] NET: Registered PF_PACKET protocol family
+[Sat Nov 21 14:31:03 2026] Key type dns_resolver registered
+[Sat Nov 21 14:31:03 2026] x86/amd: Previous system reset reason [0x00200800]: ACPI power state transition occurred
+[Sat Nov 21 14:31:03 2026] microcode: Current revision: 0x0b204037
+[Sat Nov 21 14:31:03 2026] microcode: Updated early from: 0x0b204032
+[Sat Nov 21 14:31:03 2026] resctrl: L3 allocation detected
+[Sat Nov 21 14:31:03 2026] resctrl: MB allocation detected
+[Sat Nov 21 14:31:03 2026] resctrl: SMBA allocation detected
+[Sat Nov 21 14:31:03 2026] resctrl: L3 monitoring detected
+[Sat Nov 21 14:31:03 2026] IPI shorthand broadcast: enabled
+[Sat Nov 21 14:31:03 2026] sched_clock: Marking stable (1638010925, 1277558)->(1642146896, -2858413)
+[Sat Nov 21 14:31:03 2026] registered taskstats version 1
+[Sat Nov 21 14:31:03 2026] Loading compiled-in X.509 certificates
+[Sat Nov 21 14:31:03 2026] Loaded X.509 cert 'Build time autogenerated kernel key: 4577687626f07d20ebf7bb300bf1b3dcb9d4195f'
+[Sat Nov 21 14:31:03 2026] Loaded X.509 cert 'Canonical Ltd. Live Patch Signing 2025 Kmod: d541cef61dc7e793b7eb7e899970a2eef0b5dc8c'
+[Sat Nov 21 14:31:03 2026] Loaded X.509 cert 'Canonical Ltd. Live Patch Signing: 14df34d1a87cf37625abec039ef2bf521249b969'
+[Sat Nov 21 14:31:03 2026] Loaded X.509 cert 'Canonical Ltd. Kernel Module Signing 2025 Kmod: 4627603d2357a2a3f81006370894c221175893e9'
+[Sat Nov 21 14:31:03 2026] Loaded X.509 cert 'Canonical Ltd. Kernel Module Signing: 88f752e560a1e0737e31163a466ad7b70a850c19'
+[Sat Nov 21 14:31:03 2026] blacklist: Loading compiled-in revocation X.509 certificates
+[Sat Nov 21 14:31:03 2026] Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing: 61482aa2830d0ab2ad5af10b7250da9033ddcef0'
+[Sat Nov 21 14:31:03 2026] Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (2017): 242ade75ac4a15e50d50c84b0d45ff3eae707a03'
+[Sat Nov 21 14:31:03 2026] Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (ESM 2018): 365188c1d374d6b07c3c8f240f8ef722433d6a8b'
+[Sat Nov 21 14:31:03 2026] Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (2019): c0746fd6c5da3ae827864651ad66ae47fe24b3e8'
+[Sat Nov 21 14:31:03 2026] Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (2021 v1): a8d54bbb3825cfb94fa13c9f8a594a195c107b8d'
+[Sat Nov 21 14:31:03 2026] Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (2021 v2): 4cf046892d6fd3c9a5b03f98d845f90851dc6a8c'
+[Sat Nov 21 14:31:03 2026] Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (2021 v3): 100437bb6de6e469b581e61cd66bce3ef4ed53af'
+[Sat Nov 21 14:31:03 2026] Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (Ubuntu Core 2019): c1d57b8f6b743f23ee41f4f7ee292f06eecadfb9'
+[Sat Nov 21 14:31:03 2026] Demotion targets for Node 0: null
+[Sat Nov 21 14:31:03 2026] Key type .fscrypt registered
+[Sat Nov 21 14:31:03 2026] Key type fscrypt-provisioning registered
+[Sat Nov 21 14:31:03 2026] Key type big_key registered
+[Sat Nov 21 14:31:03 2026] Key type trusted registered
+[Sat Nov 21 14:31:03 2026] input: AT Raw Set 2 keyboard as /devices/platform/i8042/serio0/input/input1
+[Sat Nov 21 14:31:03 2026] Key type encrypted registered
+[Sat Nov 21 14:31:03 2026] AppArmor: AppArmor sha256 policy hashing enabled
+[Sat Nov 21 14:31:03 2026] Loading compiled-in module X.509 certificates
+[Sat Nov 21 14:31:03 2026] Loaded X.509 cert 'Build time autogenerated kernel key: 4577687626f07d20ebf7bb300bf1b3dcb9d4195f'
+[Sat Nov 21 14:31:03 2026] ima: Allocated hash algorithm: sha256
+[Sat Nov 21 14:31:03 2026] ima: No architecture policies found
+[Sat Nov 21 14:31:03 2026] evm: Initialising EVM extended attributes:
+[Sat Nov 21 14:31:03 2026] evm: security.selinux
+[Sat Nov 21 14:31:03 2026] evm: security.SMACK64
+[Sat Nov 21 14:31:03 2026] evm: security.SMACK64EXEC
+[Sat Nov 21 14:31:03 2026] evm: security.SMACK64TRANSMUTE
+[Sat Nov 21 14:31:03 2026] evm: security.SMACK64MMAP
+[Sat Nov 21 14:31:03 2026] evm: security.apparmor
+[Sat Nov 21 14:31:03 2026] evm: security.ima
+[Sat Nov 21 14:31:03 2026] evm: security.capability
+[Sat Nov 21 14:31:03 2026] evm: HMAC attrs: 0x1
+[Sat Nov 21 14:31:03 2026] integrity: Loading X.509 certificate: UEFI:db
+[Sat Nov 21 14:31:03 2026] integrity: Loaded X.509 cert 'MINISFORUM OWN CA: 815a459eeaeb7a9e42fabf9897858520'
+[Sat Nov 21 14:31:03 2026] integrity: Loading X.509 certificate: UEFI:db
+[Sat Nov 21 14:31:03 2026] integrity: Loaded X.509 cert 'Microsoft UEFI CA 2023: 81aa6b3244c935bce0d6628af39827421e32497d'
+[Sat Nov 21 14:31:03 2026] integrity: Loading X.509 certificate: UEFI:db
+[Sat Nov 21 14:31:03 2026] integrity: Loaded X.509 cert 'Microsoft Corporation: Windows UEFI CA 2023: aefc5fbbbe055d8f8daa585473499417ab5a5272'
+[Sat Nov 21 14:31:03 2026] integrity: Loading X.509 certificate: UEFI:db
+[Sat Nov 21 14:31:03 2026] integrity: Loaded X.509 cert 'Microsoft Corporation UEFI CA 2011: 13adbf4309bd82709c8cd54f316ed522988a1bd4'
+[Sat Nov 21 14:31:03 2026] integrity: Loading X.509 certificate: UEFI:db
+[Sat Nov 21 14:31:03 2026] integrity: Loaded X.509 cert 'Microsoft Windows Production PCA 2011: a92902398e16c49778cd90f99e4f9ae17c55af53'
+[Sat Nov 21 14:31:03 2026] integrity: Loading X.509 certificate: UEFI:db
+[Sat Nov 21 14:31:03 2026] integrity: Loaded X.509 cert 'Microsoft Option ROM UEFI CA 2023: 514fbf937fa46fb57bf07af8bed84b3b864b1711'
+[Sat Nov 21 14:31:03 2026] PM:   Magic number: 2:105:547
+[Sat Nov 21 14:31:03 2026] tty ttyS23: hash matches
+[Sat Nov 21 14:31:03 2026] port serial8250:0.22: hash matches
+[Sat Nov 21 14:31:03 2026] RAS: Correctable Errors collector initialized.
+[Sat Nov 21 14:31:03 2026] clk: Disabling unused clocks
+[Sat Nov 21 14:31:03 2026] PM: genpd: Disabling unused power domains
+[Sat Nov 21 14:31:03 2026] Freeing unused decrypted memory: 2028K
+[Sat Nov 21 14:31:03 2026] Freeing unused kernel image (initmem) memory: 5436K
+[Sat Nov 21 14:31:03 2026] Write protecting the kernel read-only data: 43008k
+[Sat Nov 21 14:31:03 2026] Freeing unused kernel image (text/rodata gap) memory: 1312K
+[Sat Nov 21 14:31:03 2026] Freeing unused kernel image (rodata/data gap) memory: 1780K
+[Sat Nov 21 14:31:03 2026] x86/mm: Checked W+X mappings: passed, no W+X pages found.
+[Sat Nov 21 14:31:03 2026] Run /init as init process
+[Sat Nov 21 14:31:03 2026]   with arguments:
+[Sat Nov 21 14:31:03 2026]     /init
+[Sat Nov 21 14:31:03 2026]     splash
+[Sat Nov 21 14:31:03 2026]   with environment:
+[Sat Nov 21 14:31:03 2026]     HOME=/
+[Sat Nov 21 14:31:03 2026]     TERM=linux
+[Sat Nov 21 14:31:03 2026] Key type psk registered
+[Sat Nov 21 14:31:03 2026] ACPI: video: Video Device [VGA] (multi-head: yes  rom: no  post: no)
+[Sat Nov 21 14:31:03 2026] input: Video Bus as /devices/pci0000:00/0000:00:08.1/acpi.video_bus.0/input/input2
+[Sat Nov 21 14:31:03 2026] hid: raw HID events driver (C) Jiri Kosina
+[Sat Nov 21 14:31:03 2026] pcie_mp2_amd 0000:c5:00.7: enabling device (0000 -> 0002)
+[Sat Nov 21 14:31:03 2026] r8169 0000:c3:00.0 eth0: RTL8125B, 38:05:25:39:da:43, XID 641, IRQ 53
+[Sat Nov 21 14:31:03 2026] r8169 0000:c3:00.0 eth0: jumbo features [frames: 16362 bytes, tx checksumming: ko]
+[Sat Nov 21 14:31:03 2026] nvme 0000:c1:00.0: platform quirk: setting simple suspend
+[Sat Nov 21 14:31:03 2026] ACPI: bus type thunderbolt registered
+[Sat Nov 21 14:31:03 2026] nvme nvme0: pci function 0000:c1:00.0
+[Sat Nov 21 14:31:03 2026] r8169 0000:c4:00.0 eth1: RTL8125B, 38:05:25:39:da:44, XID 641, IRQ 72
+[Sat Nov 21 14:31:03 2026] r8169 0000:c4:00.0 eth1: jumbo features [frames: 16362 bytes, tx checksumming: ko]
+[Sat Nov 21 14:31:03 2026] nvme nvme0: allocated 64 MiB host memory buffer (1 segment).
+[Sat Nov 21 14:31:03 2026] nvme nvme0: 16/0/0 default/read/poll queues
+[Sat Nov 21 14:31:03 2026]  nvme0n1: p1 p2 p3 p4 p5 p6
+[Sat Nov 21 14:31:03 2026] r8169 0000:c4:00.0 enp196s0: renamed from eth1
+[Sat Nov 21 14:31:03 2026] r8169 0000:c3:00.0 enp195s0: renamed from eth0
+[Sat Nov 21 14:31:03 2026] usb 1-1: new high-speed USB device number 2 using xhci_hcd
+[Sat Nov 21 14:31:03 2026] usb 3-1: new full-speed USB device number 2 using xhci_hcd
+[Sat Nov 21 14:31:03 2026] usb 1-1: New USB device found, idVendor=2541, idProduct=fa03, bcdDevice= 0.01
+[Sat Nov 21 14:31:03 2026] usb 1-1: New USB device strings: Mfr=3, Product=1, SerialNumber=2
+[Sat Nov 21 14:31:03 2026] usb 1-1: Product: Realtek USB2.0 Finger Print Bridge
+[Sat Nov 21 14:31:03 2026] usb 1-1: Manufacturer: Generic
+[Sat Nov 21 14:31:03 2026] usb 1-1: SerialNumber: 201801010001
+[Sat Nov 21 14:31:03 2026] usb 3-1: New USB device found, idVendor=062a, idProduct=410a, bcdDevice= 1.01
+[Sat Nov 21 14:31:03 2026] usb 3-1: New USB device strings: Mfr=1, Product=2, SerialNumber=0
+[Sat Nov 21 14:31:03 2026] usb 3-1: Product: 2.4G Keyboard Mouse
+[Sat Nov 21 14:31:03 2026] usb 3-1: Manufacturer: MOSART Semi.
+[Sat Nov 21 14:31:04 2026] usb 3-5: new high-speed USB device number 3 using xhci_hcd
+[Sat Nov 21 14:31:04 2026] usb 3-5: New USB device found, idVendor=2c7c, idProduct=7009, bcdDevice= 1.00
+[Sat Nov 21 14:31:04 2026] usb 3-5: New USB device strings: Mfr=5, Product=6, SerialNumber=7
+[Sat Nov 21 14:31:04 2026] usb 3-5: Product: Wireless_Device
+[Sat Nov 21 14:31:04 2026] usb 3-5: Manufacturer: MediaTek Inc.
+[Sat Nov 21 14:31:04 2026] usb 3-5: SerialNumber: 000000000
+[Sat Nov 21 14:31:04 2026] usbcore: registered new interface driver usbhid
+[Sat Nov 21 14:31:04 2026] usbhid: USB HID core driver
+[Sat Nov 21 14:31:04 2026] input: MOSART Semi. 2.4G Keyboard Mouse as /devices/pci0000:00/0000:00:08.3/0000:c7:00.0/usb3/3-1/3-1:1.0/0003:062A:410A.0001/input/input3
+[Sat Nov 21 14:31:04 2026] hid-generic 0003:062A:410A.0001: input,hidraw0: USB HID v1.10 Keyboard [MOSART Semi. 2.4G Keyboard Mouse] on usb-0000:c7:00.0-1/input0
+[Sat Nov 21 14:31:04 2026] input: MOSART Semi. 2.4G Keyboard Mouse as /devices/pci0000:00/0000:00:08.3/0000:c7:00.0/usb3/3-1/3-1:1.1/0003:062A:410A.0002/input/input4
+[Sat Nov 21 14:31:04 2026] input: MOSART Semi. 2.4G Keyboard Mouse Consumer Control as /devices/pci0000:00/0000:00:08.3/0000:c7:00.0/usb3/3-1/3-1:1.1/0003:062A:410A.0002/input/input5
+[Sat Nov 21 14:31:04 2026] input: MOSART Semi. 2.4G Keyboard Mouse System Control as /devices/pci0000:00/0000:00:08.3/0000:c7:00.0/usb3/3-1/3-1:1.1/0003:062A:410A.0002/input/input6
+[Sat Nov 21 14:31:04 2026] input: MOSART Semi. 2.4G Keyboard Mouse as /devices/pci0000:00/0000:00:08.3/0000:c7:00.0/usb3/3-1/3-1:1.1/0003:062A:410A.0002/input/input7
+[Sat Nov 21 14:31:04 2026] hid-generic 0003:062A:410A.0002: input,hiddev0,hidraw1: USB HID v1.10 Mouse [MOSART Semi. 2.4G Keyboard Mouse] on usb-0000:c7:00.0-1/input1
+[Sat Nov 21 14:31:04 2026] raid6: avx512x4 gen() 33700 MB/s
+[Sat Nov 21 14:31:04 2026] raid6: avx512x2 gen() 37464 MB/s
+[Sat Nov 21 14:31:04 2026] raid6: avx512x1 gen() 52120 MB/s
+[Sat Nov 21 14:31:04 2026] raid6: avx2x4   gen() 57033 MB/s
+[Sat Nov 21 14:31:04 2026] raid6: avx2x2   gen() 58630 MB/s
+[Sat Nov 21 14:31:04 2026] raid6: avx2x1   gen() 55855 MB/s
+[Sat Nov 21 14:31:04 2026] raid6: using algorithm avx2x2 gen() 58630 MB/s
+[Sat Nov 21 14:31:04 2026] raid6: .... xor() 35385 MB/s, rmw enabled
+[Sat Nov 21 14:31:04 2026] raid6: using avx512x2 recovery algorithm
+[Sat Nov 21 14:31:04 2026] xor: automatically using best checksumming function   avx       
+[Sat Nov 21 14:31:04 2026] async_tx: api initialized (async)
+[Sat Nov 21 14:31:04 2026] Btrfs loaded, zoned=yes, fsverity=yes
+[Sat Nov 21 14:31:04 2026] EXT4-fs (nvme0n1p5): mounted filesystem 7db4689a-2e27-47f4-a589-25f479d8a2fb ro with ordered data mode. Quota mode: none.
+[Sat Nov 21 14:31:04 2026] systemd[1]: Inserted module 'autofs4'
+[Sat Nov 21 14:31:04 2026] systemd[1]: systemd 255.4-1ubuntu8.18 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBFDISK +PCRE2 -PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD -BPF_FRAMEWORK -XKBCOMMON +UTMP +SYSVINIT default-hierarchy=unified)
+[Sat Nov 21 14:31:04 2026] systemd[1]: Detected architecture x86-64.
+[Sat Nov 21 14:31:04 2026] systemd[1]: Hostname set to <kupipi-AI-Series>.
+[Sat Nov 21 14:31:05 2026] systemd[1]: Queued start job for default target graphical.target.
+[Sat Nov 21 14:31:05 2026] systemd[1]: Created slice system-modprobe.slice - Slice /system/modprobe.
+[Sat Nov 21 14:31:05 2026] systemd[1]: Created slice system-systemd\x2dfsck.slice - Slice /system/systemd-fsck.
+[Sat Nov 21 14:31:05 2026] systemd[1]: Created slice user.slice - User and Session Slice.
+[Sat Nov 21 14:31:05 2026] systemd[1]: Started systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+[Sat Nov 21 14:31:05 2026] systemd[1]: Set up automount proc-sys-fs-binfmt_misc.automount - Arbitrary Executable File Formats File System Automount Point.
+[Sat Nov 21 14:31:05 2026] systemd[1]: Expecting device dev-disk-by\x2duuid-CE1D\x2d6447.device - /dev/disk/by-uuid/CE1D-6447...
+[Sat Nov 21 14:31:05 2026] systemd[1]: Reached target integritysetup.target - Local Integrity Protected Volumes.
+[Sat Nov 21 14:31:05 2026] systemd[1]: Reached target nss-user-lookup.target - User and Group Name Lookups.
+[Sat Nov 21 14:31:05 2026] systemd[1]: Reached target remote-fs.target - Remote File Systems.
+[Sat Nov 21 14:31:05 2026] systemd[1]: Reached target slices.target - Slice Units.
+[Sat Nov 21 14:31:05 2026] systemd[1]: Reached target swap.target - Swaps.
+[Sat Nov 21 14:31:05 2026] systemd[1]: Reached target time-set.target - System Time Set.
+[Sat Nov 21 14:31:05 2026] systemd[1]: Reached target veritysetup.target - Local Verity Protected Volumes.
+[Sat Nov 21 14:31:05 2026] systemd[1]: Listening on dm-event.socket - Device-mapper event daemon FIFOs.
+[Sat Nov 21 14:31:05 2026] systemd[1]: Listening on lvm2-lvmpolld.socket - LVM2 poll daemon socket.
+[Sat Nov 21 14:31:05 2026] systemd[1]: Listening on syslog.socket - Syslog Socket.
+[Sat Nov 21 14:31:05 2026] systemd[1]: Listening on systemd-coredump.socket - Process Core Dump Socket.
+[Sat Nov 21 14:31:05 2026] systemd[1]: Listening on systemd-fsckd.socket - fsck to fsckd communication Socket.
+[Sat Nov 21 14:31:05 2026] systemd[1]: Listening on systemd-initctl.socket - initctl Compatibility Named Pipe.
+[Sat Nov 21 14:31:05 2026] systemd[1]: Listening on systemd-journald-dev-log.socket - Journal Socket (/dev/log).
+[Sat Nov 21 14:31:05 2026] systemd[1]: Listening on systemd-journald.socket - Journal Socket.
+[Sat Nov 21 14:31:05 2026] systemd[1]: systemd-pcrextend.socket - TPM2 PCR Extension (Varlink) was skipped because of an unmet condition check (ConditionSecurity=measured-uki).
+[Sat Nov 21 14:31:05 2026] systemd[1]: Listening on systemd-udevd-control.socket - udev Control Socket.
+[Sat Nov 21 14:31:05 2026] systemd[1]: Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+[Sat Nov 21 14:31:05 2026] systemd[1]: Mounting dev-hugepages.mount - Huge Pages File System...
+[Sat Nov 21 14:31:05 2026] systemd[1]: Mounting dev-mqueue.mount - POSIX Message Queue File System...
+[Sat Nov 21 14:31:05 2026] systemd[1]: Mounting sys-kernel-debug.mount - Kernel Debug File System...
+[Sat Nov 21 14:31:05 2026] systemd[1]: Mounting sys-kernel-tracing.mount - Kernel Trace File System...
+[Sat Nov 21 14:31:05 2026] systemd[1]: Starting systemd-journald.service - Journal Service...
+[Sat Nov 21 14:31:05 2026] systemd[1]: Finished blk-availability.service - Availability of block devices.
+[Sat Nov 21 14:31:05 2026] systemd[1]: Starting keyboard-setup.service - Set the console keyboard layout...
+[Sat Nov 21 14:31:05 2026] systemd[1]: Starting kmod-static-nodes.service - Create List of Static Device Nodes...
+[Sat Nov 21 14:31:05 2026] systemd[1]: Starting lvm2-monitor.service - Monitoring of LVM2 mirrors, snapshots etc. using dmeventd or progress polling...
+[Sat Nov 21 14:31:05 2026] systemd[1]: Starting modprobe@configfs.service - Load Kernel Module configfs...
+[Sat Nov 21 14:31:05 2026] systemd[1]: Starting modprobe@dm_mod.service - Load Kernel Module dm_mod...
+[Sat Nov 21 14:31:05 2026] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[Sat Nov 21 14:31:05 2026] systemd[1]: Starting modprobe@efi_pstore.service - Load Kernel Module efi_pstore...
+[Sat Nov 21 14:31:05 2026] systemd[1]: Starting modprobe@fuse.service - Load Kernel Module fuse...
+[Sat Nov 21 14:31:05 2026] systemd[1]: Starting modprobe@loop.service - Load Kernel Module loop...
+[Sat Nov 21 14:31:05 2026] systemd[1]: systemd-fsck-root.service - File System Check on Root Device was skipped because of an unmet condition check (ConditionPathExists=!/run/initramfs/fsck-root).
+[Sat Nov 21 14:31:05 2026] systemd[1]: Starting systemd-modules-load.service - Load Kernel Modules...
+[Sat Nov 21 14:31:05 2026] systemd[1]: systemd-pcrmachine.service - TPM2 PCR Machine ID Measurement was skipped because of an unmet condition check (ConditionSecurity=measured-uki).
+[Sat Nov 21 14:31:05 2026] systemd[1]: Starting systemd-remount-fs.service - Remount Root and Kernel File Systems...
+[Sat Nov 21 14:31:05 2026] systemd[1]: systemd-tpm2-setup-early.service - TPM2 SRK Setup (Early) was skipped because of an unmet condition check (ConditionSecurity=measured-uki).
+[Sat Nov 21 14:31:05 2026] systemd[1]: Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+[Sat Nov 21 14:31:05 2026] systemd[1]: Mounted dev-hugepages.mount - Huge Pages File System.
+[Sat Nov 21 14:31:05 2026] systemd[1]: Mounted dev-mqueue.mount - POSIX Message Queue File System.
+[Sat Nov 21 14:31:05 2026] systemd[1]: Mounted sys-kernel-debug.mount - Kernel Debug File System.
+[Sat Nov 21 14:31:05 2026] systemd[1]: Mounted sys-kernel-tracing.mount - Kernel Trace File System.
+[Sat Nov 21 14:31:05 2026] systemd[1]: Finished kmod-static-nodes.service - Create List of Static Device Nodes.
+[Sat Nov 21 14:31:05 2026] systemd[1]: modprobe@configfs.service: Deactivated successfully.
+[Sat Nov 21 14:31:05 2026] systemd[1]: Finished modprobe@configfs.service - Load Kernel Module configfs.
+[Sat Nov 21 14:31:05 2026] systemd[1]: modprobe@dm_mod.service: Deactivated successfully.
+[Sat Nov 21 14:31:05 2026] systemd[1]: Finished modprobe@dm_mod.service - Load Kernel Module dm_mod.
+[Sat Nov 21 14:31:05 2026] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[Sat Nov 21 14:31:05 2026] pstore: Using crash dump compression: deflate
+[Sat Nov 21 14:31:05 2026] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[Sat Nov 21 14:31:05 2026] systemd[1]: modprobe@fuse.service: Deactivated successfully.
+[Sat Nov 21 14:31:05 2026] systemd[1]: Finished modprobe@fuse.service - Load Kernel Module fuse.
+[Sat Nov 21 14:31:05 2026] systemd[1]: modprobe@loop.service: Deactivated successfully.
+[Sat Nov 21 14:31:05 2026] systemd[1]: Finished modprobe@loop.service - Load Kernel Module loop.
+[Sat Nov 21 14:31:05 2026] systemd[1]: Mounting sys-fs-fuse-connections.mount - FUSE Control File System...
+[Sat Nov 21 14:31:05 2026] systemd[1]: Mounting sys-kernel-config.mount - Kernel Configuration File System...
+[Sat Nov 21 14:31:05 2026] systemd[1]: systemd-repart.service - Repartition Root Disk was skipped because no trigger condition checks were met.
+[Sat Nov 21 14:31:05 2026] systemd[1]: Starting systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully...
+[Sat Nov 21 14:31:05 2026] pstore: Registered efi_pstore as persistent store backend
+[Sat Nov 21 14:31:05 2026] systemd[1]: modprobe@efi_pstore.service: Deactivated successfully.
+[Sat Nov 21 14:31:05 2026] systemd[1]: Finished modprobe@efi_pstore.service - Load Kernel Module efi_pstore.
+[Sat Nov 21 14:31:05 2026] systemd-journald[460]: Collecting audit messages is disabled.
+[Sat Nov 21 14:31:05 2026] systemd[1]: Mounted sys-fs-fuse-connections.mount - FUSE Control File System.
+[Sat Nov 21 14:31:05 2026] systemd[1]: Mounted sys-kernel-config.mount - Kernel Configuration File System.
+[Sat Nov 21 14:31:05 2026] lp: driver loaded but no devices found
+[Sat Nov 21 14:31:05 2026] ppdev: user-space parallel port driver
+[Sat Nov 21 14:31:05 2026] EXT4-fs (nvme0n1p5): re-mounted 7db4689a-2e27-47f4-a589-25f479d8a2fb r/w.
+[Sat Nov 21 14:31:05 2026] systemd[1]: Finished systemd-remount-fs.service - Remount Root and Kernel File Systems.
+[Sat Nov 21 14:31:05 2026] systemd[1]: Finished systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully.
+[Sat Nov 21 14:31:05 2026] systemd[1]: systemd-hwdb-update.service - Rebuild Hardware Database was skipped because of an unmet condition check (ConditionNeedsUpdate=/etc).
+[Sat Nov 21 14:31:05 2026] systemd[1]: systemd-pstore.service - Platform Persistent Storage Archival was skipped because of an unmet condition check (ConditionDirectoryNotEmpty=/sys/fs/pstore).
+[Sat Nov 21 14:31:05 2026] systemd[1]: Starting systemd-random-seed.service - Load/Save OS Random Seed...
+[Sat Nov 21 14:31:05 2026] systemd[1]: systemd-sysusers.service - Create System Users was skipped because no trigger condition checks were met.
+[Sat Nov 21 14:31:05 2026] systemd[1]: Starting systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev...
+[Sat Nov 21 14:31:05 2026] systemd[1]: systemd-tpm2-setup.service - TPM2 SRK Setup was skipped because of an unmet condition check (ConditionSecurity=measured-uki).
+[Sat Nov 21 14:31:05 2026] systemd[1]: Finished systemd-modules-load.service - Load Kernel Modules.
+[Sat Nov 21 14:31:05 2026] systemd[1]: Starting systemd-sysctl.service - Apply Kernel Variables...
+[Sat Nov 21 14:31:05 2026] systemd[1]: Finished keyboard-setup.service - Set the console keyboard layout.
+[Sat Nov 21 14:31:05 2026] systemd[1]: Finished systemd-random-seed.service - Load/Save OS Random Seed.
+[Sat Nov 21 14:31:05 2026] systemd[1]: Finished systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev.
+[Sat Nov 21 14:31:05 2026] systemd[1]: Starting systemd-udevd.service - Rule-based Manager for Device Events and Files...
+[Sat Nov 21 14:31:05 2026] systemd[1]: Started systemd-journald.service - Journal Service.
+[Sat Nov 21 14:31:05 2026] systemd-journald[460]: Received client request to flush runtime journal.
+[Sat Nov 21 14:31:05 2026] systemd-journald[460]: /var/log/journal/09187668350749cab29c903d4ff547c2/system.journal: Journal file uses a different sequence number ID, rotating.
+[Sat Nov 21 14:31:05 2026] systemd-journald[460]: Rotating system journal.
+[Sat Nov 21 14:31:05 2026] ccp 0000:c5:00.2: enabling device (0000 -> 0002)
+[Sat Nov 21 14:31:05 2026] ccp 0000:c5:00.2: tee enabled
+[Sat Nov 21 14:31:05 2026] ccp 0000:c5:00.2: psp enabled
+[Sat Nov 21 14:31:05 2026] piix4_smbus 0000:00:14.0: SMBus Host Controller at 0xb00, revision 0
+[Sat Nov 21 14:31:05 2026] piix4_smbus 0000:00:14.0: Using register 0x02 for SMBus port selection
+[Sat Nov 21 14:31:05 2026] i2c i2c-2: Successfully instantiated SPD at 0x50
+[Sat Nov 21 14:31:05 2026] i2c i2c-2: Successfully instantiated SPD at 0x51
+[Sat Nov 21 14:31:05 2026] piix4_smbus 0000:00:14.0: Auxiliary SMBus Host Controller at 0xb20
+[Sat Nov 21 14:31:05 2026] RAPL PMU: API unit is 2^-32 Joules, 2 fixed counters, 163840 ms ovfl timer
+[Sat Nov 21 14:31:05 2026] RAPL PMU: hw unit of domain package 2^-16 Joules
+[Sat Nov 21 14:31:05 2026] RAPL PMU: hw unit of domain core 2^-16 Joules
+[Sat Nov 21 14:31:05 2026] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[Sat Nov 21 14:31:05 2026] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[Sat Nov 21 14:31:05 2026] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[Sat Nov 21 14:31:05 2026] spd5118 2-0050: DDR5 temperature sensor: vendor 0x06:0x32 revision 1.6
+[Sat Nov 21 14:31:05 2026] Bluetooth: Core ver 2.22
+[Sat Nov 21 14:31:05 2026] NET: Registered PF_BLUETOOTH protocol family
+[Sat Nov 21 14:31:05 2026] Bluetooth: HCI device and connection manager initialized
+[Sat Nov 21 14:31:05 2026] Bluetooth: HCI socket layer initialized
+[Sat Nov 21 14:31:05 2026] Bluetooth: L2CAP socket layer initialized
+[Sat Nov 21 14:31:05 2026] Bluetooth: SCO socket layer initialized
+[Sat Nov 21 14:31:05 2026] spd5118 2-0051: DDR5 temperature sensor: vendor 0x06:0x32 revision 1.6
+[Sat Nov 21 14:31:05 2026] amdxdna 0000:c6:00.1: [drm] Load firmware amdnpu/17f0_10/npu.sbin
+[Sat Nov 21 14:31:05 2026] amdxdna 0000:c6:00.1: enabling device (0000 -> 0002)
+[Sat Nov 21 14:31:05 2026] usbcore: registered new interface driver btusb
+[Sat Nov 21 14:31:05 2026] kvm_amd: TSC scaling supported
+[Sat Nov 21 14:31:05 2026] kvm_amd: Nested Virtualization enabled
+[Sat Nov 21 14:31:05 2026] kvm_amd: Nested Paging enabled
+[Sat Nov 21 14:31:05 2026] kvm_amd: LBR virtualization supported
+[Sat Nov 21 14:31:05 2026] kvm_amd: AVIC enabled
+[Sat Nov 21 14:31:05 2026] kvm_amd: x2AVIC enabled (max 512 vCPUs)
+[Sat Nov 21 14:31:05 2026] kvm_amd: Virtual VMLOAD VMSAVE supported
+[Sat Nov 21 14:31:05 2026] kvm_amd: Virtual GIF supported
+[Sat Nov 21 14:31:05 2026] kvm_amd: Virtual NMI enabled
+[Sat Nov 21 14:31:05 2026] Bluetooth: hci0: HW/SW Version: 0x00000000, Build Time: 20260605184935
+[Sat Nov 21 14:31:05 2026] mt7925e 0000:c2:00.0: enabling device (0000 -> 0002)
+[Sat Nov 21 14:31:05 2026] mt7925e 0000:c2:00.0: ASIC revision: 79250000
+[Sat Nov 21 14:31:05 2026] snd_hda_intel 0000:c5:00.1: enabling device (0000 -> 0002)
+[Sat Nov 21 14:31:05 2026] snd_hda_intel 0000:c5:00.1: Handle vga_switcheroo audio client
+[Sat Nov 21 14:31:05 2026] snd_hda_intel 0000:c5:00.6: enabling device (0000 -> 0002)
+[Sat Nov 21 14:31:05 2026] MCE: In-kernel MCE decoding enabled.
+[Sat Nov 21 14:31:05 2026] input: HD-Audio Generic HDMI/DP,pcm=3 as /devices/pci0000:00/0000:00:08.1/0000:c5:00.1/sound/card0/input8
+[Sat Nov 21 14:31:05 2026] input: HD-Audio Generic HDMI/DP,pcm=7 as /devices/pci0000:00/0000:00:08.1/0000:c5:00.1/sound/card0/input9
+[Sat Nov 21 14:31:05 2026] input: HD-Audio Generic HDMI/DP,pcm=8 as /devices/pci0000:00/0000:00:08.1/0000:c5:00.1/sound/card0/input10
+[Sat Nov 21 14:31:05 2026] input: HD-Audio Generic HDMI/DP,pcm=9 as /devices/pci0000:00/0000:00:08.1/0000:c5:00.1/sound/card0/input11
+[Sat Nov 21 14:31:05 2026] audit: type=1400 audit(1795289465.306:2): apparmor="STATUS" operation="profile_load" profile="unconfined" name="chrome" pid=736 comm="apparmor_parser"
+[Sat Nov 21 14:31:05 2026] audit: type=1400 audit(1795289465.306:3): apparmor="STATUS" operation="profile_load" profile="unconfined" name="epiphany" pid=743 comm="apparmor_parser"
+[Sat Nov 21 14:31:05 2026] audit: type=1400 audit(1795289465.306:4): apparmor="STATUS" operation="profile_load" profile="unconfined" name="QtWebEngineProcess" pid=727 comm="apparmor_parser"
+[Sat Nov 21 14:31:05 2026] audit: type=1400 audit(1795289465.306:5): apparmor="STATUS" operation="profile_load" profile="unconfined" name="brave-browser-stable" pid=731 comm="apparmor_parser"
+[Sat Nov 21 14:31:05 2026] audit: type=1400 audit(1795289465.306:6): apparmor="STATUS" operation="profile_load" profile="unconfined" name="crun" pid=738 comm="apparmor_parser"
+[Sat Nov 21 14:31:05 2026] audit: type=1400 audit(1795289465.306:7): apparmor="STATUS" operation="profile_load" profile="unconfined" name="geary" pid=748 comm="apparmor_parser"
+[Sat Nov 21 14:31:05 2026] audit: type=1400 audit(1795289465.306:8): apparmor="STATUS" operation="profile_load" profile="unconfined" name="foliate" pid=747 comm="apparmor_parser"
+[Sat Nov 21 14:31:05 2026] audit: type=1400 audit(1795289465.306:9): apparmor="STATUS" operation="profile_load" profile="unconfined" name="ch-checkns" pid=734 comm="apparmor_parser"
+[Sat Nov 21 14:31:05 2026] audit: type=1400 audit(1795289465.306:10): apparmor="STATUS" operation="profile_load" profile="unconfined" name="cam" pid=733 comm="apparmor_parser"
+[Sat Nov 21 14:31:05 2026] snd_hda_codec_alc269 hdaudioC1D0: autoconfig for ALC245: line_outs=1 (0x14/0x0/0x0/0x0/0x0) type:speaker
+[Sat Nov 21 14:31:05 2026] snd_hda_codec_alc269 hdaudioC1D0:    speaker_outs=0 (0x0/0x0/0x0/0x0/0x0)
+[Sat Nov 21 14:31:05 2026] snd_hda_codec_alc269 hdaudioC1D0:    hp_outs=1 (0x21/0x0/0x0/0x0/0x0)
+[Sat Nov 21 14:31:05 2026] snd_hda_codec_alc269 hdaudioC1D0:    mono: mono_out=0x0
+[Sat Nov 21 14:31:05 2026] snd_hda_codec_alc269 hdaudioC1D0:    inputs:
+[Sat Nov 21 14:31:05 2026] snd_hda_codec_alc269 hdaudioC1D0:      Internal Mic=0x12
+[Sat Nov 21 14:31:05 2026] snd_hda_codec_alc269 hdaudioC1D0:      Mic=0x19
+[Sat Nov 21 14:31:05 2026] [drm] Initialized amdxdna_accel_driver 0.7.0 for 0000:c6:00.1 on minor 0
+[Sat Nov 21 14:31:05 2026] mt7925e 0000:c2:00.0: HW/SW Version: 0x8a108a10, Build Time: 20260605184651a
+[Sat Nov 21 14:31:05 2026] Bluetooth: hci0: Device setup in 287609 usecs
+[Sat Nov 21 14:31:05 2026] Bluetooth: hci0: HCI Enhanced Setup Synchronous Connection command is advertised, but not supported.
+[Sat Nov 21 14:31:05 2026] nvme nvme0: using unchecked data buffer
+[Sat Nov 21 14:31:05 2026] Bluetooth: hci0: AOSP extensions version v1.00
+[Sat Nov 21 14:31:05 2026] Bluetooth: hci0: AOSP quality report is supported
+[Sat Nov 21 14:31:05 2026] mt7925e 0000:c2:00.0: WM Firmware Version: ____000000, Build Time: 20260605184805
+[Sat Nov 21 14:31:06 2026] r8169 0000:c3:00.0 enp195s0: PHY [r8169-0-c300:00] driver [Realtek Internal NBASE-T PHY] (irq=MAC)
+[Sat Nov 21 14:31:06 2026] r8169 0000:c3:00.0 enp195s0: configuring for phy/internal link mode
+[Sat Nov 21 14:31:06 2026] r8169 0000:c4:00.0 enp196s0: PHY [r8169-0-c400:00] driver [Realtek Internal NBASE-T PHY] (irq=MAC)
+[Sat Nov 21 14:31:06 2026] input: HD-Audio Generic Headphone as /devices/pci0000:00/0000:00:08.1/0000:c5:00.6/sound/card1/input12
+[Sat Nov 21 14:31:06 2026] Bluetooth: BNEP (Ethernet Emulation) ver 1.3
+[Sat Nov 21 14:31:06 2026] Bluetooth: BNEP filters: protocol multicast
+[Sat Nov 21 14:31:06 2026] Bluetooth: BNEP socket layer initialized
+[Sat Nov 21 14:31:06 2026] NET: Registered PF_QIPCRTR protocol family
+[Sat Nov 21 14:31:06 2026] intel_rapl_common: Found RAPL domain package
+[Sat Nov 21 14:31:06 2026] intel_rapl_common: Found RAPL domain core
+[Sat Nov 21 14:31:06 2026] Bluetooth: MGMT ver 1.23
+[Sat Nov 21 14:31:06 2026] NET: Registered PF_ALG protocol family
+[Sat Nov 21 14:31:06 2026] amdgpu: Virtual CRAT table created for CPU
+[Sat Nov 21 14:31:06 2026] amdgpu: Topology: Add CPU node
+[Sat Nov 21 14:31:06 2026] amdgpu 0000:c5:00.0: enabling device (0006 -> 0007)
+[Sat Nov 21 14:31:06 2026] amdgpu 0000:c5:00.0: initializing kernel modesetting (IP DISCOVERY 0x1002:0x150E 0x1F4C:0xB020 0xC1).
+[Sat Nov 21 14:31:06 2026] amdgpu 0000:c5:00.0: register mmio base: 0xDC500000
+[Sat Nov 21 14:31:06 2026] amdgpu 0000:c5:00.0: register mmio size: 524288
+[Sat Nov 21 14:31:06 2026] amdgpu 0000:c5:00.0: detected ip block number 0 <common_v1_0_0> (soc21_common)
+[Sat Nov 21 14:31:06 2026] amdgpu 0000:c5:00.0: detected ip block number 1 <gmc_v11_0_0> (gmc_v11_0)
+[Sat Nov 21 14:31:06 2026] amdgpu 0000:c5:00.0: detected ip block number 2 <ih_v6_0_0> (ih_v6_1)
+[Sat Nov 21 14:31:06 2026] amdgpu 0000:c5:00.0: detected ip block number 3 <psp_v13_0_0> (psp)
+[Sat Nov 21 14:31:06 2026] amdgpu 0000:c5:00.0: detected ip block number 4 <smu_v14_0_0> (smu)
+[Sat Nov 21 14:31:06 2026] amdgpu 0000:c5:00.0: detected ip block number 5 <dce_v1_0_0> (dm)
+[Sat Nov 21 14:31:06 2026] amdgpu 0000:c5:00.0: detected ip block number 6 <gfx_v11_0_0> (gfx_v11_0)
+[Sat Nov 21 14:31:06 2026] amdgpu 0000:c5:00.0: detected ip block number 7 <sdma_v6_0_0> (sdma_v6_0)
+[Sat Nov 21 14:31:06 2026] amdgpu 0000:c5:00.0: detected ip block number 8 <vcn_v4_0_5> (vcn_v4_0_5)
+[Sat Nov 21 14:31:06 2026] amdgpu 0000:c5:00.0: detected ip block number 9 <jpeg_v4_0_5> (jpeg_v4_0_5)
+[Sat Nov 21 14:31:06 2026] amdgpu 0000:c5:00.0: detected ip block number 10 <mes_v11_0_0> (mes_v11_0)
+[Sat Nov 21 14:31:06 2026] amdgpu 0000:c5:00.0: detected ip block number 11 <vpe_v6_1_0> (vpe_v6_1)
+[Sat Nov 21 14:31:06 2026] amdgpu 0000:c5:00.0: detected ip block number 12 <isp_v4_1_0> (isp_ip)
+[Sat Nov 21 14:31:06 2026] amdgpu 0000:c5:00.0: Fetched VBIOS from VFCT
+[Sat Nov 21 14:31:06 2026] amdgpu 0000:c5:00.0: [drm] ATOM BIOS: 113-STRIXEMU-001
+[Sat Nov 21 14:31:06 2026] amdgpu 0000:c5:00.0: VPE: collaborate mode false
+[Sat Nov 21 14:31:06 2026] amdgpu 0000:c5:00.0: [drm] Optional firmware "amdgpu/isp_4_1_0.bin" was not found
+[Sat Nov 21 14:31:06 2026] amdgpu 0000:c5:00.0: Trusted Memory Zone (TMZ) feature disabled as experimental (default)
+[Sat Nov 21 14:31:06 2026] amdgpu 0000:c5:00.0: vm size is 262144 GB, 4 levels, block size is 9-bit, fragment size is 9-bit
+[Sat Nov 21 14:31:06 2026] amdgpu 0000:c5:00.0: VRAM: 2048M 0x0000008000000000 - 0x000000807FFFFFFF (2048M used)
+[Sat Nov 21 14:31:06 2026] amdgpu 0000:c5:00.0: GART: 512M 0x00007FFF00000000 - 0x00007FFF1FFFFFFF
+[Sat Nov 21 14:31:06 2026] amdgpu 0000:c5:00.0: [drm] Detected VRAM RAM=2048M, BAR=2048M
+[Sat Nov 21 14:31:06 2026] amdgpu 0000:c5:00.0: [drm] RAM width 128bits DDR5
+[Sat Nov 21 14:31:06 2026] amdgpu 0000:c5:00.0:  2048M of VRAM memory ready
+[Sat Nov 21 14:31:06 2026] amdgpu 0000:c5:00.0:  47073M of GTT memory ready.
+[Sat Nov 21 14:31:06 2026] amdgpu 0000:c5:00.0: [drm] GART: num cpu pages 131072, num gpu pages 131072
+[Sat Nov 21 14:31:06 2026] amdgpu 0000:c5:00.0: [drm] PCIE GART of 512M enabled (table at 0x000000807FB00000).
+[Sat Nov 21 14:31:06 2026] amdgpu 0000:c5:00.0: [drm] USB controller 0000:c5:00.4 D0 power state depends on 0000:c5:00.0
+[Sat Nov 21 14:31:06 2026] amdgpu 0000:c5:00.0: [drm] Loading DMUB firmware via PSP: version=0x09003F00
+[Sat Nov 21 14:31:06 2026] amdgpu 0000:c5:00.0: [VCN instance 0] Found VCN firmware Version ENC: 1.24 DEC: 9 VEP: 0 Revision: 13
+[Sat Nov 21 14:31:06 2026] amdgpu 0000:c5:00.0: MES: vmid_mask_mmhub 0x0000ff00, vmid_mask_gfxhub 0x0000ff00
+[Sat Nov 21 14:31:06 2026] amdgpu 0000:c5:00.0: MES: gfx_hqd_mask 0x00000002, compute_hqd_mask 0x0000000c, sdma_hqd_mask 0x000000fc
+[Sat Nov 21 14:31:06 2026] amdgpu 0000:c5:00.0: reserve 0x8900000 from 0x8060000000 for PSP TMR
+[Sat Nov 21 14:31:06 2026] r8169 0000:c4:00.0 enp196s0: configuring for phy/internal link mode
+[Sat Nov 21 14:31:06 2026] mt7925e 0000:c2:00.0 wlp194s0: renamed from wlan0
+[Sat Nov 21 14:31:06 2026] amdgpu 0000:c5:00.0: RAS: optional ras ta ucode is not available
+[Sat Nov 21 14:31:06 2026] amdgpu 0000:c5:00.0: RAP: optional rap ta ucode is not available
+[Sat Nov 21 14:31:06 2026] amdgpu 0000:c5:00.0: SECUREDISPLAY: optional securedisplay ta ucode is not available
+[Sat Nov 21 14:31:06 2026] amdgpu 0000:c5:00.0: SMU is initialized successfully!
+[Sat Nov 21 14:31:06 2026] amdgpu 0000:c5:00.0: [drm] Display Core v3.2.369 initialized on DCN 3.5
+[Sat Nov 21 14:31:06 2026] amdgpu 0000:c5:00.0: [drm] DP-HDMI FRL PCON supported
+[Sat Nov 21 14:31:06 2026] amdgpu 0000:c5:00.0: [drm] DMUB hardware initialized: version=0x09003F00
+[Sat Nov 21 14:31:06 2026] snd_hda_intel 0000:c5:00.1: bound 0000:c5:00.0 (ops amdgpu_dm_audio_component_bind_ops [amdgpu])
+[Sat Nov 21 14:31:06 2026] amdgpu 0000:c5:00.0: [drm] HDMI-A-1: PSR support 0, DC PSR ver -1, sink PSR ver 0 DPCD caps 0x0 su_y_granularity 0
+[Sat Nov 21 14:31:06 2026] amdgpu 0000:c5:00.0: [drm] DP-1: PSR support 0, DC PSR ver -1, sink PSR ver 0 DPCD caps 0x0 su_y_granularity 0
+[Sat Nov 21 14:31:06 2026] amdgpu 0000:c5:00.0: [drm] DP-2: PSR support 0, DC PSR ver -1, sink PSR ver 0 DPCD caps 0x0 su_y_granularity 0
+[Sat Nov 21 14:31:07 2026] amdgpu 0000:c5:00.0: [drm] DP-3: PSR support 0, DC PSR ver -1, sink PSR ver 0 DPCD caps 0x0 su_y_granularity 0
+[Sat Nov 21 14:31:07 2026] amdgpu 0000:c5:00.0: [drm] DP-4: PSR support 0, DC PSR ver -1, sink PSR ver 0 DPCD caps 0x0 su_y_granularity 0
+[Sat Nov 21 14:31:07 2026] amdgpu 0000:c5:00.0: [drm] DP-5: PSR support 0, DC PSR ver -1, sink PSR ver 0 DPCD caps 0x0 su_y_granularity 0
+[Sat Nov 21 14:31:07 2026] amdgpu 0000:c5:00.0: [drm] DP-6: PSR support 0, DC PSR ver -1, sink PSR ver 0 DPCD caps 0x0 su_y_granularity 0
+[Sat Nov 21 14:31:07 2026] amdgpu 0000:c5:00.0: [drm] DP-7: PSR support 0, DC PSR ver -1, sink PSR ver 0 DPCD caps 0x0 su_y_granularity 0
+[Sat Nov 21 14:31:07 2026] amdgpu 0000:c5:00.0: [drm] DP-8: PSR support 0, DC PSR ver -1, sink PSR ver 0 DPCD caps 0x0 su_y_granularity 0
+[Sat Nov 21 14:31:07 2026] kfd kfd: Allocated 3969056 bytes on gart
+[Sat Nov 21 14:31:07 2026] kfd kfd: Total number of KFD nodes to be created: 1
+[Sat Nov 21 14:31:07 2026] amdgpu: Virtual CRAT table created for GPU
+[Sat Nov 21 14:31:07 2026] amdgpu: Topology: Add GPU node [0x1002:0x150e]
+[Sat Nov 21 14:31:07 2026] kfd kfd: added device 1002:150e
+[Sat Nov 21 14:31:07 2026] amdgpu 0000:c5:00.0: SE 1, SH per SE 2, CU per SH 8, active_cu_number 16
+[Sat Nov 21 14:31:07 2026] amdgpu 0000:c5:00.0: ring gfx_0.0.0 uses VM inv eng 0 on hub 0
+[Sat Nov 21 14:31:07 2026] amdgpu 0000:c5:00.0: ring comp_1.0.0 uses VM inv eng 1 on hub 0
+[Sat Nov 21 14:31:07 2026] amdgpu 0000:c5:00.0: ring comp_1.1.0 uses VM inv eng 4 on hub 0
+[Sat Nov 21 14:31:07 2026] amdgpu 0000:c5:00.0: ring comp_1.2.0 uses VM inv eng 6 on hub 0
+[Sat Nov 21 14:31:07 2026] amdgpu 0000:c5:00.0: ring comp_1.3.0 uses VM inv eng 7 on hub 0
+[Sat Nov 21 14:31:07 2026] amdgpu 0000:c5:00.0: ring comp_1.0.1 uses VM inv eng 8 on hub 0
+[Sat Nov 21 14:31:07 2026] amdgpu 0000:c5:00.0: ring comp_1.1.1 uses VM inv eng 9 on hub 0
+[Sat Nov 21 14:31:07 2026] amdgpu 0000:c5:00.0: ring comp_1.2.1 uses VM inv eng 10 on hub 0
+[Sat Nov 21 14:31:07 2026] amdgpu 0000:c5:00.0: ring comp_1.3.1 uses VM inv eng 11 on hub 0
+[Sat Nov 21 14:31:07 2026] amdgpu 0000:c5:00.0: ring sdma0 uses VM inv eng 12 on hub 0
+[Sat Nov 21 14:31:07 2026] amdgpu 0000:c5:00.0: ring vcn_unified_0 uses VM inv eng 0 on hub 8
+[Sat Nov 21 14:31:07 2026] amdgpu 0000:c5:00.0: ring jpeg_dec_0 uses VM inv eng 1 on hub 8
+[Sat Nov 21 14:31:07 2026] amdgpu 0000:c5:00.0: ring mes_kiq_3.1.0 uses VM inv eng 13 on hub 0
+[Sat Nov 21 14:31:07 2026] amdgpu 0000:c5:00.0: ring vpe uses VM inv eng 4 on hub 8
+[Sat Nov 21 14:31:07 2026] amdgpu 0000:c5:00.0: Runtime PM not available
+[Sat Nov 21 14:31:07 2026] amdgpu 0000:c5:00.0: [drm] Registered 4 planes with drm panic
+[Sat Nov 21 14:31:07 2026] [drm] Initialized amdgpu 3.64.0 for 0000:c5:00.0 on minor 1
+[Sat Nov 21 14:31:07 2026] fbcon: amdgpudrmfb (fb0) is primary device
+[Sat Nov 21 14:31:07 2026] fbcon: Deferring console take-over
+[Sat Nov 21 14:31:07 2026] amdgpu 0000:c5:00.0: [drm] fb0: amdgpudrmfb frame buffer device
+[Sat Nov 21 14:31:07 2026] [drm] pre_validate_dsc:1667 MST_DSC dsc precompute is not needed
+[Sat Nov 21 14:31:08 2026] Bluetooth: RFCOMM TTY layer initialized
+[Sat Nov 21 14:31:08 2026] Bluetooth: RFCOMM socket layer initialized
+[Sat Nov 21 14:31:08 2026] Bluetooth: RFCOMM ver 1.11
+[Sat Nov 21 14:31:09 2026] wlp194s0: authenticate with 10:74:c5:6e:7e:a2 (local address=ec:b5:0a:a1:2f:60)
+[Sat Nov 21 14:31:09 2026] wlp194s0: send auth to 10:74:c5:6e:7e:a2 (try 1/3)
+[Sat Nov 21 14:31:09 2026] wlp194s0: authenticated
+[Sat Nov 21 14:31:09 2026] wlp194s0: associate with 10:74:c5:6e:7e:a2 (try 1/3)
+[Sat Nov 21 14:31:10 2026] wlp194s0: RX AssocResp from 10:74:c5:6e:7e:a2 (capab=0x1431 status=0 aid=4)
+[Sat Nov 21 14:31:10 2026] wlp194s0: associated
+[Sat Nov 21 14:31:10 2026] wlp194s0: Limiting TX power to 30 (30 - 0) dBm as advertised by 10:74:c5:6e:7e:a2
+[Sat Nov 21 14:31:12 2026] systemd-journald[460]: /var/log/journal/09187668350749cab29c903d4ff547c2/user-1000.journal: Journal file uses a different sequence number ID, rotating.
+[Sat Nov 21 14:34:18 2026] kauditd_printk_skb: 117 callbacks suppressed
+[Sat Nov 21 14:34:18 2026] audit: type=1400 audit(1795289658.754:128): apparmor="AUDIT" operation="exec" class="file" info="conflicting profile attachments" profile="unconfined" name="/opt/brave.com/brave/brave" pid=4885 comm="brave-browser-s" requested_mask="x" fsuid=1000 ouid=0
+[Sat Nov 21 14:34:18 2026] audit: type=1400 audit(1795289658.968:129): apparmor="AUDIT" operation="exec" class="file" info="conflicting profile attachments" profile="unconfined" name="/opt/brave.com/brave/brave" pid=4895 comm="brave" requested_mask="x" fsuid=1000 ouid=0
+[Sat Nov 21 14:34:18 2026] audit: type=1400 audit(1795289658.970:130): apparmor="AUDIT" operation="exec" class="file" info="conflicting profile attachments" profile="unconfined" name="/opt/brave.com/brave/brave" pid=4896 comm="brave" requested_mask="x" fsuid=1000 ouid=0
+[Sat Nov 21 14:34:19 2026] warning: `ThreadPoolForeg' uses wireless extensions which will stop working for Wi-Fi 7 hardware; use nl80211
+[Sat Nov 21 14:34:19 2026] audit: type=1400 audit(1795289659.218:131): apparmor="AUDIT" operation="exec" class="file" info="conflicting profile attachments" profile="unconfined" name="/opt/brave.com/brave/brave" pid=4925 comm="ThreadPoolSingl" requested_mask="x" fsuid=1000 ouid=0
+[Sat Nov 21 14:34:21 2026] pcieport 0000:00:08.1: PME: Spurious native interrupt!
+[Sat Nov 21 14:34:22 2026] audit: type=1400 audit(1795289662.673:132): apparmor="AUDIT" operation="exec" class="file" info="conflicting profile attachments" profile="unconfined" name="/opt/brave.com/brave/brave" pid=5150 comm="ThreadPoolForeg" requested_mask="x" fsuid=1000 ouid=0
+[Sat Nov 21 14:36:29 2026] wlp194s0: disconnect from AP 10:74:c5:6e:7e:a2 for new auth to 10:74:c5:6e:7e:a3
+[Sat Nov 21 14:36:29 2026] wlp194s0: authenticate with 10:74:c5:6e:7e:a3 (local address=ec:b5:0a:a1:2f:60)
+[Sat Nov 21 14:36:29 2026] wlp194s0: send auth to 10:74:c5:6e:7e:a3 (try 1/3)
+[Sat Nov 21 14:36:29 2026] wlp194s0: authenticated
+[Sat Nov 21 14:36:29 2026] wlp194s0: associate with 10:74:c5:6e:7e:a3 (try 1/3)
+[Sat Nov 21 14:36:29 2026] wlp194s0: RX ReassocResp from 10:74:c5:6e:7e:a3 (capab=0x1511 status=0 aid=3)
+[Sat Nov 21 14:36:29 2026] wlp194s0: associated
+[Sat Nov 21 14:36:30 2026] wlp194s0: Limiting TX power to 30 (30 - 0) dBm as advertised by 10:74:c5:6e:7e:a3
+[Sat Nov 21 17:27:35 2026] hrtimer: interrupt took 19567 ns
+[Sat Nov 21 18:23:17 2026] audit: type=1400 audit(1795303397.470:133): apparmor="AUDIT" operation="exec" class="file" info="conflicting profile attachments" profile="unconfined" name="/opt/brave.com/brave/brave" pid=28904 comm="ThreadPoolForeg" requested_mask="x" fsuid=1000 ouid=0
+[Sat Nov 21 19:35:55 2026] perf: interrupt took too long (2506 > 2500), lowering kernel.perf_event_max_sample_rate to 79000
+[Sat Nov 21 23:38:01 2026] audit: type=1400 audit(1795322280.828:134): apparmor="AUDIT" operation="exec" class="file" info="conflicting profile attachments" profile="unconfined" name="/opt/brave.com/brave/brave" pid=49190 comm="ThreadPoolForeg" requested_mask="x" fsuid=1000 ouid=0
+[Sun Nov 22 00:00:06 2026] audit: type=1400 audit(1795323605.713:135): apparmor="DENIED" operation="capable" class="cap" profile="/usr/sbin/cupsd" pid=50716 comm="cupsd" capability=12  capname="net_admin"
+[Sun Nov 22 00:50:59 2026] perf: interrupt took too long (3137 > 3132), lowering kernel.perf_event_max_sample_rate to 63000
+[Sun Nov 22 02:59:45 2026] wlp194s0: deauthenticated from 10:74:c5:6e:7e:a3 (Reason: 6=CLASS2_FRAME_FROM_NONAUTH_STA)
+[Sun Nov 22 02:59:45 2026] wlp194s0: authenticate with 10:74:c5:6e:7e:a3 (local address=ec:b5:0a:a1:2f:60)
+[Sun Nov 22 02:59:45 2026] wlp194s0: send auth to 10:74:c5:6e:7e:a3 (try 1/3)
+[Sun Nov 22 02:59:45 2026] wlp194s0: authenticated
+[Sun Nov 22 02:59:45 2026] wlp194s0: associate with 10:74:c5:6e:7e:a3 (try 1/3)
+[Sun Nov 22 02:59:45 2026] wlp194s0: RX AssocResp from 10:74:c5:6e:7e:a3 (capab=0x1511 status=0 aid=2)
+[Sun Nov 22 02:59:45 2026] wlp194s0: associated
+[Sun Nov 22 02:59:45 2026] wlp194s0: Limiting TX power to 30 (30 - 0) dBm as advertised by 10:74:c5:6e:7e:a3
+[Sun Nov 22 18:29:31 2026] audit: type=1400 audit(1795390169.985:136): apparmor="AUDIT" operation="exec" class="file" info="conflicting profile attachments" profile="unconfined" name="/opt/brave.com/brave/brave" pid=120012 comm="ThreadPoolForeg" requested_mask="x" fsuid=1000 ouid=0
+[Sun Nov 22 18:30:53 2026] pcieport 0000:00:08.1: PME: Spurious native interrupt!
+[Sun Nov 22 18:57:13 2026] audit: type=1400 audit(1795391831.994:137): apparmor="AUDIT" operation="exec" class="file" info="conflicting profile attachments" profile="unconfined" name="/opt/brave.com/brave/brave" pid=130470 comm="ThreadPoolSingl" requested_mask="x" fsuid=1000 ouid=0
+[Sun Nov 22 18:57:13 2026] audit: type=1400 audit(1795391832.003:138): apparmor="AUDIT" operation="exec" class="file" info="conflicting profile attachments" profile="unconfined" name="/opt/brave.com/brave/brave" pid=130471 comm="ThreadPoolSingl" requested_mask="x" fsuid=1000 ouid=0
+[Sun Nov 22 21:13:55 2026] audit: type=1400 audit(1795400032.892:139): apparmor="AUDIT" operation="exec" class="file" info="conflicting profile attachments" profile="unconfined" name="/opt/brave.com/brave/brave" pid=188387 comm="ThreadPoolForeg" requested_mask="x" fsuid=1000 ouid=0
+[Sun Nov 22 21:15:46 2026] pcieport 0000:00:08.1: PME: Spurious native interrupt!
+[Sun Nov 22 22:59:23 2026] perf: interrupt took too long (3940 > 3921), lowering kernel.perf_event_max_sample_rate to 50000
+[Sun Nov 22 23:13:55 2026] audit: type=1400 audit(1795407232.965:140): apparmor="AUDIT" operation="exec" class="file" info="conflicting profile attachments" profile="unconfined" name="/opt/brave.com/brave/brave" pid=196674 comm="ThreadPoolForeg" requested_mask="x" fsuid=1000 ouid=0
+[Mon Nov 23 00:00:08 2026] audit: type=1400 audit(1795410005.704:141): apparmor="DENIED" operation="capable" class="cap" profile="/usr/sbin/cupsd" pid=199941 comm="cupsd" capability=12  capname="net_admin"
+[Mon Nov 23 04:45:36 2026] audit: type=1400 audit(1795427134.164:142): apparmor="AUDIT" operation="exec" class="file" info="conflicting profile attachments" profile="unconfined" name="/opt/brave.com/brave/brave" pid=219087 comm="ThreadPoolForeg" requested_mask="x" fsuid=1000 ouid=0
+[Mon Nov 23 04:48:52 2026] pcieport 0000:00:08.1: PME: Spurious native interrupt!
+[Mon Nov 23 05:06:44 2026] audit: type=1400 audit(1795428401.511:143): apparmor="AUDIT" operation="exec" class="file" info="conflicting profile attachments" profile="unconfined" name="/opt/brave.com/brave/brave" pid=230261 comm="brave-browser-s" requested_mask="x" fsuid=1000 ouid=0
+[Mon Nov 23 05:06:44 2026] audit: type=1400 audit(1795428401.537:144): apparmor="AUDIT" operation="exec" class="file" info="conflicting profile attachments" profile="unconfined" name="/opt/brave.com/brave/brave" pid=230271 comm="brave" requested_mask="x" fsuid=1000 ouid=0
+[Mon Nov 23 05:06:44 2026] audit: type=1400 audit(1795428401.539:145): apparmor="AUDIT" operation="exec" class="file" info="conflicting profile attachments" profile="unconfined" name="/opt/brave.com/brave/brave" pid=230272 comm="brave" requested_mask="x" fsuid=1000 ouid=0
+[Mon Nov 23 05:11:55 2026] usb 3-1: USB disconnect, device number 2
+[Mon Nov 23 05:12:33 2026] usb 3-1: new full-speed USB device number 4 using xhci_hcd
+[Mon Nov 23 05:12:33 2026] usb 3-1: New USB device found, idVendor=062a, idProduct=410a, bcdDevice= 1.01
+[Mon Nov 23 05:12:33 2026] usb 3-1: New USB device strings: Mfr=1, Product=2, SerialNumber=0
+[Mon Nov 23 05:12:33 2026] usb 3-1: Product: 2.4G Keyboard Mouse
+[Mon Nov 23 05:12:33 2026] usb 3-1: Manufacturer: MOSART Semi.
+[Mon Nov 23 05:12:33 2026] input: MOSART Semi. 2.4G Keyboard Mouse as /devices/pci0000:00/0000:00:08.3/0000:c7:00.0/usb3/3-1/3-1:1.0/0003:062A:410A.0003/input/input13
+[Mon Nov 23 05:12:33 2026] hid-generic 0003:062A:410A.0003: input,hidraw0: USB HID v1.10 Keyboard [MOSART Semi. 2.4G Keyboard Mouse] on usb-0000:c7:00.0-1/input0
+[Mon Nov 23 05:12:33 2026] input: MOSART Semi. 2.4G Keyboard Mouse as /devices/pci0000:00/0000:00:08.3/0000:c7:00.0/usb3/3-1/3-1:1.1/0003:062A:410A.0004/input/input14
+[Mon Nov 23 05:12:33 2026] input: MOSART Semi. 2.4G Keyboard Mouse Consumer Control as /devices/pci0000:00/0000:00:08.3/0000:c7:00.0/usb3/3-1/3-1:1.1/0003:062A:410A.0004/input/input15
+[Mon Nov 23 05:12:33 2026] input: MOSART Semi. 2.4G Keyboard Mouse System Control as /devices/pci0000:00/0000:00:08.3/0000:c7:00.0/usb3/3-1/3-1:1.1/0003:062A:410A.0004/input/input16
+[Mon Nov 23 05:12:33 2026] input: MOSART Semi. 2.4G Keyboard Mouse as /devices/pci0000:00/0000:00:08.3/0000:c7:00.0/usb3/3-1/3-1:1.1/0003:062A:410A.0004/input/input17
+[Mon Nov 23 05:12:33 2026] hid-generic 0003:062A:410A.0004: input,hiddev0,hidraw1: USB HID v1.10 Mouse [MOSART Semi. 2.4G Keyboard Mouse] on usb-0000:c7:00.0-1/input1
+[Mon Nov 23 08:28:09 2026] pcieport 0000:00:08.1: PME: Spurious native interrupt!
+[Mon Nov 23 17:12:45 2026] audit: type=1400 audit(1795471961.443:146): apparmor="AUDIT" operation="exec" class="file" info="conflicting profile attachments" profile="unconfined" name="/opt/brave.com/brave/brave" pid=308420 comm="ThreadPoolForeg" requested_mask="x" fsuid=1000 ouid=0
+[Mon Nov 23 18:32:46 2026] perf: interrupt took too long (4976 > 4925), lowering kernel.perf_event_max_sample_rate to 40000
+[Mon Nov 23 19:12:45 2026] audit: type=1400 audit(1795479161.710:147): apparmor="AUDIT" operation="exec" class="file" info="conflicting profile attachments" profile="unconfined" name="/opt/brave.com/brave/brave" pid=327971 comm="ThreadPoolForeg" requested_mask="x" fsuid=1000 ouid=0
+[Mon Nov 23 19:52:53 2026] perf: interrupt took too long (6366 > 6220), lowering kernel.perf_event_max_sample_rate to 31000
+[Mon Nov 23 21:32:45 2026] audit: type=1400 audit(1795487561.502:148): apparmor="AUDIT" operation="exec" class="file" info="conflicting profile attachments" profile="unconfined" name="/opt/brave.com/brave/brave" pid=344533 comm="ThreadPoolForeg" requested_mask="x" fsuid=1000 ouid=0
+[Tue Nov 24 00:00:09 2026] audit: type=1400 audit(1795496405.742:149): apparmor="DENIED" operation="capable" class="cap" profile="/usr/sbin/cupsd" pid=373148 comm="cupsd" capability=12  capname="net_admin"
+[Tue Nov 24 01:45:18 2026] pcieport 0000:00:08.1: PME: Spurious native interrupt!
+[Tue Nov 24 04:35:07 2026] audit: type=1400 audit(1795512902.945:150): apparmor="AUDIT" operation="exec" class="file" info="conflicting profile attachments" profile="unconfined" name="/opt/brave.com/brave/brave" pid=390342 comm="ThreadPoolForeg" requested_mask="x" fsuid=1000 ouid=0
+[Tue Nov 24 05:21:55 2026] pcieport 0000:00:08.1: PME: Spurious native interrupt!
+[Tue Nov 24 07:34:25 2026] pcieport 0000:00:08.1: PME: Spurious native interrupt!
+[Tue Nov 24 18:42:13 2026] audit: type=1400 audit(1795563727.807:151): apparmor="AUDIT" operation="exec" class="file" info="conflicting profile attachments" profile="unconfined" name="/opt/brave.com/brave/brave" pid=451001 comm="ThreadPoolForeg" requested_mask="x" fsuid=1000 ouid=0
+[Tue Nov 24 18:42:15 2026] pcieport 0000:00:08.1: PME: Spurious native interrupt!
+[Tue Nov 24 18:47:21 2026] workqueue: kfd_process_wq_release [amdgpu] hogged CPU for >13333us 4 times, consider switching to WQ_UNBOUND
+[Tue Nov 24 18:56:10 2026] check_weights[454479]: segfault at 0 ip 0000000000000000 sp 00007fff100e5368 error 14 likely on CPU 3 (core 3, socket 0)
+[Tue Nov 24 18:56:10 2026] Code: Unable to access opcode bytes at 0xffffffffffffffd6.
+[Tue Nov 24 18:59:48 2026] check_weights[454779]: segfault at 0 ip 0000000000000000 sp 00007fffde2ad4d8 error 14 likely on CPU 2 (core 2, socket 0)
+[Tue Nov 24 18:59:48 2026] Code: Unable to access opcode bytes at 0xffffffffffffffd6.
+[Tue Nov 24 19:03:12 2026] check_weights[455089]: segfault at 0 ip 0000000000000000 sp 00007ffc105c0298 error 14 likely on CPU 15 (core 3, socket 0)
+[Tue Nov 24 19:03:12 2026] Code: Unable to access opcode bytes at 0xffffffffffffffd6.
+[Tue Nov 24 19:06:00 2026] workqueue: kfd_process_wq_release [amdgpu] hogged CPU for >13333us 5 times, consider switching to WQ_UNBOUND
+[Tue Nov 24 20:42:13 2026] audit: type=1400 audit(1795570928.098:152): apparmor="AUDIT" operation="exec" class="file" info="conflicting profile attachments" profile="unconfined" name="/opt/brave.com/brave/brave" pid=472730 comm="ThreadPoolForeg" requested_mask="x" fsuid=1000 ouid=0
+[Tue Nov 24 20:48:17 2026] amdgpu 0000:c5:00.0: [gfxhub] page fault (src_id:0 ring:24 vmid:9 pasid:389)
+[Tue Nov 24 20:48:17 2026] amdgpu 0000:c5:00.0:  Process strata pid 474350 thread strata pid 474350
+[Tue Nov 24 20:48:17 2026] amdgpu 0000:c5:00.0:   in page starting at address 0x000070965ab2e000 from client 10
+[Tue Nov 24 20:48:17 2026] amdgpu 0000:c5:00.0: GCVM_L2_PROTECTION_FAULT_STATUS:0x00901031
+[Tue Nov 24 20:48:17 2026] amdgpu 0000:c5:00.0: 	 Faulty UTCL2 client ID: TCP (0x8)
+[Tue Nov 24 20:48:17 2026] amdgpu 0000:c5:00.0: 	 MORE_FAULTS: 0x1
+[Tue Nov 24 20:48:17 2026] amdgpu 0000:c5:00.0: 	 WALKER_ERROR: 0x0
+[Tue Nov 24 20:48:17 2026] amdgpu 0000:c5:00.0: 	 PERMISSION_FAULTS: 0x3
+[Tue Nov 24 20:48:17 2026] amdgpu 0000:c5:00.0: 	 MAPPING_ERROR: 0x0
+[Tue Nov 24 20:48:17 2026] amdgpu 0000:c5:00.0: 	 RW: 0x0
+[Tue Nov 24 20:48:17 2026] amdgpu 0000:c5:00.0: [gfxhub] page fault (src_id:0 ring:24 vmid:9 pasid:389)
+[Tue Nov 24 20:48:17 2026] amdgpu 0000:c5:00.0:  Process strata pid 474350 thread strata pid 474350
+[Tue Nov 24 20:48:17 2026] amdgpu 0000:c5:00.0:   in page starting at address 0x000070965ab2d000 from client 10
+[Tue Nov 24 20:48:17 2026] amdgpu 0000:c5:00.0: [gfxhub] page fault (src_id:0 ring:24 vmid:9 pasid:389)
+[Tue Nov 24 20:48:17 2026] amdgpu 0000:c5:00.0:  Process strata pid 474350 thread strata pid 474350
+[Tue Nov 24 20:48:17 2026] amdgpu 0000:c5:00.0:   in page starting at address 0x000070965ab2a000 from client 10
+[Tue Nov 24 20:48:17 2026] amdgpu 0000:c5:00.0: [gfxhub] page fault (src_id:0 ring:24 vmid:9 pasid:389)
+[Tue Nov 24 20:48:17 2026] amdgpu 0000:c5:00.0:  Process strata pid 474350 thread strata pid 474350
+[Tue Nov 24 20:48:17 2026] amdgpu 0000:c5:00.0:   in page starting at address 0x000070965ab27000 from client 10
+[Tue Nov 24 20:48:17 2026] amdgpu 0000:c5:00.0: [gfxhub] page fault (src_id:0 ring:24 vmid:9 pasid:389)
+[Tue Nov 24 20:48:17 2026] amdgpu 0000:c5:00.0:  Process strata pid 474350 thread strata pid 474350
+[Tue Nov 24 20:48:17 2026] amdgpu 0000:c5:00.0:   in page starting at address 0x000070965ab24000 from client 10
+[Tue Nov 24 20:48:17 2026] amdgpu 0000:c5:00.0: [gfxhub] page fault (src_id:0 ring:24 vmid:9 pasid:389)
+[Tue Nov 24 20:48:17 2026] amdgpu 0000:c5:00.0:  Process strata pid 474350 thread strata pid 474350
+[Tue Nov 24 20:48:17 2026] amdgpu 0000:c5:00.0:   in page starting at address 0x000070965ab28000 from client 10
+[Tue Nov 24 20:48:17 2026] amdgpu 0000:c5:00.0: [gfxhub] page fault (src_id:0 ring:24 vmid:9 pasid:389)
+[Tue Nov 24 20:48:17 2026] amdgpu 0000:c5:00.0:  Process strata pid 474350 thread strata pid 474350
+[Tue Nov 24 20:48:17 2026] amdgpu 0000:c5:00.0:   in page starting at address 0x000070965ab29000 from client 10
+[Tue Nov 24 20:48:17 2026] amdgpu 0000:c5:00.0: [gfxhub] page fault (src_id:0 ring:24 vmid:9 pasid:389)
+[Tue Nov 24 20:48:17 2026] amdgpu 0000:c5:00.0:  Process strata pid 474350 thread strata pid 474350
+[Tue Nov 24 20:48:17 2026] amdgpu 0000:c5:00.0:   in page starting at address 0x000070965ab4e000 from client 10
+[Tue Nov 24 20:48:17 2026] amdgpu 0000:c5:00.0: [gfxhub] page fault (src_id:0 ring:24 vmid:9 pasid:389)
+[Tue Nov 24 20:48:17 2026] amdgpu 0000:c5:00.0:  Process strata pid 474350 thread strata pid 474350
+[Tue Nov 24 20:48:17 2026] amdgpu 0000:c5:00.0:   in page starting at address 0x000070965ab38000 from client 10
+[Tue Nov 24 20:48:17 2026] amdgpu 0000:c5:00.0: [gfxhub] page fault (src_id:0 ring:24 vmid:9 pasid:389)
+[Tue Nov 24 20:48:17 2026] amdgpu 0000:c5:00.0:  Process strata pid 474350 thread strata pid 474350
+[Tue Nov 24 20:48:17 2026] amdgpu 0000:c5:00.0:   in page starting at address 0x000070965ab31000 from client 10
+[Tue Nov 24 20:54:31 2026] workqueue: kfd_process_wq_release [amdgpu] hogged CPU for >13333us 7 times, consider switching to WQ_UNBOUND
+[Wed Nov 25 00:00:11 2026] kauditd_printk_skb: 190 callbacks suppressed
+[Wed Nov 25 00:00:11 2026] audit: type=1400 audit(1795582805.744:153): apparmor="DENIED" operation="capable" class="cap" profile="/usr/sbin/cupsd" pid=487357 comm="cupsd" capability=12  capname="net_admin"
+[Wed Nov 25 04:54:48 2026] audit: type=1400 audit(1795600482.063:154): apparmor="AUDIT" operation="exec" class="file" info="conflicting profile attachments" profile="unconfined" name="/opt/brave.com/brave/brave" pid=506770 comm="ThreadPoolForeg" requested_mask="x" fsuid=1000 ouid=0
+[Wed Nov 25 04:56:14 2026] pcieport 0000:00:08.1: PME: Spurious native interrupt!
+[Wed Nov 25 16:57:14 2026] audit: type=1400 audit(1795643827.102:155): apparmor="AUDIT" operation="exec" class="file" info="conflicting profile attachments" profile="unconfined" name="/opt/brave.com/brave/brave" pid=555148 comm="ThreadPoolForeg" requested_mask="x" fsuid=1000 ouid=0
+[Wed Nov 25 16:59:43 2026] pcieport 0000:00:08.1: PME: Spurious native interrupt!
+[Wed Nov 25 19:01:33 2026] audit: type=1400 audit(1795651285.838:156): apparmor="AUDIT" operation="exec" class="file" info="conflicting profile attachments" profile="unconfined" name="/opt/brave.com/brave/brave" pid=566151 comm="ThreadPoolForeg" requested_mask="x" fsuid=1000 ouid=0
+[Wed Nov 25 19:03:08 2026] pcieport 0000:00:08.1: PME: Spurious native interrupt!
+[Wed Nov 25 19:07:18 2026] workqueue: kfd_process_wq_release [amdgpu] hogged CPU for >13333us 11 times, consider switching to WQ_UNBOUND
+[Wed Nov 25 19:36:17 2026] pcieport 0000:00:08.1: PME: Spurious native interrupt!
+[Wed Nov 25 21:09:51 2026] audit: type=1400 audit(1795658983.581:157): apparmor="AUDIT" operation="exec" class="file" info="conflicting profile attachments" profile="unconfined" name="/opt/brave.com/brave/brave" pid=579761 comm="ThreadPoolForeg" requested_mask="x" fsuid=1000 ouid=0
+[Wed Nov 25 21:13:34 2026] pcieport 0000:00:08.1: PME: Spurious native interrupt!
+[Wed Nov 25 22:22:54 2026] workqueue: kfd_process_wq_release [amdgpu] hogged CPU for >13333us 19 times, consider switching to WQ_UNBOUND
+[Thu Nov 26 00:00:13 2026] audit: type=1400 audit(1795669205.723:158): apparmor="DENIED" operation="capable" class="cap" profile="/usr/sbin/cupsd" pid=591557 comm="cupsd" capability=12  capname="net_admin"
+[Thu Nov 26 00:53:22 2026] pcieport 0000:00:08.1: PME: Spurious native interrupt!
+[Thu Nov 26 07:33:29 2026] audit: type=1400 audit(1795696401.281:159): apparmor="AUDIT" operation="exec" class="file" info="conflicting profile attachments" profile="unconfined" name="/opt/brave.com/brave/brave" pid=620817 comm="ThreadPoolForeg" requested_mask="x" fsuid=1000 ouid=0
+[Thu Nov 26 07:35:17 2026] pcieport 0000:00:08.1: PME: Spurious native interrupt!
+[Thu Nov 26 08:44:00 2026] workqueue: kfd_process_wq_release [amdgpu] hogged CPU for >13333us 35 times, consider switching to WQ_UNBOUND
+[Thu Nov 26 09:46:45 2026] audit: type=1400 audit(1795704396.563:160): apparmor="AUDIT" operation="exec" class="file" info="conflicting profile attachments" profile="unconfined" name="/opt/brave.com/brave/brave" pid=641832 comm="ThreadPoolForeg" requested_mask="x" fsuid=1000 ouid=0
+[Thu Nov 26 09:50:55 2026] pcieport 0000:00:08.1: PME: Spurious native interrupt!
+[Thu Nov 26 11:42:01 2026] pcieport 0000:00:08.1: PME: Spurious native interrupt!
+[Thu Nov 26 11:46:45 2026] audit: type=1400 audit(1795711596.686:161): apparmor="AUDIT" operation="exec" class="file" info="conflicting profile attachments" profile="unconfined" name="/opt/brave.com/brave/brave" pid=650449 comm="ThreadPoolForeg" requested_mask="x" fsuid=1000 ouid=0
+[Thu Nov 26 14:42:33 2026] audit: type=1400 audit(1795722144.581:162): apparmor="AUDIT" operation="exec" class="file" info="conflicting profile attachments" profile="unconfined" name="/opt/brave.com/brave/brave" pid=662308 comm="ThreadPoolForeg" requested_mask="x" fsuid=1000 ouid=0
+[Fri Nov 27 00:00:12 2026] audit: type=1400 audit(1795755602.534:163): apparmor="DENIED" operation="capable" class="cap" profile="/usr/sbin/cupsd" pid=708312 comm="cupsd" capability=12  capname="net_admin"
+[Fri Nov 27 01:24:52 2026] pcieport 0000:00:08.1: PME: Spurious native interrupt!
+[Fri Nov 27 16:29:59 2026] audit: type=1400 audit(1795814988.803:164): apparmor="AUDIT" operation="exec" class="file" info="conflicting profile attachments" profile="unconfined" name="/opt/brave.com/brave/brave" pid=770640 comm="ThreadPoolForeg" requested_mask="x" fsuid=1000 ouid=0
+[Fri Nov 27 16:31:38 2026] pcieport 0000:00:08.1: PME: Spurious native interrupt!
+[Fri Nov 27 18:17:02 2026] usb 3-2: new high-speed USB device number 5 using xhci_hcd
+[Fri Nov 27 18:17:02 2026] usb 3-2: New USB device found, idVendor=0781, idProduct=5575, bcdDevice= 1.00
+[Fri Nov 27 18:17:02 2026] usb 3-2: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+[Fri Nov 27 18:17:02 2026] usb 3-2: Product: Cruzer Glide
+[Fri Nov 27 18:17:02 2026] usb 3-2: Manufacturer: SanDisk
+[Fri Nov 27 18:17:02 2026] usb 3-2: SerialNumber: 04018122111120100504
+[Fri Nov 27 18:17:02 2026] usb-storage 3-2:1.0: USB Mass Storage device detected
+[Fri Nov 27 18:17:02 2026] scsi host0: usb-storage 3-2:1.0
+[Fri Nov 27 18:17:02 2026] usbcore: registered new interface driver usb-storage
+[Fri Nov 27 18:17:02 2026] usbcore: registered new interface driver uas
+[Fri Nov 27 18:17:03 2026] scsi 0:0:0:0: Direct-Access     SanDisk  Cruzer Glide     1.00 PQ: 0 ANSI: 6
+[Fri Nov 27 18:17:03 2026] sd 0:0:0:0: Attached scsi generic sg0 type 0
+[Fri Nov 27 18:17:03 2026] sd 0:0:0:0: [sda] 60088320 512-byte logical blocks: (30.8 GB/28.7 GiB)
+[Fri Nov 27 18:17:03 2026] sd 0:0:0:0: [sda] Write Protect is off
+[Fri Nov 27 18:17:03 2026] sd 0:0:0:0: [sda] Mode Sense: 43 00 00 00
+[Fri Nov 27 18:17:03 2026] sd 0:0:0:0: [sda] Write cache: disabled, read cache: enabled, doesn't support DPO or FUA
+[Fri Nov 27 18:17:03 2026]  sda: sda1
+[Fri Nov 27 18:17:03 2026] sd 0:0:0:0: [sda] Attached SCSI removable disk
+[Fri Nov 27 18:30:00 2026] audit: type=1400 audit(1795822189.401:165): apparmor="AUDIT" operation="exec" class="file" info="conflicting profile attachments" profile="unconfined" name="/opt/brave.com/brave/brave" pid=785427 comm="ThreadPoolForeg" requested_mask="x" fsuid=1000 ouid=0
+[Fri Nov 27 19:54:40 2026] workqueue: kfd_process_wq_release [amdgpu] hogged CPU for >13333us 67 times, consider switching to WQ_UNBOUND
+[Fri Nov 27 20:43:53 2026] audit: type=1400 audit(1795830222.687:166): apparmor="AUDIT" operation="exec" class="file" info="conflicting profile attachments" profile="unconfined" name="/opt/brave.com/brave/brave" pid=802747 comm="ThreadPoolForeg" requested_mask="x" fsuid=1000 ouid=0
+[Fri Nov 27 21:55:22 2026] pcieport 0000:00:08.1: PME: Spurious native interrupt!
+[Fri Nov 27 22:43:54 2026] audit: type=1400 audit(1795837422.810:167): apparmor="AUDIT" operation="exec" class="file" info="conflicting profile attachments" profile="unconfined" name="/opt/brave.com/brave/brave" pid=811127 comm="ThreadPoolForeg" requested_mask="x" fsuid=1000 ouid=0
+[Sat Nov 28 00:00:14 2026] audit: type=1400 audit(1795842003.145:168): apparmor="DENIED" operation="capable" class="cap" profile="/usr/sbin/cupsd" pid=815643 comm="cupsd" capability=12  capname="net_admin"
+[Sat Nov 28 07:49:52 2026] audit: type=1400 audit(1795870180.977:169): apparmor="AUDIT" operation="exec" class="file" info="conflicting profile attachments" profile="unconfined" name="/opt/brave.com/brave/brave" pid=845487 comm="ThreadPoolForeg" requested_mask="x" fsuid=1000 ouid=0
+[Sat Nov 28 11:10:02 2026] audit: type=1400 audit(1795882190.670:170): apparmor="AUDIT" operation="exec" class="file" info="conflicting profile attachments" profile="unconfined" name="/opt/brave.com/brave/brave" pid=860523 comm="ThreadPoolForeg" requested_mask="x" fsuid=1000 ouid=0
+[Sat Nov 28 11:22:02 2026] pcieport 0000:00:08.1: PME: Spurious native interrupt!
+[Sun Nov 29 00:00:17 2026] audit: type=1400 audit(1795928404.094:171): apparmor="DENIED" operation="capable" class="cap" profile="/usr/sbin/cupsd" pid=911180 comm="cupsd" capability=12  capname="net_admin"
+[Sun Nov 29 13:11:50 2026] audit: type=1400 audit(1795975896.565:172): apparmor="AUDIT" operation="exec" class="file" info="conflicting profile attachments" profile="unconfined" name="/opt/brave.com/brave/brave" pid=962296 comm="ThreadPoolForeg" requested_mask="x" fsuid=1000 ouid=0
+[Sun Nov 29 13:13:14 2026] pcieport 0000:00:08.1: PME: Spurious native interrupt!
+[Sun Nov 29 15:45:36 2026] audit: type=1400 audit(1795985122.346:173): apparmor="AUDIT" operation="exec" class="file" info="conflicting profile attachments" profile="unconfined" name="/opt/brave.com/brave/brave" pid=975131 comm="ThreadPoolForeg" requested_mask="x" fsuid=1000 ouid=0
+[Sun Nov 29 16:57:59 2026] usb 3-2: USB disconnect, device number 5
+[Sun Nov 29 16:57:59 2026] FAT-fs (sda1): unable to read boot sector to mark fs as dirty
+[Sun Nov 29 17:04:45 2026] usb 3-2: new high-speed USB device number 6 using xhci_hcd
+[Sun Nov 29 17:04:45 2026] usb 3-2: New USB device found, idVendor=0781, idProduct=5575, bcdDevice= 1.00
+[Sun Nov 29 17:04:45 2026] usb 3-2: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+[Sun Nov 29 17:04:45 2026] usb 3-2: Product: Cruzer Glide
+[Sun Nov 29 17:04:45 2026] usb 3-2: Manufacturer: SanDisk
+[Sun Nov 29 17:04:45 2026] usb 3-2: SerialNumber: 04018122111120100504
+[Sun Nov 29 17:04:45 2026] usb-storage 3-2:1.0: USB Mass Storage device detected
+[Sun Nov 29 17:04:45 2026] scsi host0: usb-storage 3-2:1.0
+[Sun Nov 29 17:04:46 2026] scsi 0:0:0:0: Direct-Access     SanDisk  Cruzer Glide     1.00 PQ: 0 ANSI: 6
+[Sun Nov 29 17:04:46 2026] sd 0:0:0:0: Attached scsi generic sg0 type 0
+[Sun Nov 29 17:04:46 2026] sd 0:0:0:0: [sda] 60088320 512-byte logical blocks: (30.8 GB/28.7 GiB)
+[Sun Nov 29 17:04:46 2026] sd 0:0:0:0: [sda] Write Protect is off
+[Sun Nov 29 17:04:46 2026] sd 0:0:0:0: [sda] Mode Sense: 43 00 00 00
+[Sun Nov 29 17:04:46 2026] sd 0:0:0:0: [sda] Write cache: disabled, read cache: enabled, doesn't support DPO or FUA
+[Sun Nov 29 17:04:46 2026]  sda: sda1
+[Sun Nov 29 17:04:46 2026] sd 0:0:0:0: [sda] Attached SCSI removable disk
+[Sun Nov 29 17:14:36 2026] FAT-fs (sda1): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+[Sun Nov 29 17:18:55 2026] usb 3-2: USB disconnect, device number 6
+[Sun Nov 29 17:19:37 2026] workqueue: mmput_async_fn hogged CPU for >13333us 4 times, consider switching to WQ_UNBOUND
+[Sun Nov 29 17:23:29 2026] workqueue: mmput_async_fn hogged CPU for >13333us 5 times, consider switching to WQ_UNBOUND
+[Sun Nov 29 17:45:37 2026] audit: type=1400 audit(1795992322.500:174): apparmor="AUDIT" operation="exec" class="file" info="conflicting profile attachments" profile="unconfined" name="/opt/brave.com/brave/brave" pid=1000227 comm="ThreadPoolForeg" requested_mask="x" fsuid=1000 ouid=0
+[Sun Nov 29 19:45:37 2026] audit: type=1400 audit(1795999522.627:175): apparmor="AUDIT" operation="exec" class="file" info="conflicting profile attachments" profile="unconfined" name="/opt/brave.com/brave/brave" pid=1021281 comm="ThreadPoolForeg" requested_mask="x" fsuid=1000 ouid=0

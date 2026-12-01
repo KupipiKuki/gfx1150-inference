@@ -1,0 +1,176 @@
+# commands.log — HO-STRATA-017 (rev 2: DeepSeek baseline + GTT/dmesg envelope + HO-007 regression)
+
+All engine commands run from `/home/kupipi/Documents/git/strata` with
+`LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib` via the committed wrapper
+`scripts/walltime_run.py` (cwd is set inside the wrapper). Bundle commands run
+from `/home/kupipi/Documents/git/gfx1150-inference`. Captures write to
+`/tmp/opencode/HO-STRATA-017/`, then are copied into the bundle (DEC-041 §2).
+Non-zero-exit commands joined with `;`, never `&&`. Measurement only: no Strata
+source, prompt, greedy rule, pack, or build was touched; `build-hip/` never
+rebuilt.
+
+```bash
+# ---------------------------------------------------------------- environment
+uname -r                 # 7.0.0-42-generic
+python3 --version        # Python 3.14.10
+/usr/bin/time --version | head -1   # time (GNU Time) UNKNOWN (distro build)
+/usr/bin/amd-smi version            # AMDSMI Tool 27.1.0+7da43026 | AMDSMI 27.1.0 | ROCm 10.1.0
+free -h                  # Mem 91Gi total, 53Gi buff/cache, Swap 0B
+lscpu | grep -E "^Model name|^CPU\(s\):"   # AMD Ryzen AI 9 HX 370 w/ Radeon 890M, 24 CPUs
+# host: gfx1150 / Radeon 890M iGPU / Ryzen AI 9 HX 370 / ROCm 10.1 (/opt/rocm/core-10.1)
+
+# ---------------------------------------------------------------- paths (handoff §3)
+PACK=/home/kupipi/.cache/huggingface/hub/models--Lucy-in-the-Sky--deepseek-moe-16b-base-Q4_K_M-GGUF/snapshots/1f2b397cdb560ffb519aa8371d2f9eebae50d34d/deepseek-moe-16b-base-q4_k_m.gguf
+QWEN=/home/kupipi/Documents/models/gguf/qwen3.6-35b-a3b/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf
+OUT=/tmp/opencode/HO-STRATA-017          # captures; bundle at workflow/evidence/HO-STRATA-017/
+
+# ---------------------------------------------------------------- AC-1 pins
+cd /home/kupipi/Documents/git/strata
+git rev-parse HEAD           # 3c2f89555ad5723e4ecfa8e1995fc8921d93b556 (strata-016-deepseek-s5)
+git status --porcelain       # empty (read-only tree; also re-checked after every phase)
+sha256sum build-deepseek/strata build-hip/strata
+# 8b84f55a8332be1340decb94f85fcc49ad6f483ceb9e1889b8d6826b986ae432  build-deepseek/strata
+# d58ee2398596d1a100c15d5b9459e24bd86854cb5e5fb7ce88dbc6c7ed9f5858  build-hip/strata
+sha256sum /home/kupipi/.cache/huggingface/hub/models--Lucy-in-the-Sky--deepseek-moe-16b-base-Q4_K_M-GGUF/snapshots/1f2b397cdb560ffb519aa8371d2f9eebae50d34d/deepseek-moe-16b-base-q4_k_m.gguf
+# f00ecd83d2fc4f28d1d5531c9583ed9c07452263c84590167bbe014f65c330f5  (pack, matches §3)
+# -> artifacts/ac1-pins.txt (this block as run, raw)
+
+# ---------------------------------------------------------------- AC-4 generators (run before the prompt arm)
+python3 workflow/evidence/HO-STRATA-017/scripts/gen_prompt.py workflow/evidence/HO-STRATA-017/prompts
+# 512   512   184bd6ed5d5c3726d4ba13245d7da2397d7b073e9e512e6f1d9d4436a742a41b  prompts/prompt_512.tokens
+# 2048  2048  bf7353bc2219c40e875887bf50520b1d2d786e2eb7c977ed7e4292a20df176a0  prompts/prompt_2048.tokens
+# 4095  4095  a1ef44c3b2cf87e1094c9c8b20d53ec31ff68247b806f7f714798576b678063d  prompts/prompt_4095.tokens
+# pattern: token[i] = P1[i % 5], P1 = 549,6077,280,7239,317 (committed generator)
+
+# ---------------------------------------------------------------- wrapper fix (recorded, not hidden)
+# The first warm-up attempt (label warm64, 2026-11-30T00:09Z, transcript+time file kept
+# in the /tmp capture of that commit's tree) parsed empty vmhwm/vmsize columns:
+# the pre-fix regex expected "(kib)" but GNU time prints "Maximum resident set size
+# (kbytes)" and no Virtual-memory line. Fixed in scripts/walltime_run.py in the
+# acceptance-following fix commit (see `git log --oneline --
+# workflow/evidence/HO-STRATA-017/scripts/walltime_run.py`), runs.tsv was reset,
+# and the warm-up was re-run as warm64 with the committed parser. The
+# Elapsed/wall values of the discarded attempt agreed with the re-run; no timed run
+# used the buggy parse.
+
+# ---------------------------------------------------------------- AC-2 + AC-3 (one sequence; the B runs
+# serve both: 64-token determinism pairs + the differential's run B)
+# Every run: wrapper python3 workflow/evidence/HO-STRATA-017/scripts/walltime_run.py
+#           LABEL 5 MAX_NEW p1 /tmp/opencode/HO-STRATA-017/runs
+# Engine line (wrapper): /usr/bin/time -v -o LABEL.time.txt build-deepseek/strata
+#   --native $PACK --tokens 549,6077,280,7239,317 --max-new MAX_NEW --max-context 4096
+# cwd /home/kupipi/Documents/git/strata, LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib
+for spec in "warm64 5 64 p1" "A1 5 1 p1" "B1 5 64 p1" "A2 5 1 p1" "B2 5 64 p1" "A3 5 1 p1" "B3 5 64 p1"; do
+  set -- $spec
+  python3 workflow/evidence/HO-STRATA-017/scripts/walltime_run.py "$@" /tmp/opencode/HO-STRATA-017/runs
+done   # exit 0 each; warm64 discarded (handoff §1.1); pairs A1/B1 A2/B2 A3/B3 measured
+# -> artifacts/runs.tsv, artifacts/runs/*.transcript.txt, artifacts/runs/*.time.txt,
+#    /tmp capture phase2.log kept verbatim
+grep '^gen:' runs/B1.transcript.txt | sed 's/^gen: //' > B1.tokens.txt   # × B2, B3
+cmp B1.tokens.txt B2.tokens.txt ; echo "cmp B1 B2 exit $?"
+cmp B1.tokens.txt B3.tokens.txt ; echo "cmp B1 B3 exit $?"
+# first 16 vs S5 P1 reference:
+awk '{print $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16}' B1.tokens.txt
+# -> artifacts/ac2-determinism.txt (cmp outputs verbatim + first-16 check)
+python3 workflow/evidence/HO-STRATA-017/scripts/analyze.py /tmp/opencode/HO-STRATA-017/runs/runs.tsv
+# -> artifacts/ac3-decode.txt (three pair differentials + median, raw cited)
+
+# ---------------------------------------------------------------- AC-4 prompt differential (time-boxed,
+# architect commit f101a98: 512 and 2048, ONE run each; 4095 NOT measured)
+# Same wrapper; token files passed as one long --tokens argv (rev-2 decision 3:
+# the ds path has no --tokens-file). All --max-new 1, --max-context 4096; the
+# largest RUN is 2048 + 1; 4096 + 1 is NEVER run (§6 guard, carried finding 2).
+# History (all kept, nothing hidden):
+#  - first launch: /tmp path typo -> nine wrapper exits 1 BEFORE the engine ran;
+#    verbatim kept as artifacts/ac4-failed-first-launch.log.
+#  - second launch (rev-2 3x3 sweep, phase4-r2): SIGTERM-killed at turn end
+#    2026-11-30T00:19Z mid-p512r1 (wrapper row exit=-15; engine transcript cut
+#    after the spot-check). Partial data DISCARDED per owner directive: the TSV
+#    row was removed; the kill's files kept for provenance as
+#    runs/p512r1-killed.{transcript,time}.txt; log artifacts/phase4-r2-killed.log.
+#  - time-box reason (f101a98): AC-3 decode = 0.88 tok/s (~1.1 s/position) ->
+#    the 4095 arm would cost ~75 min/run (~6 h total). AC-4 reduced to
+#    512/2048, one run each (~48 min). Measurement-scope reduction, not a
+#    relaxed gate.
+# Third launch (this): detached driver (setsid nohup) so a shell-timeout or
+# turn boundary cannot kill the runs; serial 512 -> 2048.
+cd /home/kupipi/Documents/git/gfx1150-inference
+setsid nohup bash -c 'for spec in "p512r1 512" "p2048r1 2048"; do set -- $spec; echo "RUN $1 @ $(date -u +%FT%TZ)"; python3 workflow/evidence/HO-STRATA-017/scripts/walltime_run.py "$1" "$2" 1 workflow/evidence/HO-STRATA-017/prompts/prompt_$2.tokens /tmp/opencode/HO-STRATA-017/runs; echo "exit=$?"; done; echo "PHASE-AC4-R3 DONE @ $(date -u +%FT%TZ)"' > /tmp/opencode/HO-STRATA-017/phase4-r3.log 2>&1 < /dev/null &
+# driver started 2026-11-30T00:20:42Z; rows appended to runs.tsv (exit 0 each):
+#   p512r1   512  1  0  wall=428.671s  (GNU Elapsed 428.660; VmHWM 10862216 kB)
+#   p2048r1  2048 1  0  wall=5609.398s (GNU Elapsed 5609.000; VmHWM 10862448 kB)
+# Driver DONE 02:01:21Z (artifacts/phase4-r3.log). Observed 93.5 min for the
+# p2048 arm vs the f101a98 estimate ~38 min — per-position cost grows
+# SUPERLINEARLY with context (avg 0.84 s/pos at 512, 2.74 s/pos at 2048,
+# ~1.04-1.14 s/pos in the 6->69 differential window). Recorded; no 4095 run
+# was attempted under the time-box.
+python3 workflow/evidence/HO-STRATA-017/scripts/analyze.py /tmp/opencode/HO-STRATA-017/runs/runs.tsv > /tmp/opencode/HO-STRATA-017/ac4-prompt.txt 2>&1
+# slope 512->2048 = 1536 / 5180.727 = 0.2964 -> 0.30 tok/s (see artifacts/)
+# -> artifacts/ac4-prompt.txt (walls; slope 512->2048; the 4095/2048->4095 rows
+#    print "NOT MEASURED — time-box" verbatim)
+
+# ---------------------------------------------------------------- AC-5 + AC-6 envelope (dedicated run:
+# the poller runs only around THIS run, never around a timed pair — §6 "light")
+# Driver committed as scripts/run_envelope.sh; sequence inside it:
+#   dmesg -T > dmesg-before.txt
+#   /usr/bin/amd-smi metric -g 0 -m > gtt-pre.txt
+#   scripts/gtt_poll.sh $CAP/gtt-stop $CAP/gtt-poll.tsv &      # 0.2 s poll
+#   python3 scripts/walltime_run.py env64 5 64 p1 $CAP/runs    # the run
+#   touch gtt-stop; wait                                        # poller stops
+#   /usr/bin/amd-smi metric -g 0 -m > gtt-post.txt
+#   dmesg -T > dmesg-after.txt
+#   awk peak/cadence over gtt-poll.tsv; grep TOTAL/USED pre/post
+#   grep Elapsed|Maximum resident|Swaps env64.time.txt         # VmHWM
+#   diff dmesg-before dmesg-after | grep '^>'  > dmesg-new.txt
+#   grep -iE "amdgpu.*(error|reset|fault|timeout|MES|ring)" dmesg-new.txt
+bash workflow/evidence/HO-STRATA-017/scripts/run_envelope.sh > /tmp/opencode/HO-STRATA-017/envelope.log 2>&1
+# executed 2026-11-30T02:02:14Z -> 02:03:32Z, driver exit 0 (log verbatim in
+# artifacts/envelope.log). env64: 77.353 s, exit 0. Samples 155, mean_gap
+# 0.50 s (the amd-smi call ~0.3 s on top of sleep 0.2 — achieved cadence),
+# max_gap 0.56 s. pre USED_GTT 95 MB / TOTAL 47073 MB; peak 15182 MB;
+# post 95 MB (full release, no leak). VmHWM 10862572 kB; Swaps 0 -> no OOM.
+# dmesg before/after: NO new kernel lines at all (diff|grep exit 1); amdgpu
+# error grep: none new. Session-integrity extra: no amdgpu/fault lines dated
+# Nov 30 anywhere in the ring — the 00:19Z SIGTERM kill left no GPU trace.
+# -> artifacts/amd-smi-gtt-envelope.txt, artifacts/gtt-{pre,post}.txt,
+#    artifacts/gtt-poll.tsv, artifacts/dmesg-{before,after,new}.txt,
+#    artifacts/dmesg-health.txt, artifacts/ac5-rss.txt, artifacts/runs/env64.*
+# env64 gen-line cmp vs B1.tokens.txt: exit 0 (4th identical 64-token
+# sequence, appended into artifacts/ac2-determinism.txt).
+
+# ---------------------------------------------------------------- AC-7 HO-007 regression (both builds)
+# Driver committed as scripts/run_ac7.sh — the exact HO-016/HO-007 command:
+#   LD_LIBRARY_PATH=/opt/rocm/core-10.1 lib:
+#   ./build-deepseek/strata --native $QWEN --tokens 760,6511,314,9338,369 --n 32 --max-context 1024
+#   ./build-hip/strata          (same argv)
+#   grep '^gen:' | sed 's/^gen: //' | diff vs
+#     workflow/evidence/HO-STRATA-007/artifacts/generated-token-ids.txt
+bash workflow/evidence/HO-STRATA-017/scripts/run_ac7.sh > /tmp/opencode/HO-STRATA-017/ac7.log 2>&1
+# executed 2026-11-30T02:04-02:05Z, driver exit 0:
+#   build-deepseek exit 0 | diff vs HO-007 exit 0
+#   build-hip      exit 0 | diff vs HO-007 exit 0
+#   cmp qwen-build-deepseek.ids qwen-build-hip.ids exit 0
+#   sha256sum build-hip/strata after ALL runs = d58ee2398596...5858 (never
+#   rebuilt, never modified — same digest as the AC-1 pin).
+# -> artifacts/ac7.log, artifacts/qwen-regression.txt,
+#    artifacts/qwen-build-{deepseek,hip}.{txt,ids}, artifacts/qwen-gen-lines.txt
+
+# ---------------------------------------------------------------- AC-8 fixed point (DEC-041 §2)
+python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-017 --strict > /tmp/opencode/HO-STRATA-017/cb1.txt 2>&1   # PASS (81 checks, 0 warnings)
+cp /tmp/opencode/HO-STRATA-017/cb1.txt workflow/evidence/HO-STRATA-017/artifacts/check_bundle.txt   # + re-hash + commit
+python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-017 --strict > /tmp/opencode/HO-STRATA-017/cb2.txt 2>&1   # PASS (82): +1 B2 line verifying the artifact itself
+cmp /tmp/opencode/HO-STRATA-017/cb2.txt workflow/evidence/HO-STRATA-017/artifacts/check_bundle.txt  # exit 1 (expected: artifact was cb1)
+cp /tmp/opencode/HO-STRATA-017/cb2.txt workflow/evidence/HO-STRATA-017/artifacts/check_bundle.txt   # + re-hash + commit
+python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-017 --strict > /tmp/opencode/HO-STRATA-017/cb3.txt 2>&1
+cmp /tmp/opencode/HO-STRATA-017/cb3.txt workflow/evidence/HO-STRATA-017/artifacts/check_bundle.txt  # exit 0 = FIXED POINT
+# one more round after the AC-8/AC-4 manifest edits + this commands.log edit:
+# re-hash, commit, fresh --strict, cmp — recorded in the close-out commit message.
+
+# ---------------------------------------------------------------- AC-10 + close-out
+# Strata tree final: rev-parse 3c2f89555..., status --porcelain empty,
+# git diff --stat 3c2f89555 empty (artifacts/ac10-tree-clean.txt).
+# Wrapper/analysis/prompt edits live only in this repo's bundle scripts/
+# (measurement tooling, not engine code). No dependency added; the only
+# programs run: strata, /usr/bin/time, amd-smi, dmesg, python3, cmp/diff/awk.
+```
+

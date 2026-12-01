@@ -1,0 +1,19 @@
+dmesg-before exit 0
+gtt-pre exit 0
+poller pid 1027469 @ 2026-11-30T02:02:14Z
+env64	5	64	0	77.353	77.350	10862572	0	env64.time.txt	env64.transcript.txt
+env64 exit 0
+poller exit 0
+gtt-post exit 0
+dmesg-after exit 0
+samples=155 peak_USED_GTT_MB=15182 mean_gap=0.50s max_gap=0.56s
+pre          TOTAL_GTT: 47073 MB
+pre          USED_GTT: 95 MB
+post         TOTAL_GTT: 47073 MB
+post         USED_GTT: 95 MB
+env64 time-v: 	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:17.35
+env64 time-v: 	Maximum resident set size (kbytes): 10862572
+env64 time-v: 	Swaps: 0
+new-lines grep exit 1 (1=1 means none new)
+amdgpu grep exit 1
+ENVELOPE DONE @ 2026-11-30T02:03:32Z

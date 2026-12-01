@@ -1,0 +1,62 @@
+# HO-STRATA-017 — hashes notes
+
+## Immutable artifacts
+
+`hashes.txt` carries the SHA-256 of every repo-tracked file in this bundle
+(plus one cross-bundle reference: the signed HO-007 baseline). Machine-external
+paths (packs, engine binaries, the /tmp staging) are recorded here, never in
+`hashes.txt` (they are not repo-relative; the strict gate treats them as
+findings).
+
+## Commit pins
+
+| File | Repository | Commit | Command | Digest (git show … \| sha256sum) |
+|---|---|---|---|---|
+| `workflow/handoffs/HO-STRATA-017.md` | gfx1150-inference | f101a988bd2d7e7891f95cc77b2e49bed3ed2ab8 | `git show f101a988bd2d7e7891f95cc77b2e49bed3ed2ab8:workflow/handoffs/HO-STRATA-017.md \| sha256sum` | 3b34a5e211293311ffcfde3457a261589fd388dc9cd1fc9688f5aad8bdd36212 |
+| `workflow/tools/check_bundle.py` | gfx1150-inference | f101a988bd2d7e7891f95cc77b2e49bed3ed2ab8 | `git show f101a988bd2d7e7891f95cc77b2e49bed3ed2ab8:workflow/tools/check_bundle.py \| sha256sum` | f81e51da27ca813df81190c120371bb4d8f1e829174de4ea6e364846e8c9addc |
+| `workflow/evidence/HO-STRATA-007/artifacts/generated-token-ids.txt` | gfx1150-inference | fcc1a7ec9be860436ea84d85bee71a1094b829b7 | `git show fcc1a7ec9be860436ea84d85bee71a1094b829b7:workflow/evidence/HO-STRATA-007/artifacts/generated-token-ids.txt \| sha256sum` | d66cf4606974589d85738a7e9aa1b32741d7c5809e4eb1ba5d8a9e6f7b46d49e |
+| `src/deepseek/ds_engine.cu` | strata | 3c2f89555ad5723e4ecfa8e1995fc8921d93b556 | `git -C /home/kupipi/Documents/git/strata show 3c2f89555ad5723e4ecfa8e1995fc8921d93b556:src/deepseek/ds_engine.cu \| sha256sum` | 9f49e0b23e9ed155550ad36ec7f9faafc87cd70f02e759dd104faee2a6d458dd |
+| `src/program/generate.cpp` | strata | 3c2f89555ad5723e4ecfa8e1995fc8921d93b556 | `git -C /home/kupipi/Documents/git/strata show 3c2f89555ad5723e4ecfa8e1995fc8921d93b556:src/program/generate.cpp \| sha256sum` | dfabb97ab76c897d3ed8d0e9e27ec8b976378a9ac991754ec188fd23df4a713f |
+
+Row notes: the handoff pin is the **rev-3 contract text** (time-box); the
+coder's CODER_DONE edits on top of it (state line, §9 checkboxes, §10
+signature row, §13 record) are additive and listed in the bundle commits.
+`check_bundle.py` is the gate itself; `generated-token-ids.txt` is the AC-7
+reference; the two Strata rows pin the read-only evidence behind findings 1–2
+(`generate.cpp` via its dispatch line 3711).
+
+The `ds_engine.cu` digest equals the one HO-STRATA-016 pinned for the same
+commit, and `generate.cpp` equals HO-016's pin for `3c2f89555` — the tree
+reviewed in S6 is byte-for-byte the tree S5 signed. `check_bundle.py` equals
+the digest HO-016 pinned: the gate tool did not change between handoffs.
+
+## External / machine-local artifacts (not repo-relative)
+
+| Artifact | Path | SHA256 |
+|---|---|---|
+| Engine binary (S5 build, used as built) | `/home/kupipi/Documents/git/strata/build-deepseek/strata` | 8b84f55a8332be1340decb94f85fcc49ad6f483ceb9e1889b8d6826b986ae432 |
+| Signed control binary (never rebuilt; re-hashed after ALL runs, `artifacts/ac7.log`) | `/home/kupipi/Documents/git/strata/build-hip/strata` | d58ee2398596d1a100c15d5b9459e24bd86854cb5e5fb7ce88dbc6c7ed9f5858 |
+| DeepSeek-MoE-16B Q4_K_M pack | `/home/kupipi/.cache/huggingface/hub/models--Lucy-in-the-Sky--deepseek-moe-16b-base-Q4_K_M-GGUF/snapshots/1f2b397cdb560ffb519aa8371d2f9eebae50d34d/deepseek-moe-16b-base-q4_k_m.gguf` | f00ecd83d2fc4f28d1d5531c9583ed9c07452263c84590167bbe014f65c330f5 |
+| Qwen3.6 pack (regression input) | `/home/kupipi/Documents/models/gguf/qwen3.6-35b-a3b/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf` | not re-hashed (22 853 663 008 B; environment input of HO-007/HO-012 at the same path — identity proven by the bit-identical 32-ID output, `artifacts/qwen-regression.txt`, size verified `ac1-pins.txt`) |
+| /tmp staging (all raw captures, regenerable by re-running `commands.log`) | `/tmp/opencode/HO-STRATA-017/` | per-file copies live in `artifacts/`; the staging dir is build output, not repo state |
+
+## Notes
+
+- **Token files**: `prompts/prompt_{512,2048,4095}.tokens` are byte-identical
+  to what `scripts/gen_prompt.py` regenerates (deterministic P1-cycle
+  pattern); their digests are in `hashes.txt` and in the generator's stdout
+  recorded in `commands.log`. `prompt_4095.tokens` is committed and hashed but
+  was **never run** (AC-4 time-box, architect `f101a98`) — committing it
+  documents the full rev-2 design; the bundle's evidence covers 512/2048 only.
+- **Discarded partial data** (SIGTERM-killed sweep, 00:19Z): the TSV row
+  `exit=-15` was removed from `runs.tsv` (row absent — see
+  `artifacts/phase4-r2-killed.log` for the kill itself); the cut transcript and
+  empty time file are kept ONLY as provenance, labelled `p512r1-killed.*`, and
+  are used by no number in this bundle. The measured p512r1 is the detached
+  re-run (00:20:42Z→00:27:51Z, exit 0).
+- **One profile per claim**: P-DS (DeepSeek) and P-QW (Qwen regression) rows in
+  `manifest.md`; the q36-path tok/s lines inside `qwen-build-*.txt` belong to
+  P-QW and are not mixed into P-DS decode numbers.
+- No secrets: every file in this bundle was produced by the commands in
+  `commands.log` on a local machine; no credentials, tokens or private data
+  appear in any capture (checked by the B7 gate as well).
