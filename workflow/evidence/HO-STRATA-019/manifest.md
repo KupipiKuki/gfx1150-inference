@@ -55,7 +55,7 @@ unchanged; no arithmetic, prompt, greedy, pack or token-count change.
 | **AC-5** | Qwen regression unchanged | cmd 4 | 32 ids on `build-deepseek`: `diff` vs HO-007 `generated-token-ids.txt` exit **0**; `build-hip` run cmp-identical; `build-hip/strata` re-hashed after ALL runs = `d58ee239…` (never rebuilt) | PASS |
 | **AC-6** | Tests | cmd 4 | `model_family_test` ALL PASSED exit 0; `gguf_geometry_test` all passed exit 0 | PASS |
 | **AC-7** | Patch measured | cmd 6, 8 | `3c2f89555..HEAD`: `src/deepseek/ds_engine.cu` +21/−0 only (plus bundle scripts, which are workflow-repo files, not Strata). Cumulative `baf16363..HEAD`: 15 files, **+1,803 / −33** (HO-016's +1,782/−33 through 0004, plus this +21) | PASS |
-| **AC-8** | Evidence gate | cmd 9 | `check_bundle … --strict` — PASS, 0 warnings; verdict in the tail of `artifacts/check_bundle.txt` (its own run count is the last iteration's); fixed point proven by `cmp` of successive runs (commands.log §AC-8) | PASS |
+| **AC-8** | Evidence gate | cmd 9 | `check_bundle … --strict` — **PASS (68 checks, 0 warnings)**, exit 0; verdict in the tail of `artifacts/check_bundle.txt`; FIXED POINT proven by `cmp` exit 0 of a fresh run against the committed artifact after hashes-line-order stabilization (iterations in commands.log §AC-8: 67 → 68 → stable) | PASS |
 | **AC-9** | No unrelated change; no claim | diff review, §0/§4 below | one file, the guard; no perf/quality claim anywhere; timings are guard-path wall-clock only, single profile named | PASS |
 
 ## 3. Artifacts and hashes

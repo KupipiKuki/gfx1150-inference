@@ -109,10 +109,14 @@ git diff --stat baf16363 HEAD     # 15 files changed, 1803 insertions(+), 33 del
 
 # ---------------------------------------------------------------- AC-8 check_bundle fixed point (DEC-041 §2)
 python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-019 --strict > /tmp/opencode/HO-STRATA-019/cb1.txt 2>&1   # exit 0; RESULT: PASS (67 checks, 0 warnings)
-cp /tmp/opencode/HO-STRATA-019/cb1.txt workflow/evidence/HO-STRATA-019/artifacts/check_bundle.txt   # + re-hash + commit cd741aa (iter 1)
-python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-019 --strict > /tmp/opencode/HO-STRATA-019/cb2.txt 2>&1   # iter 2
-cmp /tmp/opencode/HO-STRATA-019/cb2.txt workflow/evidence/HO-STRATA-019/artifacts/check_bundle.txt   # iter 2 compare
-cp /tmp/opencode/HO-STRATA-019/cb2.txt workflow/evidence/HO-STRATA-019/artifacts/check_bundle.txt   # + re-hash + commit (iter 3)
-python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-019 --strict > /tmp/opencode/HO-STRATA-019/cb3.txt 2>&1   # iter 3
-cmp /tmp/opencode/HO-STRATA-019/cb3.txt workflow/evidence/HO-STRATA-019/artifacts/check_bundle.txt   # FIXED POINT if exit 0 (recorded after iter 3)
+cp /tmp/opencode/HO-STRATA-019/cb1.txt workflow/evidence/HO-STRATA-019/artifacts/check_bundle.txt   # + commit cd741aa (iter 1; hashes regen in f816145)
+python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-019 --strict > /tmp/opencode/HO-STRATA-019/cb2.txt 2>&1   # iter 2: exit 0, RESULT: PASS (68 checks, 0 warnings) — +1 B2 line verifying the artifact itself
+cmp /tmp/opencode/HO-STRATA-019/cb2.txt workflow/evidence/HO-STRATA-019/artifacts/check_bundle.txt   # exit 1 (expected: artifact was still cb1)
+cp /tmp/opencode/HO-STRATA-019/cb2.txt workflow/evidence/HO-STRATA-019/artifacts/check_bundle.txt   # + re-hash + commit be5c50a (iter 3)
+python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-019 --strict > /tmp/opencode/HO-STRATA-019/cb3.txt 2>&1   # iter 3: exit 0, PASS (68, 0 warnings)
+cmp /tmp/opencode/HO-STRATA-019/cb3.txt workflow/evidence/HO-STRATA-019/artifacts/check_bundle.txt   # exit 1 — B2 FINDINGS ORDER differs (cb output follows hashes.txt line order; the two hashes regenerations ordered the cross-bundle reference lines differently; line sets identical)
+cp /tmp/opencode/HO-STRATA-019/cb3.txt workflow/evidence/HO-STRATA-019/artifacts/check_bundle.txt   # + hashes stabilized to the find-order + reference tail + commit 66acdc1 (iter 4)
+python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-019 --strict > /tmp/opencode/HO-STRATA-019/cb4.txt 2>&1   # iter 5: exit 0, PASS (68 checks, 0 warnings)
+cmp /tmp/opencode/HO-STRATA-019/cb4.txt workflow/evidence/HO-STRATA-019/artifacts/check_bundle.txt   # exit 0 = FIXED POINT (68 checks, 0 warnings)
+grep -c '^PASS' workflow/evidence/HO-STRATA-019/artifacts/check_bundle.txt   # 68
 ```
