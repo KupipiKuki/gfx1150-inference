@@ -188,3 +188,6 @@ $ git diff --stat baf16363 HEAD
 
 # untracked files in bundle dir (none expected in repo):
 clean: 0
+
+================================================================ AC-8 evidence gate (check_bundle --strict)
+# iteration log appended below as the fixed point converges

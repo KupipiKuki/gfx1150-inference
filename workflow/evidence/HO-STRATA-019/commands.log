@@ -107,4 +107,12 @@ git diff --stat 3c2f89555 HEAD    # src/deepseek/ds_engine.cu | 21 +++++++++++++
 git diff --stat baf16363 HEAD     # 15 files changed, 1803 insertions(+), 33 deletions(-)  (HO-016 cumulative +21)
 # -> artifacts/ac7-stats.txt
 
+# ---------------------------------------------------------------- AC-8 check_bundle fixed point (DEC-041 §2)
+python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-019 --strict > /tmp/opencode/HO-STRATA-019/cb1.txt 2>&1   # exit 0; RESULT: PASS (67 checks, 0 warnings)
+cp /tmp/opencode/HO-STRATA-019/cb1.txt workflow/evidence/HO-STRATA-019/artifacts/check_bundle.txt   # + re-hash + commit cd741aa (iter 1)
+python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-019 --strict > /tmp/opencode/HO-STRATA-019/cb2.txt 2>&1   # iter 2
+cmp /tmp/opencode/HO-STRATA-019/cb2.txt workflow/evidence/HO-STRATA-019/artifacts/check_bundle.txt   # iter 2 compare
+cp /tmp/opencode/HO-STRATA-019/cb2.txt workflow/evidence/HO-STRATA-019/artifacts/check_bundle.txt   # + re-hash + commit (iter 3)
+python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-019 --strict > /tmp/opencode/HO-STRATA-019/cb3.txt 2>&1   # iter 3
+cmp /tmp/opencode/HO-STRATA-019/cb3.txt workflow/evidence/HO-STRATA-019/artifacts/check_bundle.txt   # FIXED POINT if exit 0 (recorded after iter 3)
 ```
