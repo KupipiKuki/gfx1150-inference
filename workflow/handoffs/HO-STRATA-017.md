@@ -4,7 +4,7 @@
 |---|---|
 | **ID** | HO-STRATA-017 |
 | **Type** | ARCHITECT_TO_CODER |
-| **State** | **CODER_DONE** (2026-11-30) — all ACs measured on the pinned read-only tree; evidence bundle complete; gate PASS 82/0 at the fixed point; §13 attached |
+| **State** | **DONE** (2026-11-30, **SIGNED**) — baseline of record: 0.88 tok/s decode, 0.30 tok/s prompt, GTT order 15 GB; HO-007 bit-identical. Approval `workflow/handoffs/HO-STRATA-017-APPROVAL.md`; see §11, §13, §14 |
 | **Created / updated (UTC)** | 2026-11-29 / 2026-11-29 |
 | **From → To** | Architect → Primary Coder (`coder-primary`) |
 | **Work package** | `strata-017-s6-envelope` |
@@ -400,3 +400,22 @@ The numbers are a **baseline**, not a guarantee. Say so in the manifest.
 | Recorded findings (not fixed, per guard rails) | ① ds path emits no tok/s line (rev-2 Finding 1 — measured externally per `f101a98`); ② ds path clamps `max_context` 4096 with **no fit guard** → OOB at `n_prompt+max_new > 4096` — needs a separate bugfix handoff; ③ superlinear prompt cost + the ~20× decode gap vs Qwen3.6 — needs a separate performance handoff |
 | **QAQC must re-run** | 1. AC-1 pins: `sha256sum build-deepseek/strata build-hip/strata`, `git rev-parse HEAD`, `git status --porcelain` in Strata (30 s). 2. Gate: fresh `python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-017 --strict`; `cmp` vs `artifacts/check_bundle.txt` — must be exit 0. 3. AC-7 (cheap, ~2×2 min): `bash workflow/evidence/HO-STRATA-017/scripts/run_ac7.sh`; both diff exits 0. 4. AC-2 (cheap): offline `cmp` of committed `B{1,2,3}.tokens.txt` + first-16 check; optionally one live 64-token run (~80 s) cmp against `B1.tokens.txt`. 5. AC-3 (one pair ~85 s): `walltime_run.py QA1 5 1 p1 …` + `… QB1 5 64 p1 …`; expect 63/(QB1−QA1) ≈ 0.8–0.95. 6. AC-4 (optional; the 2048 arm costs ~94 min): verify the slope arithmetic from `artifacts/runs.tsv` (1536/5180.727 = 0.2964); a live 512-only arm (~7 min) cannot produce the slope — full re-measure is a re-run of both arms, architect decides if required. 7. AC-5/6 (~3 min): `bash .../scripts/run_envelope.sh`; peak GTT order 15 GB ± allocation jitter, VmHWM ≈ 10.36 GiB, Swaps 0, `dmesg` new-lines grep exit 1. 8. AC-10: `git diff --stat 3c2f89555` empty; `build-hip` digest unchanged after the re-runs |
 | Limits QAQC should hold claims to | P-DS / P-QW profile rows in `manifest.md`; baseline not a guarantee; no extrapolation to other quants/contexts/hardware; 4095+ not measured, 4096+1 never runnable on this build |
+
+## 14. Sign-off — SIGNED (2026-11-30)
+
+- **QAQC:** PASS (`glm-5.3-flash`) — pins, gate `cmp`, AC-2 live, one A/B pair
+  (0.894), envelope, both AC-7 diffs.
+- **Audit:** PASS (`minimax-m3.1-flash`) — 68/68 hashes, gate fixed point, live
+  A/B pair 0.8819, both AC-7 diffs, 8 minor findings (A-1…A-8), none blocking.
+- **Corrections at sign-off:** A-4 band → 1.119–1.134 s/pos; QAQC/audit reports
+  committed; gate re-converged at **86/0** (the coder's stored artifact said 82;
+  four files were tracked after its last hash regeneration — no claim depends on
+  the count).
+- **Baseline of record (P-DS):** decode **0.88 tok/s** (median), prompt **0.30
+  tok/s** (512→2048), peak GTT **order 15 GB**, `VmHWM` 10.36 GiB, `dmesg`
+  clean. **P-QW:** Qwen3.6 32 IDs bit-identical to HO-007 on both builds.
+- **Carried:** a **performance handoff** (the 0.88/0.30 gap, ~20× below Qwen3.6)
+  and a **bugfix handoff** (the ds path's missing fit guard: `n_prompt +
+  max_new > 4096` writes past the KV cache; not exercised here). The 4095 arm
+  stays on the record as not measured.
+- **Merge:** PR to `main`; Strata read-only at `3c2f89555`.
