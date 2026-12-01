@@ -17,6 +17,9 @@
 # Env overrides: STRATA_DIR, OUT (staging root). Exit 0 iff every step below
 # the engine/oracle captures succeeded.
 set -u
+# Resolve the script directory BEFORE any cd (RW-HO-STRATA-019-1: the checker
+# path must not depend on the caller's cwd or on $0 being absolute/relative).
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 STRATA=${STRATA_DIR:-/home/kupipi/Documents/git/strata}
 OUT=${OUT:-/tmp/opencode/HO-STRATA-019}
 RUNS=$OUT/runs
@@ -49,7 +52,7 @@ for i in 1 2 3; do
   run "$RUNS/engine_p${i}_tokens.txt" env LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib ./build-deepseek/strata --native "$PACK" --tokens "$T" --max-new 16
   [ $? -eq 0 ] || { echo "FAIL engine p$i"; fails=$((fails+1)); }
 done
-python3 "$(cd "$(dirname "$0")" && pwd)/gate_check.py" "$RUNS" > "$OUT/token-gate.txt" 2>&1
+python3 "$SCRIPT_DIR/gate_check.py" "$RUNS" > "$OUT/token-gate.txt" 2>&1
 c=$?; echo "gate_check exit: $c" >> "$OUT/token-gate.txt"
 [ "$c" -eq 0 ] || { echo "FAIL token gate"; fails=$((fails+1)); }
 

@@ -21,11 +21,15 @@
 # Raw transcripts are written to $OUT/<case>.txt.  Exit 0 iff every check
 # passed.
 set -u
+# Resolve the script directory BEFORE any cd (RW-HO-STRATA-019-1 F-2: same
+# hardening as gate_regress.sh — the generator path must not depend on the
+# caller's cwd or on $0's form).
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 STRATA=${STRATA_DIR:-/home/kupipi/Documents/git/strata}
 BIN_REL=${BIN_REL:-build-deepseek/strata}
 PACK=${PACK:-/home/kupipi/.cache/huggingface/hub/models--Lucy-in-the-Sky--deepseek-moe-16b-base-Q4_K_M-GGUF/snapshots/1f2b397cdb560ffb519aa8371d2f9eebae50d34d/deepseek-moe-16b-base-q4_k_m.gguf}
 OUT=${OUT:-/tmp/opencode/HO-STRATA-019/guard}
-GEN="$(cd "$(dirname "$0")" && pwd)/gen_tokens.py"
+GEN="$SCRIPT_DIR/gen_tokens.py"
 export LD_LIBRARY_PATH=${LD_LIBRARY_PATH:-/opt/rocm/core-10.1/lib}
 P1=549,6077,280,7239,317
 SIGNED_P1="8913 13 185 40619 317 254 6077 280 7239 13 185 40619 317 254 6077 280"
