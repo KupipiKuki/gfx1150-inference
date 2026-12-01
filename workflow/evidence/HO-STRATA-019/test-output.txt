@@ -192,6 +192,11 @@ clean: 0
 ================================================================ AC-8 evidence gate (check_bundle --strict)
 # iteration log appended below as the fixed point converges
 
+RW-HO-STRATA-019-1 re-runs (see artifacts/rw1-rerun1.txt / rw1-rerun2.txt /
+rw1-fitguard-summary.txt): driver exit 0 in both cwd forms;
+"regress summary: 0 failures"; "TOKEN GATE: PASS (0/48)"; fit-guard 5/5;
+fresh outputs cmp byte-identical to the stored artifacts (commands.log §RW-1).
+
 -- final artifact tail (verbatim):
 PASS B1-structure manifest.md exists
 PASS B1-structure hashes.txt exists
@@ -231,6 +236,9 @@ PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-019/artifacts/runs/qwen-buil
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-019/artifacts/runs/qwen-build-hip.txt.ids
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-019/artifacts/runs/qwen-build-hip.txt.meta
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-019/artifacts/runs/qwen-diff-deepseek.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-019/artifacts/rw1-fitguard-summary.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-019/artifacts/rw1-rerun1.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-019/artifacts/rw1-rerun2.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-019/artifacts/token-gate.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-019/commands.log
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-019/hashes-notes.txt
@@ -261,6 +269,6 @@ PASS B6-pins pin ok: 3c2f89555ad5723e4ecfa8e1995fc8921d93b556:src/deepseek/ds_en
 PASS B6-pins pin ok: 20bd0c5b1bfeff7dee41c1e7d9a6a8d6dca7d4f3:src/deepseek/ds_engine.cu
 PASS B7-secrets no credential-shaped strings
 PASS B8-read-only git status unchanged
-RESULT: PASS (68 checks, 0 warnings)
+RESULT: PASS (71 checks, 0 warnings)
 
--- grep -c '^PASS' -> 68; '^FAIL' -> 0; '^WARN' -> 0
+-- grep -c '^PASS' -> 71; '^FAIL' -> 0; '^WARN' -> 0 (post-RW-1 file set)
