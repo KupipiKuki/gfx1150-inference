@@ -4,7 +4,7 @@
 |---|---|
 | **ID** | HO-STRATA-019 |
 | **Type** | ARCHITECT_TO_CODER |
-| **State** | **READY** (2026-11-30) — small safety fix; no arithmetic change |
+| **State** | **IN_PROGRESS** (2026-11-30) — accepted by `coder-primary`; small safety fix; no arithmetic change |
 | **Created / updated (UTC)** | 2026-11-30 / 2026-11-30 |
 | **From → To** | Architect → Primary Coder (`coder-primary`) |
 | **Work package** | `strata-019-ds-fit-guard` |
@@ -134,7 +134,7 @@ that the guard fires before allocation. Keep them verbatim.
 | Role | Name/agent | Date | Decision |
 |---|---|---|---|
 | Sender (Architect) | `architect` (`opencode-go/deepseek-v4.1-flash`) | 2026-11-30 | **READY** |
-| Receiver (Coder) | `coder-primary` (`alibaba-token-plan/qwen3.8-flash`) | | |
+| Receiver (Coder) | `coder-primary` (`alibaba-token-plan/qwen3.8-flash`) | 2026-11-30 | **Accepted** (DoR validated: all fields present, every AC has a command) |
 
 ## 11. Log
 
@@ -142,6 +142,13 @@ that the guard fires before allocation. Keep them verbatim.
   path allocates a 4096-row cache and has no fit guard; a prompt + generation
   past 4096 writes out of bounds. The fix is a refusal before `load_model`, not
   a clamp change and not performance work.
+- 2026-11-30 coder-primary: validated DoR (all §3 fields present; AC-1…AC-9
+  each carry a command/check; guard rails explicit; dependencies resolved) →
+  **IN_PROGRESS**. Strata branch `strata-019-ds-fit-guard` cut from
+  `strata-016-deepseek-s5` @ `3c2f89555` (tree verified clean;
+  `src/deepseek/ds_engine.cu` blob digest at base `9f49e0b2…` equals the
+  HO-STRATA-017 pin — same reviewed tree). `build-deepseek/strata` pre-change
+  digest `8b84f55a…` equals the handoff §3 value.
 
 ## 12. Task map after this handoff
 

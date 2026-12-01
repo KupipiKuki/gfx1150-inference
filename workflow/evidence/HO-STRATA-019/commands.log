@@ -1,0 +1,39 @@
+# commands.log — HO-STRATA-019 (DeepSeek context fit guard)
+
+All engine commands run from `/home/kupipi/Documents/git/strata` with
+`LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib`. Bundle commands run from
+`/home/kupipi/Documents/git/gfx1150-inference`. Captures write to
+`/tmp/opencode/HO-STRATA-019` first, then are copied into the bundle
+(DEC-041 §2). Non-zero-exit commands are joined with `;`, never `&&`.
+
+Strata branch `strata-019-ds-fit-guard`, cut from `strata-016-deepseek-s5`
+@ `3c2f89555ad5723e4ecfa8e1995fc8921d93b556` (tree clean). Workflow branch
+`wp/strata-019-ds-fit-guard` @ base `main` `76e734e`.
+
+```bash
+# ---------------------------------------------------------------- environment
+uname -r                 # 7.0.0-42-generic
+python3 --version        # Python 3.14.10
+hipcc --version          # HIP 7.16.26385-0000000, AMD clang 24.0.0git
+cmake --version          # 3.28.3
+gcc --version            # 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1)
+nproc                    # 24
+# capture -> artifacts/env.txt
+
+# ---------------------------------------------------------------- paths
+PACK=/home/kupipi/.cache/huggingface/hub/models--Lucy-in-the-Sky--deepseek-moe-16b-base-Q4_K_M-GGUF/snapshots/1f2b397cdb560ffb519aa8371d2f9eebae50d34d/deepseek-moe-16b-base-q4_k_m.gguf
+QWEN=/home/kupipi/Documents/models/gguf/qwen3.6-35b-a3b/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf
+ORACLE=/tmp/opencode/oracle_s5            # built from HO-016 scripts/oracle_s5.cpp against
+LIBORACLE=/tmp/opencode/llama-ref/build/bin  # llama.cpp pin 78e05298 (unchanged, a9575ffd…)
+
+# ---------------------------------------------------------------- acceptance (pre-change pins)
+cd /home/kupipi/Documents/git/strata
+git checkout -b strata-019-ds-fit-guard   # from 3c2f89555, switch line + rev-parse + status -> artifacts/env.txt
+git rev-parse HEAD                        # 3c2f89555ad5723e4ecfa8e1995fc8921d93b556
+git status --porcelain | wc -l            # 0 (clean)
+sha256sum build-hip/strata build-deepseek/strata src/deepseek/ds_engine.cu /tmp/opencode/oracle_s5
+#   d58ee2398596d1a100c15d5b9459e24bd86854cb5e5fb7ce88dbc6c7ed9f5858  build-hip/strata   (signed, never rebuilt)
+#   8b84f55a8332be1340decb94f85fcc49ad6f483ceb9e1889b8d6826b986ae432  build-deepseek/strata (pre-fix, = handoff §3)
+#   9f49e0b23e9ed155550ad36ec7f9faafc87cd70f02e759dd104faee2a6d458dd  src/deepseek/ds_engine.cu (= HO-017 pin for 3c2f89555)
+#   a9575ffd3ae6bde3126b39c1e17b72264dff3169b23c8a1070976d57f691d169  /tmp/opencode/oracle_s5 (= HO-016 pin)
+```
