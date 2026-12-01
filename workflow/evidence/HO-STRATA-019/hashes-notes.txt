@@ -1,0 +1,70 @@
+# HO-STRATA-019 — hashes notes
+
+## Immutable artifacts
+
+`hashes.txt` carries the SHA-256 of every bundle file (repo-relative) plus the
+cross-bundle reference files the AC-4/AC-5 comparisons were made against.
+Machine-external paths (packs, binaries, the /tmp staging) are recorded here,
+never in `hashes.txt` (they are not repo-relative; the strict gate treats them
+as findings).
+
+## Commit pins
+
+| File | Repository | Commit | Command | Digest (git show … \| sha256sum) |
+|---|---|---|---|---|
+| `workflow/handoffs/HO-STRATA-019.md` | gfx1150-inference | c055ff8752cd3d85005f08199761e89403e3fd09 | `git show c055ff8752cd3d85005f08199761e89403e3fd09:workflow/handoffs/HO-STRATA-019.md \| sha256sum` | 3bafe1e9aed32c0eb090e2fd31808a299337115006affc2497b699080a89c683 |
+| `workflow/tools/check_bundle.py` | gfx1150-inference | c055ff8752cd3d85005f08199761e89403e3fd09 | `git show c055ff8752cd3d85005f08199761e89403e3fd09:workflow/tools/check_bundle.py \| sha256sum` | f81e51da27ca813df81190c120371bb4d8f1e829174de4ea6e364846e8c9addc |
+| `workflow/evidence/HO-STRATA-007/artifacts/generated-token-ids.txt` | gfx1150-inference | fcc1a7ec9be860436ea84d85bee71a1094b829b7 | `git show fcc1a7ec9be860436ea84d85bee71a1094b829b7:workflow/evidence/HO-STRATA-007/artifacts/generated-token-ids.txt \| sha256sum` | d66cf4606974589d85738a7e9aa1b32741d7c5809e4eb1ba5d8a9e6f7b46d49e |
+| `src/deepseek/ds_engine.cu` | strata | 3c2f89555ad5723e4ecfa8e1995fc8921d93b556 | `git -C /home/kupipi/Documents/git/strata show 3c2f89555ad5723e4ecfa8e1995fc8921d93b556:src/deepseek/ds_engine.cu \| sha256sum` | 9f49e0b23e9ed155550ad36ec7f9faafc87cd70f02e759dd104faee2a6d458dd |
+| `src/deepseek/ds_engine.cu` | strata | 20bd0c5b1bfeff7dee41c1e7d9a6a8d6dca7d4f3 | `git -C /home/kupipi/Documents/git/strata show 20bd0c5b1bfeff7dee41c1e7d9a6a8d6dca7d4f3:src/deepseek/ds_engine.cu \| sha256sum` | 58a7aab61a65f1c45a599db00d58996cda5eeecb965cf58077d0a2fe8ba7f11f |
+
+Row notes: the handoff pin is the **CODER_DONE contract + record** (state line,
+§9 checkboxes, §10 receiver signature, §11 log, §12 task map, §13
+CODER_TO_QAQC) frozen at the capture commit `c055ff87`; later commits on this
+branch add only bundle-gate files (`manifest.md`, `hashes.txt`,
+`hashes-notes.txt`, `artifacts/check_bundle.txt`), never handoff text.
+`check_bundle.py` is the gate itself — its digest equals the HO-016/HO-017
+pins: the tool did not change between handoffs. `generated-token-ids.txt` is
+the AC-5 reference (also pinned in HO-017, same digest). The two
+`ds_engine.cu` rows pin the **before** and **after** blobs of the only file
+the fix touches; the "before" digest equals the HO-017 pin for `3c2f89555` —
+the tree guarded in HO-019 is byte-for-byte the tree reviewed in S5/S6. The
+"after" blob digest equals `sha256sum` of the working-tree file and the
+`+21/−0` single-file diff (`artifacts/ac7-stats.txt`).
+
+## External / machine-local artifacts (not repo-relative)
+
+| Artifact | Path | SHA256 |
+|---|---|---|
+| DeepSeek-MoE-16B Q4_K_M pack | `/home/kupipi/.cache/huggingface/hub/models--Lucy-in-the-Sky--deepseek-moe-16b-base-Q4_K_M-GGUF/snapshots/1f2b397cdb560ffb519aa8371d2f9eebae50d34d/deepseek-moe-16b-base-q4_k_m.gguf` | f00ecd83d2fc4f28d1d5531c9583ed9c07452263c84590167bbe014f65c330f5 (= handoff §3) |
+| Engine binary (pre-fix, HO-016 build) | `/home/kupipi/Documents/git/strata/build-deepseek/strata` | 8b84f55a8332be1340decb94f85fcc49ad6f483ceb9e1889b8d6826b986ae432 |
+| Engine binary (post-fix, rebuilt for this handoff; used for every run above) | `/home/kupipi/Documents/git/strata/build-deepseek/strata` | 3a763ad6bc8bbb7ebfc3eaa4e1968587796e33787eb8575f37058d707a8dbdd7 |
+| Test binaries (post-fix) | `/home/kupipi/Documents/git/strata/build-deepseek/model_family_test` · `…/gguf_geometry_test` | e12fa2273f80e5bbf459fe616dfbfe2fe12474f458fec045ce4e1f19866046cb · af8a8360478c9badc07d1b3d79afbde6fb6907ca92e1dffa0fba9c1e7d35235e |
+| Signed control binary (never rebuilt; re-hashed after ALL runs, `artifacts/runs/build-hip-after-all.txt`) | `/home/kupipi/Documents/git/strata/build-hip/strata` | d58ee2398596d1a100c15d5b9459e24bd86854cb5e5fb7ce88dbc6c7ed9f5858 |
+| Oracle harness (HO-016 build, reused unchanged) | `/tmp/opencode/oracle_s5` | a9575ffd3ae6bde3126b39c1e17b72264dff3169b23c8a1070976d57f691d169 (= HO-016 pin) |
+| Qwen3.6 pack (regression input) | `/home/kupipi/Documents/models/gguf/qwen3.6-35b-a3b/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf` | not re-hashed (22 853 663 008 B; same path and identity as HO-007/HO-016/HO-017 — proven by the bit-identical 32-ID output, `artifacts/runs/qwen-*`) |
+| /tmp staging (raw captures) | `/tmp/opencode/HO-STRATA-019/` | per-file copies live in `artifacts/`; the staging dir is build output, not repo state |
+
+## Notes
+
+- **Generator argv digests** (AC-2 prompts): `scripts/gen_tokens.py` cycles
+  the P1 prefix (`549,6077,280,7239,317`), `token[i] = P1[i % 5]` — the
+  HO-017 `gen_prompt.py` convention. SHA-256 of the exact argv strings
+  (newline stripped, as passed to `--tokens`): 4096 ids `cc4008bb6146628ef7d497056af59ef0dca917b18f0f915fcc69e9289a3572d7`,
+  4095 ids `0373ff1ad24448683dbec4efa60898c2cd58fa0fdadeb5353f4830978a594bbb`,
+  5000 ids `3efd852b5fffc91b82e20ec808f1cefee64fbde2124640d1266a5fca421e8e03`.
+- **Patch series**: 0001–0004 live in the HO-012/014/015/016 bundles (their
+  file digests are recorded at the head of `patches/apply-check.txt`); 0005 is
+  in this bundle (`patches/0005-ds-fit-guard.patch`, listed in `hashes.txt`).
+  `git apply --check` for 0005 runs against the worktree `baf16363`+`0001…0004`
+  whose tree was proven **identical to `3c2f89555`** by tree hash
+  (`515815d5924dc2657c6524ea8ce8d5bf194107c7` == `515815d5924dc2657c6524ea8ce8d5bf194107c7`),
+  so the check is against the byte-for-byte base the patch was exported from.
+- **No logits dumps** were taken for AC-4/AC-5 (the token lines are
+  dump-independent — HO-016 `ac7-nodump.txt` precedent); no dump files are
+  referenced by this bundle.
+- **Timing caveat** (not a performance claim): refusal wall-clock figures
+  (108/104/105/102 ms) and the positive-control duration (78 750 ms) are
+  single-run timings of the guard path on this one profile (gfx1150,
+  Q4_K_M pack `f00ecd83…`, engine `3a763ad6…`); only the < 5 000 ms bound in
+  AC-2 is contractual.
