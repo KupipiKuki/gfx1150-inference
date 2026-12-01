@@ -37,7 +37,7 @@ unchanged; no arithmetic, prompt, greedy, pack or token-count change.
 | 1 | `cmake --build build-deepseek --target strata model_family_test gguf_geometry_test -j$(nproc)` | Strata | 0 | `artifacts/ac1-build.txt` |
 | 2 | `sha256sum build-hip/strata build-deepseek/strata … src/deepseek/ds_engine.cu` (pre- and post-change) | Strata | 0 | `artifacts/env.txt`, `artifacts/ac1-build.txt` |
 | 3 | `bash workflow/evidence/HO-STRATA-019/scripts/test_fit_guard.sh` (internally: `gen_tokens.py` 4096/4095/5000 → `./build-deepseek/strata --native $PACK --tokens $T --max-new … --max-context …`) | gfx1150-inference | 0 | `artifacts/fit-guard-summary.txt`, `artifacts/guard/*.txt` |
-| 4 | `bash workflow/evidence/HO-STRATA-019/scripts/gate_regress.sh` (oracle ×3, engine ×3, Qwen ×2 builds, both tests, `build-hip` re-hash) | Strata (via script) | 0 | `artifacts/regress-summary.txt`, `artifacts/runs/*` |
+| 4 | `bash workflow/evidence/HO-STRATA-019/scripts/gate_regress.sh` (oracle ×3, engine ×3, Qwen ×2 builds, both tests, `build-hip` re-hash) — **RW-1**: script fixed in `de80dfa` to resolve `SCRIPT_DIR` before its `cd`; re-run twice, relative from the workflow repo and absolute from `/tmp`, both exit 0 (commands.log §RW-1) | caller cwd (script `cd`s to Strata) | 0 | `artifacts/regress-summary.txt`, `artifacts/runs/*` |
 | 5 | `python3 workflow/evidence/HO-STRATA-019/scripts/gate_check.py /tmp/opencode/HO-STRATA-019/runs` | gfx1150-inference | 0 | `artifacts/token-gate.txt` |
 | 6 | `git format-patch 3c2f89555..HEAD` → `patches/0005-ds-fit-guard.patch` | Strata | 0 | `patches/0005-ds-fit-guard.patch` |
 | 7 | worktree `baf16363` + `git apply` 0001…0004 + `git apply --check` 0005 + tree-hash identity | apply-check worktree | all 0 | `patches/apply-check.txt` |
@@ -92,6 +92,20 @@ note are in `hashes-notes.txt`. Key inputs:
   otherwise".
 - `build-hip/` was not rebuilt (rail); `build-deepseek` rebuilt once
   (hash change `8b84f55a…` → `3a763ad6…` expected per handoff §3).
+- **RW-HO-STRATA-019-1 (QAQC FAIL, evidence reproducibility only).** The
+  driver `scripts/gate_regress.sh` resolved `gate_check.py` **after** its
+  `cd "$STRATA"`, so the relative invocation recorded in `commands.log`
+  failed when QAQC ran it verbatim (script exit 1; raw QAQC capture
+  `/tmp/opencode/qaqc019-regress.txt`) — the stored artifacts came from an
+  absolute-path invocation, breaking command↔run agreement. Fixed by
+  resolving `SCRIPT_DIR` from `BASH_SOURCE` before any `cd` (commit
+  `de80dfa`; same one-line hardening applied to `test_fit_guard.sh` for its
+  `GEN` path — F-2, preventive). The driver was then re-run **twice** with
+  the fixed script, relative-from-the-repo and absolute-from-`/tmp`, and
+  `regress-summary.txt`/`token-gate.txt`/`hashes.txt` refreshed from those
+  runs (commands.log §RW-1). No AC substance changed: the guard, the Strata
+  commits, the binaries and every AC-1…AC-9 measurement stand as first
+  recorded; QAQC independently reproduced them all (§1 of the RW).
 - One profile for every claim: gfx1150 · deepseek-moe-16b-base Q4_K_M
   `f00ecd83…` · engine `3a763ad6…` · prompts P1/P2/P3 (gate) and the
   `gen_tokens.py` cycle pattern (refusals). No performance or quality claim.

@@ -1,0 +1,19 @@
+# RW-HO-STRATA-019-1 re-run 2 (absolute invocation from a DIFFERENT cwd=/tmp) @ 2026-12-01T23:01:54Z
+$ cd /tmp && bash /home/kupipi/Documents/git/gfx1150-inference/workflow/evidence/HO-STRATA-019/scripts/gate_regress.sh
+driver exit: 0
+qwen build-deepseek/strata exit: 0 | ids: 32
+qwen build-hip/strata exit: 0 | ids: 32
+cmp deepseek-vs-hip: identical
+d58ee2398596d1a100c15d5b9459e24bd86854cb5e5fb7ce88dbc6c7ed9f5858  build-hip/strata
+regress summary: 0 failures
+gate tail: TOKEN GATE: PASS (0/48)
+gate_check exit: 0
+# F-2: fit-guard from /tmp (absolute script; scratch OUT so bundle artifacts stay untouched)
+$ cd /tmp && OUT=/tmp/opencode/HO-STRATA-019/rw1-fitguard bash /home/kupipi/Documents/git/gfx1150-inference/workflow/evidence/HO-STRATA-019/scripts/test_fit_guard.sh
+fit-guard exit: 0
+PASS refuse_4096_1: prompt=4096 max-new=1 max-context=4096 -> exit 2, named refusal, no 'after model load', 119 ms (< 5000 ms)
+PASS refuse_4095_2: prompt=4095 max-new=2 max-context=4096 -> exit 2, named refusal, no 'after model load', 99 ms (< 5000 ms)
+PASS refuse_5000_1: prompt=5000 max-new=1 max-context=5000 -> exit 2, named refusal, no 'after model load', 101 ms (< 5000 ms)
+PASS refuse_5_5000: prompt=5 max-new=5000 max-context=5000 -> exit 2, named refusal, no 'after model load', 100 ms (< 5000 ms)
+PASS positive_5_64: exit 0, 64 tokens, first 16 == signed S5 P1, 76568 ms
+fit-guard summary: 5/5 cases passed, 0 failed

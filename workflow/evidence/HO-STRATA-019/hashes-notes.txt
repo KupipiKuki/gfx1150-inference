@@ -22,7 +22,10 @@ Row notes: the handoff pin is the **CODER_DONE contract + record** (state line,
 §9 checkboxes, §10 receiver signature, §11 log, §12 task map, §13
 CODER_TO_QAQC) frozen at the capture commit `c055ff87`; later commits on this
 branch add only bundle-gate files (`manifest.md`, `hashes.txt`,
-`hashes-notes.txt`, `artifacts/check_bundle.txt`), never handoff text.
+`hashes-notes.txt`, `artifacts/check_bundle.txt`) and **one additive §11
+rework-closed line** for RW-HO-STRATA-019-1 (the pin verifies the pinned
+commit's blob, so the later line does not affect it), never handoff
+substance.
 `check_bundle.py` is the gate itself — its digest equals the HO-016/HO-017
 pins: the tool did not change between handoffs. `generated-token-ids.txt` is
 the AC-5 reference (also pinned in HO-017, same digest). The two

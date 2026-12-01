@@ -174,6 +174,22 @@ that the guard fires before allocation. Keep them verbatim.
   guard's inequality). No arithmetic/prompt/greedy/pack/token change; no
   perf or quality claim — the timing figures are refusal-path wall-clock
   only.
+- 2026-12-01 coder-primary: **RW-HO-STRATA-019-1 acknowledged and closed**
+  (evidence reproducibility only; the guard and AC-1…AC-9 substance are
+  undisputed and QAQC-reproduced). Fixed `scripts/gate_regress.sh` to resolve
+  `SCRIPT_DIR` from `BASH_SOURCE` **before** its `cd "$STRATA"` (the recorded
+  relative invocation failed for QAQC: raw `/tmp/opencode/qaqc019-regress.txt`,
+  driver exit 1, `can't open file '/gate_check.py'`), and the same one-line
+  hardening in `scripts/test_fit_guard.sh` (F-2, preventive). Fix commit
+  `de80dfa`. Re-ran the driver **twice** — relative from
+  `gfx1150-inference` and absolute from `/tmp` — both exit 0,
+  `regress summary: 0 failures`, `TOKEN GATE: PASS (0/48)`; fit-guard re-check
+  from `/tmp` exit 0, 5/5. The fresh outputs `cmp` **byte-identical** to the
+  stored `artifacts/token-gate.txt` / `artifacts/regress-summary.txt` — the
+  recorded command and the artifact now agree in the recorded form.
+  Re-records: commands.log §RW-1, manifest §1 cmd 4 + §4 note, raw captures
+  `artifacts/rw1-*.txt`. No Strata/binary/AC-substance change; state stays
+  `CODER_DONE` pending QAQC re-check.
 
 ## 12. Task map after this handoff
 

@@ -73,7 +73,16 @@ bash workflow/evidence/HO-STRATA-019/scripts/test_fit_guard.sh > /tmp/opencode/H
 grep '^gen: ' /tmp/opencode/HO-STRATA-019/guard/positive_5_64.txt | head -1 | cut -c1-120   # starts 8913 13 185 40619 …
 
 # ---------------------------------------------------------------- AC-4..AC-6 regressions
-bash workflow/evidence/HO-STRATA-019/scripts/gate_regress.sh > /tmp/opencode/HO-STRATA-019/regress-summary.txt 2>&1   # exit 0
+# RW-HO-STRATA-019-1 correction: the run that produced artifacts/regress-summary.txt
+# at CODER_DONE used the ABSOLUTE script path from cwd gfx1150-inference
+# (bash /home/kupipi/Documents/git/gfx1150-inference/workflow/evidence/HO-STRATA-019/scripts/gate_regress.sh);
+# this line previously recorded the relative form, which failed for QAQC (old
+# script resolved gate_check.py AFTER `cd "$STRATA"`, so relative $0 broke).
+# QAQC raw failure: /tmp/opencode/qaqc019-regress.txt (driver exit 1, "FAIL
+# token gate", "can't open file '/gate_check.py'"). Fixed in commit de80dfa
+# (SCRIPT_DIR resolved before any cd, both drivers); the recorded and re-run
+# invocations below now agree.
+bash workflow/evidence/HO-STRATA-019/scripts/gate_regress.sh > /tmp/opencode/HO-STRATA-019/regress-summary.txt 2>&1   # exit 0 — post-fix form (re-runs in the RW-1 section below)
 # oracle x3 (env LD_LIBRARY_PATH=$LIBORACLE $ORACLE --model $PACK --tokens $T --n 16) and
 # engine x3 (LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib ./build-deepseek/strata --native $PACK --tokens $T --max-new 16),
 # P1/P2/P3 = HO-016 prompts; no logits dumps (token lines are dump-independent — HO-016 ac7-nodump precedent).
@@ -119,4 +128,23 @@ cp /tmp/opencode/HO-STRATA-019/cb3.txt workflow/evidence/HO-STRATA-019/artifacts
 python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-019 --strict > /tmp/opencode/HO-STRATA-019/cb4.txt 2>&1   # iter 5: exit 0, PASS (68 checks, 0 warnings)
 cmp /tmp/opencode/HO-STRATA-019/cb4.txt workflow/evidence/HO-STRATA-019/artifacts/check_bundle.txt   # exit 0 = FIXED POINT (68 checks, 0 warnings)
 grep -c '^PASS' workflow/evidence/HO-STRATA-019/artifacts/check_bundle.txt   # 68
+
+# ---------------------------------------------------------------- RW-HO-STRATA-019-1 (QAQC FAIL: driver reproducibility)
+# Finding: gate_regress.sh resolved gate_check.py AFTER cd "$STRATA"; the recorded
+# relative invocation failed for QAQC (exit 1; raw: /tmp/opencode/qaqc019-regress.txt).
+git show --oneline -s de80dfa   # fix commit: SCRIPT_DIR via BASH_SOURCE before any cd, both scripts
+bash -n workflow/evidence/HO-STRATA-019/scripts/gate_regress.sh        # exit 0
+bash -n workflow/evidence/HO-STRATA-019/scripts/test_fit_guard.sh      # exit 0
+# re-run 1 — recorded form verbatim (relative, cwd = gfx1150-inference):
+bash workflow/evidence/HO-STRATA-019/scripts/gate_regress.sh > /tmp/opencode/HO-STRATA-019/rw1-regress-r1-driver.txt 2>&1   # driver exit 0; "regress summary: 0 failures"; TOKEN GATE: PASS (0/48); gate_check exit 0
+# re-run 2 — cwd-independence (absolute script path, cwd = /tmp):
+cd /tmp; bash /home/kupipi/Documents/git/gfx1150-inference/workflow/evidence/HO-STRATA-019/scripts/gate_regress.sh > /tmp/opencode/HO-STRATA-019/rw1-regress-r2-driver.txt 2>&1   # driver exit 0; same results
+# F-2 proof (fit-guard from /tmp, absolute, scratch OUT so bundle artifacts untouched):
+cd /tmp; OUT=/tmp/opencode/HO-STRATA-019/rw1-fitguard bash /home/kupipi/Documents/git/gfx1150-inference/workflow/evidence/HO-STRATA-019/scripts/test_fit_guard.sh   # exit 0, 5/5 (refusals 119/99/101/100 ms; positive 76 568 ms)
+# captures -> artifacts/rw1-rerun1.txt, artifacts/rw1-rerun2.txt, artifacts/rw1-fitguard-summary.txt
+# refresh check (DEC-041 §2): the FRESH run outputs are byte-identical to the stored records —
+cmp /tmp/opencode/HO-STRATA-019/token-gate.txt workflow/evidence/HO-STRATA-019/artifacts/token-gate.txt        # exit 0
+cmp /tmp/opencode/HO-STRATA-019/rw1-regress-r2-driver.txt workflow/evidence/HO-STRATA-019/artifacts/regress-summary.txt   # exit 0
+# → command ↔ artifact agreement restored; the stored 0-failures summary is reproducible
+#   from the recorded relative invocation. No Strata/binary/AC-substance change.
 ```
