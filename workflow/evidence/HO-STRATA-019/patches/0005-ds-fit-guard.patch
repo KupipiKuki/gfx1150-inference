@@ -1,0 +1,70 @@
+From 20bd0c5b1bfeff7dee41c1e7d9a6a8d6dca7d4f3 Mon Sep 17 00:00:00 2001
+From: KupipiKuki <masterkookus@gmail.com>
+Date: Mon, 30 Nov 2026 22:32:53 -0500
+Subject: [PATCH] =?UTF-8?q?HO-STRATA-019:=20DeepSeek=20context=20fit=20gua?=
+ =?UTF-8?q?rd=20=E2=80=94=20refuse=20prompt+gen=20>=20min(--max-context,40?=
+ =?UTF-8?q?96)=20before=20load=5Fmodel?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+What: in ds_engine.cu's validation block (before load_model/alloc_buffers),
+compute ctx = min(o.max_context, 4096); if o.max_new > ctx or
+tokens.size() > ctx - o.max_new, print a named, actionable refusal on
+stderr (prompt length, --max-new, the 4096 cap, the remedy) and return 2.
+
+Why: S6 (HO-STRATA-017 §11) found generate.cpp dispatches to
+strata::deepseek::run() (:3711) before the generic fit check (:4931), so a
+request with n_prompt + max_new > 4096 reached alloc_buffers() with the
+4096-row KV cache and the attention read/wrote past its end. The refusal
+happens before any model load or allocation, so nothing is touched.
+
+Evidence: workflow/evidence/HO-STRATA-019/ (gfx1150-inference): refusals
+4096+1 / 4095+2 / 5000+1 exit 2 with no 'after model load' line, <5 s
+each; positive control 5+64 exit 0 with first 16 = signed S5 P1; token
+gate 0/48; Qwen 32 IDs identical to HO-007; model_family_test and
+gguf_geometry_test exit 0; patch 0005 applies on 3c2f89555+0001..0004.
+
+Limits: guard only — no arithmetic, prompt, greedy, pack or token-count
+change; the 4096 clamp is not lifted; build-deepseek rebuilt, build-hip
+untouched (d58ee239…); no performance claim (one profile: gfx1150,
+deepseek-moe-16b-base Q4_K_M f00ecd83…).
+---
+ src/deepseek/ds_engine.cu | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+
+diff --git a/src/deepseek/ds_engine.cu b/src/deepseek/ds_engine.cu
+index 6d578d1e5..050f81b4a 100644
+--- a/src/deepseek/ds_engine.cu
++++ b/src/deepseek/ds_engine.cu
+@@ -692,6 +692,27 @@ int run(int argc, char** argv) {
+         return 2;
+     }
+ 
++    // HO-STRATA-019: context fit guard. alloc_buffers() sizes the KV cache at
++    // max_context = min(--max-context, 4096) rows (see the clamp below), and a
++    // request whose prompt plus generation exceeds that window makes the
++    // attention read/write past the end of the cache (the S6 finding,
++    // HO-STRATA-017 §11).  Refuse such a request here — before load_model()
++    // and before any buffer allocation — so no model is loaded and no KV or
++    // attention buffer is touched.  This is a guard, not a feature: it does
++    // not lift the 4096 clamp and does not change any arithmetic.
++    {
++        const int64_t ctx = std::min<int64_t>(o.max_context, 4096);
++        if (o.max_new > ctx || (int64_t)o.tokens.size() > ctx - o.max_new) {
++            std::fprintf(stderr,
++                "strata-deepseek: context fit guard: prompt %lld tokens + --max-new %lld "
++                "do not fit the effective context window of %lld tokens; the engine caps "
++                "--max-context at 4096 (the KV cache size). "
++                "Remedy: shorten the prompt (--tokens) or reduce --max-new.\n",
++                (long long)o.tokens.size(), (long long)o.max_new, (long long)ctx);
++            return 2;
++        }
++    }
++
+     K::RopeScaling rs;
+     rs.type = K::RopeScalingType::None;
+     rs.freq_base = 10000.0;
+-- 
+2.43.0
+

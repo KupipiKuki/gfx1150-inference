@@ -1,0 +1,17 @@
+# AC-7 diff measurement @ 2026-12-01T22:42:15Z
+$ git diff --stat 3c2f89555 HEAD        # this handoff (0005 delta)
+ src/deepseek/ds_engine.cu | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+
+$ git show --stat --oneline HEAD | head -3
+20bd0c5b1 HO-STRATA-019: DeepSeek context fit guard — refuse prompt+gen > min(--max-context,4096) before load_model
+
+# cumulative through the whole DeepSeek line (baf16363..HEAD = 0001+0002+0003+0004+0005):
+$ git diff --stat baf16363 HEAD
+ src/deepseek/ds_main.cpp                 |    4 +
+ src/program/generate.cpp                 |   57 +-
+ tests/core/model_family_test.cpp         |  163 ++++-
+ 15 files changed, 1803 insertions(+), 33 deletions(-)
+
+# untracked files in bundle dir (none expected in repo):
+clean: 0

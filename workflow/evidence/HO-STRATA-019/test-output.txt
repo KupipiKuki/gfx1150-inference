@@ -1,0 +1,190 @@
+# test-output.txt — HO-STRATA-019 (DeepSeek context fit guard)
+# Raw captures, assembled 2026-12-01 from /tmp/opencode/HO-STRATA-019 staging (DEC-041 §2).
+# Engine runs: cwd /home/kupipi/Documents/git/strata, LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib.
+# Exit codes are echoed inline after each command transcript.
+
+================================================================ AC-1 build (tail) + digests
+[  4%] Built target strata_spec
+[ 16%] Built target ggml-base
+[ 16%] Built target strata_core
+[ 20%] Built target strata_quant
+[ 25%] Built target strata_pf_own
+[ 54%] Built target strata_kernels
+[ 66%] Built target ggml-cpu
+[ 66%] Building HIP object CMakeFiles/strata_deepseek.dir/src/deepseek/ds_engine.cu.o
+[ 79%] Built target strata_kernels_cpu
+[ 91%] Built target strata_engine
+[ 95%] Built target strata_prefill
+[ 95%] Built target strata_qwen35
+/home/kupipi/Documents/git/strata/src/deepseek/ds_engine.cu:774:10: warning: unused variable 'teacher_mode' [-Wunused-variable]
+  774 |     bool teacher_mode = false;
+      |          ^~~~~~~~~~~~
+1 warning generated when compiling for gfx1150.
+/home/kupipi/Documents/git/strata/src/deepseek/ds_engine.cu:774:10: warning: unused variable 'teacher_mode' [-Wunused-variable]
+  774 |     bool teacher_mode = false;
+      |          ^~~~~~~~~~~~
+1 warning generated when compiling for host.
+[ 95%] Linking HIP static library libstrata_deepseek.a
+[100%] Built target strata_deepseek
+[100%] Linking HIP executable strata
+[100%] Built target strata
+Built target model_family_test
+Built target gguf_geometry_test
+build exit: 0
+# post-fix digests @ 2026-12-01T03:32:39Z
+d58ee2398596d1a100c15d5b9459e24bd86854cb5e5fb7ce88dbc6c7ed9f5858  build-hip/strata
+3a763ad6bc8bbb7ebfc3eaa4e1968587796e33787eb8575f37058d707a8dbdd7  build-deepseek/strata
+e12fa2273f80e5bbf459fe616dfbfe2fe12474f458fec045ce4e1f19866046cb  build-deepseek/model_family_test
+af8a8360478c9badc07d1b3d79afbde6fb6907ca92e1dffa0fba9c1e7d35235e  build-deepseek/gguf_geometry_test
+58a7aab61a65f1c45a599db00d58996cda5eeecb965cf58077d0a2fe8ba7f11f  src/deepseek/ds_engine.cu
+
+================================================================ AC-2/AC-3 fit-guard script summary
+PASS refuse_4096_1: prompt=4096 max-new=1 max-context=4096 -> exit 2, named refusal, no 'after model load', 108 ms (< 5000 ms)
+PASS refuse_4095_2: prompt=4095 max-new=2 max-context=4096 -> exit 2, named refusal, no 'after model load', 104 ms (< 5000 ms)
+PASS refuse_5000_1: prompt=5000 max-new=1 max-context=5000 -> exit 2, named refusal, no 'after model load', 105 ms (< 5000 ms)
+PASS refuse_5_5000: prompt=5 max-new=5000 max-context=5000 -> exit 2, named refusal, no 'after model load', 102 ms (< 5000 ms)
+PASS positive_5_64: exit 0, 64 tokens, first 16 == signed S5 P1, 78750 ms
+fit-guard summary: 5/5 cases passed, 0 failed
+(script exit: 0)
+
+================================================================ AC-2 raw transcript: refuse_4096_1 (exit 2)
+strata-deepseek: context fit guard: prompt 4096 tokens + --max-new 1 do not fit the effective context window of 4096 tokens; the engine caps --max-context at 4096 (the KV cache size). Remedy: shorten the prompt (--tokens) or reduce --max-new.
+================================================================ AC-2 raw transcript: refuse_4095_2 (exit 2)
+strata-deepseek: context fit guard: prompt 4095 tokens + --max-new 2 do not fit the effective context window of 4096 tokens; the engine caps --max-context at 4096 (the KV cache size). Remedy: shorten the prompt (--tokens) or reduce --max-new.
+================================================================ AC-2 raw transcript: refuse_5000_1 (exit 2)
+strata-deepseek: context fit guard: prompt 5000 tokens + --max-new 1 do not fit the effective context window of 4096 tokens; the engine caps --max-context at 4096 (the KV cache size). Remedy: shorten the prompt (--tokens) or reduce --max-new.
+================================================================ AC-2 raw transcript: refuse_5_5000 (exit 2)
+strata-deepseek: context fit guard: prompt 5 tokens + --max-new 5000 do not fit the effective context window of 4096 tokens; the engine caps --max-context at 4096 (the KV cache size). Remedy: shorten the prompt (--tokens) or reduce --max-new.
+================================================================ AC-3 raw transcript: positive_5_64 (exit 0)
+strata-deepseek: geometry assertions:
+  n_layers: 28 (want 28) ok
+  n_embd: 2048 (want 2048) ok
+  n_head: 16 (want 16) ok
+  n_head_kv: 16 (want 16) ok
+  n_expert: 64 (want 64) ok
+  n_expert_used: 6 (want 6) ok
+  n_expert_shared: 2 (want 2) ok
+  n_ff: 1408 (want 1408) ok
+  n_dense_first_blocks: 1 (want 1) ok
+  rope_freq_base*1e6: 10000000000 (want 10000000000) ok
+  rms_eps*1e9: 1000 (want 1000) ok
+strata-deepseek: device memory after model load + buffer alloc: used=13648474112 bytes (12.711 GiB), total=49359982592 bytes (45.970 GiB)
+strata-deepseek: dequant spot-check:
+  blk.0.ffn_gate.weight (type 12): max abs diff vs direct dequant = 0.000000e+00
+  blk.1.ffn_down_shexp.weight (type 14): max abs diff vs direct dequant = 0.000000e+00
+  blk.0.ffn_down.weight (type 8): max abs diff vs direct dequant = 0.000000e+00
+  blk.10.ffn_down_exps.weight (type 6): max abs diff vs direct dequant = 0.000000e+00
+strata-deepseek: block-0 input assertion: 69 positions, residual vs direct token_embd row dequant (type 12): max abs diff 0.000000e+00 ok
+gen: 8913 13 185 40619 317 254 6077 280 7239 13 185 40619 317 254 6077 280 7239 13 185 40619 317 254 6077 280 7239 13 185 40619 317 254 6077 280 7239 13 185 40619 317 254 6077 280 7239 13 185 40619 317 254 6077 280 7239 13 185 40619 317 254 6077 280 7239 13 185 40619 317 254 6077 280
+
+================================================================ AC-4 token gate (0/48)
+| Prompt | Engine (fixed build) | Q4_K oracle | Mismatches |
+|---|---|---|---|
+| P1 | 8913 13 185 40619 317 254 6077 280 7239 13 185 40619 317 254 6077 280 | 8913 13 185 40619 317 254 6077 280 7239 13 185 40619 317 254 6077 280 | 0 |
+| P2 | 245 919 270 185 185 185 1558 1097 7 64 11 270 1780 185 300 972 | 245 919 270 185 185 185 1558 1097 7 64 11 270 1780 185 300 972 | 0 |
+| P3 | 3074 11 5501 11 285 10421 13 185 549 6663 8247 418 254 8247 344 2977 | 3074 11 5501 11 285 10421 13 185 549 6663 8247 418 254 8247 344 2977 | 0 |
+
+Mismatches total: 0  (engine vs Q4_K oracle, 3 prompts x 16 greedy tokens)
+fresh engine gen lines == signed HO-016 AC-3 references: 3/3
+P1 == HO-STRATA-010 run1.txt reference line: yes
+fresh engine AND oracle lines identical to the stored HO-016 artifacts: 3/3
+TOKEN GATE: PASS (0/48)
+gate_check exit: 0
+
+---------------------------------------------------------------- AC-4 raw gen lines (engine / q4k oracle)
+-- engine p1
+$ env LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib ./build-deepseek/strata --native /home/kupipi/.cache/huggingface/hub/models--Lucy-in-the-Sky--deepseek-moe-16b-base-Q4_K_M-GGUF/snapshots/1f2b397cdb560ffb519aa8371d2f9eebae50d34d/deepseek-moe-16b-base-q4_k_m.gguf --tokens 549,6077,280,7239,317 --max-new 16
+exit: 0
+gen: 8913 13 185 40619 317 254 6077 280 7239 13 185 40619 317 254 6077 280
+-- q4k  p1
+$ env LD_LIBRARY_PATH=/tmp/opencode/llama-ref/build/bin /tmp/opencode/oracle_s5 --model /home/kupipi/.cache/huggingface/hub/models--Lucy-in-the-Sky--deepseek-moe-16b-base-Q4_K_M-GGUF/snapshots/1f2b397cdb560ffb519aa8371d2f9eebae50d34d/deepseek-moe-16b-base-q4_k_m.gguf --tokens 549,6077,280,7239,317 --n 16
+exit: 0
+gen: 8913 13 185 40619 317 254 6077 280 7239 13 185 40619 317 254 6077 280
+-- engine p2
+$ env LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib ./build-deepseek/strata --native /home/kupipi/.cache/huggingface/hub/models--Lucy-in-the-Sky--deepseek-moe-16b-base-Q4_K_M-GGUF/snapshots/1f2b397cdb560ffb519aa8371d2f9eebae50d34d/deepseek-moe-16b-base-q4_k_m.gguf --tokens 1558,962,7,64,11,270,1780,185,300,972 --max-new 16
+exit: 0
+gen: 245 919 270 185 185 185 1558 1097 7 64 11 270 1780 185 300 972
+-- q4k  p2
+$ env LD_LIBRARY_PATH=/tmp/opencode/llama-ref/build/bin /tmp/opencode/oracle_s5 --model /home/kupipi/.cache/huggingface/hub/models--Lucy-in-the-Sky--deepseek-moe-16b-base-Q4_K_M-GGUF/snapshots/1f2b397cdb560ffb519aa8371d2f9eebae50d34d/deepseek-moe-16b-base-q4_k_m.gguf --tokens 1558,962,7,64,11,270,1780,185,300,972 --n 16
+exit: 0
+gen: 245 919 270 185 185 185 1558 1097 7 64 11 270 1780 185 300 972
+-- engine p3
+$ env LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib ./build-deepseek/strata --native /home/kupipi/.cache/huggingface/hub/models--Lucy-in-the-Sky--deepseek-moe-16b-base-Q4_K_M-GGUF/snapshots/1f2b397cdb560ffb519aa8371d2f9eebae50d34d/deepseek-moe-16b-base-q4_k_m.gguf --tokens 21477,6663,8247,418 --max-new 16
+exit: 0
+gen: 3074 11 5501 11 285 10421 13 185 549 6663 8247 418 254 8247 344 2977
+-- q4k  p3
+$ env LD_LIBRARY_PATH=/tmp/opencode/llama-ref/build/bin /tmp/opencode/oracle_s5 --model /home/kupipi/.cache/huggingface/hub/models--Lucy-in-the-Sky--deepseek-moe-16b-base-Q4_K_M-GGUF/snapshots/1f2b397cdb560ffb519aa8371d2f9eebae50d34d/deepseek-moe-16b-base-q4_k_m.gguf --tokens 21477,6663,8247,418 --n 16
+exit: 0
+gen: 3074 11 5501 11 285 10421 13 185 549 6663 8247 418 254 8247 344 2977
+
+================================================================ AC-5 Qwen regression (32 ids, both builds)
+qwen build-deepseek/strata exit: 0 | ids: 32
+qwen build-hip/strata exit: 0 | ids: 32
+cmp deepseek-vs-hip: identical
+d58ee2398596d1a100c15d5b9459e24bd86854cb5e5fb7ce88dbc6c7ed9f5858  build-hip/strata
+regress summary: 0 failures
+-- build-deepseek run
+$ env LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib ./build-deepseek/strata --native /home/kupipi/Documents/models/gguf/qwen3.6-35b-a3b/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf --tokens 760,6511,314,9338,369 --n 32 --max-context 1024
+exit: 0
+11751 11 264 3177 34756 364 1141 25438 57902 1680 430 279 242476 300 21262 11 279 9440 46890 15849 11 321 279 42027 9141 368 54832 13 11751 369 1048 10919
+-- build-hip run
+$ env LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib ./build-hip/strata --native /home/kupipi/Documents/models/gguf/qwen3.6-35b-a3b/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf --tokens 760,6511,314,9338,369 --n 32 --max-context 1024
+exit: 0
+11751 11 264 3177 34756 364 1141 25438 57902 1680 430 279 242476 300 21262 11 279 9440 46890 15849 11 321 279 42027 9141 368 54832 13 11751 369 1048 10919
+diff build-deepseek vs HO-007 exit: 0 (expect 0)
+d58ee2398596d1a100c15d5b9459e24bd86854cb5e5fb7ce88dbc6c7ed9f5858  build-hip/strata
+
+================================================================ AC-6 tests
+-- model_family_test
+$ ./build-deepseek/model_family_test
+exit: 0
+  qwen35moe parity test geometry reads                                                       ok
+  --parity-run without --dump-layers is refused (supported qwen35moe)                        ok
+ALL PASSED
+-- gguf_geometry_test
+$ ./build-deepseek/gguf_geometry_test
+exit: 0
+  a file without general.architecture says so                                                ok
+gguf_geometry_test: all passed
+
+================================================================ AC-7 patch export + apply-check
+-- patch sha256 (file itself; also in hashes.txt)
+8f70aed297aa503d23c498292445d13562efa5abe8e490154b24ce041459df20  patches/0005-ds-fit-guard.patch
+# apply-check for 0005-ds-fit-guard.patch on baf16363 + 0001 + 0002 + 0003 + 0004 @ 2026-12-01T22:42:05Z
+# series files:
+9a7b280f5d8c8e2bd22e6b9e908b1bf9a4ae9ed599d611cf16e45dccf1c4e869  /home/kupipi/Documents/git/gfx1150-inference/workflow/evidence/HO-STRATA-012/patches/0001-deepseek-family.patch
+8ddc25b04396acca2dbb91664aabef59c83afb04515b64be1fe699bb646f7c16  /home/kupipi/Documents/git/gfx1150-inference/workflow/evidence/HO-STRATA-014/patches/0002-s4-forward.patch
+e14271eb7574d5c1b48213fecc1c14174312b9d63ea8c6d4676cf30386676f30  /home/kupipi/Documents/git/gfx1150-inference/workflow/evidence/HO-STRATA-015/patches/0003-s4b-moe.patch
+cc47072134fefbac99397fa2ffb5fc9de9316be228ec2698762368c32484ea08  /home/kupipi/Documents/git/gfx1150-inference/workflow/evidence/HO-STRATA-016/patches/0004-s5-tokens.patch
+$ git worktree add --detach /tmp/opencode/ho019-apply-check baf16363
+worktree add exit: 0
+0001 apply exit: 0
+0002 apply exit: 0
+0003 apply exit: 0
+0004 apply exit: 0
+$ git apply --check /tmp/opencode/HO-STRATA-019/patches/0005-ds-fit-guard.patch
+0005 apply --check exit: 0
+# tree identity: series(baf16363+0001..0004) vs 3c2f89555 (patches touch the working tree only, so stage first;
+#   a plain 'git diff 3c2f89555' at this point would misreport the new files as deleted against the stale index)
+series tree: 515815d5924dc2657c6524ea8ce8d5bf194107c7
+3c2f89555  : 515815d5924dc2657c6524ea8ce8d5bf194107c7
+TREE IDENTITY: exact — the series reconstructs 3c2f89555, the base 0005 was exported from
+
+================================================================ AC-7 diff measurement
+# AC-7 diff measurement @ 2026-12-01T22:42:15Z
+$ git diff --stat 3c2f89555 HEAD        # this handoff (0005 delta)
+ src/deepseek/ds_engine.cu | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+
+$ git show --stat --oneline HEAD | head -3
+20bd0c5b1 HO-STRATA-019: DeepSeek context fit guard — refuse prompt+gen > min(--max-context,4096) before load_model
+
+# cumulative through the whole DeepSeek line (baf16363..HEAD = 0001+0002+0003+0004+0005):
+$ git diff --stat baf16363 HEAD
+ src/deepseek/ds_main.cpp                 |    4 +
+ src/program/generate.cpp                 |   57 +-
+ tests/core/model_family_test.cpp         |  163 ++++-
+ 15 files changed, 1803 insertions(+), 33 deletions(-)
+
+# untracked files in bundle dir (none expected in repo):
+clean: 0

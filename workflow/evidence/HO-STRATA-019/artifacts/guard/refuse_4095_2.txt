@@ -1,0 +1,1 @@
+strata-deepseek: context fit guard: prompt 4095 tokens + --max-new 2 do not fit the effective context window of 4096 tokens; the engine caps --max-context at 4096 (the KV cache size). Remedy: shorten the prompt (--tokens) or reduce --max-new.

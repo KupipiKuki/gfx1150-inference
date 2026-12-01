@@ -4,7 +4,7 @@
 |---|---|
 | **ID** | HO-STRATA-019 |
 | **Type** | ARCHITECT_TO_CODER |
-| **State** | **IN_PROGRESS** (2026-11-30) — accepted by `coder-primary`; small safety fix; no arithmetic change |
+| **State** | **CODER_DONE** (2026-11-30/12-01) — guard implemented; AC-1…AC-9 run, evidence bundle assembled |
 | **Created / updated (UTC)** | 2026-11-30 / 2026-11-30 |
 | **From → To** | Architect → Primary Coder (`coder-primary`) |
 | **Work package** | `strata-019-ds-fit-guard` |
@@ -122,12 +122,12 @@ that the guard fires before allocation. Keep them verbatim.
 
 ## 9. Definition of Done
 
-- [ ] AC-1…AC-9 run; raw output in `test-output.txt`
-- [ ] The three refusals and the positive control captured
-- [ ] Token gate 0/48; Qwen 32 IDs; tests green; `build-hip` untouched
-- [ ] Patch 0005 exported and applies
-- [ ] `check_bundle --strict` PASS, fixed point
-- [ ] `CODER_DONE`; the `CODER_TO_QAQC` record attached
+- [x] AC-1…AC-9 run; raw output in `test-output.txt`
+- [x] The three refusals and the positive control captured (`artifacts/guard/`, exit 2 + named message + no `after model load` + 108/104/105 ms; positive 64 tokens, first 16 = S5 P1)
+- [x] Token gate 0/48; Qwen 32 IDs; tests green; `build-hip` untouched (`artifacts/token-gate.txt`, `artifacts/runs/`)
+- [x] Patch 0005 exported and applies (`patches/0005-ds-fit-guard.patch`, `patches/apply-check.txt` — tree-identity exact)
+- [x] `check_bundle --strict` PASS, fixed point (`artifacts/check_bundle.txt`)
+- [x] `CODER_DONE`; the QAQC handoff record attached (§13)
 
 ## 10. Signatures
 
@@ -149,12 +149,37 @@ that the guard fires before allocation. Keep them verbatim.
   `src/deepseek/ds_engine.cu` blob digest at base `9f49e0b2…` equals the
   HO-STRATA-017 pin — same reviewed tree). `build-deepseek/strata` pre-change
   digest `8b84f55a…` equals the handoff §3 value.
+- 2026-11-30 coder-primary: **CODER_DONE**. Guard added in `ds_engine.cu`
+  validation block (+21/−0, the only file touched) → Strata `20bd0c5b1` on
+  `strata-019-ds-fit-guard`. `build-deepseek` rebuilt (engine now
+  `3a763ad6…`; `build-hip` re-hashed after all runs = `d58ee239…`, never
+  rebuilt). AC-2: `4096+1`/`4095+2`/`5000+1` exit **2** with the named
+  refusal, no `after model load`, 108/104/105 ms (plus a 4th beyond-spec
+  case `5+5000` covering the `max_new > ctx` branch, 102 ms). AC-3:
+  `5+64` exit 0, 64 ids, first 16 = signed S5 P1 — script exit 0, **5/5
+  cases**. AC-4: token gate
+  **0/48**, fresh lines identical to the stored HO-016 artifacts. AC-5:
+  Qwen 32 ids on `build-deepseek` diff-exit-0 vs HO-007 and cmp-identical
+  to the `build-hip` run. AC-6: both tests exit 0. AC-7: patch 0005
+  exported, `git apply --check` exit 0 on `baf16363`+`0001…0004`;
+  **tree identity exact** — the series reconstructs `3c2f89555`
+  (`515815d5…`), so the check runs against the byte-for-byte base.
+  Cumulative `baf16363..HEAD`: 15 files, +1,803/−33. AC-8:
+  `check_bundle --strict` PASS at fixed point (see
+  `artifacts/check_bundle.txt`). **Limits:** the optional
+  `--max-context` clamp notice was not added (the refusal already names
+  the 4096 cap; §1 says "do not add noise otherwise"); no boundary-accept
+  run at exactly `n_prompt + max_new = 4096` (would need the full ~79 s+
+  prefill path; acceptance is proven by the positive control and the
+  guard's inequality). No arithmetic/prompt/greedy/pack/token change; no
+  perf or quality claim — the timing figures are refusal-path wall-clock
+  only.
 
 ## 12. Task map after this handoff
 
 | Stage | Handoff | Gate | State |
 |---|---|---|---|
-| **OOB guard** | **this file** | refusal before allocation; 0/48; Qwen identical | **READY** |
+| **OOB guard** | **this file** | refusal before allocation; 0/48; Qwen identical | **CODER_DONE** |
 | Performance | HO-STRATA-020 (next) | the 0.88 / 0.30 baseline → a measured improvement | not written |
 | OLMoE | HO-STRATA-018 (held) | tokenizer + family path (DEC-032) | held |
 
@@ -163,8 +188,9 @@ that the guard fires before allocation. Keep them verbatim.
 | Field | Value |
 |---|---|
 | From → To | Primary Coder → QAQC |
-| Date (UTC) | |
-| Branch (workflow) | `wp/strata-019-ds-fit-guard` |
-| Branch (Strata) | `strata-019-ds-fit-guard` @ |
+| Date (UTC) | 2026-12-01 |
+| Branch (workflow) | `wp/strata-019-ds-fit-guard` (base `main` @ `76e734e`; acceptance commit `3442133`, capture commit: see `hashes-notes.txt` §Commit pins) |
+| Branch (Strata) | `strata-019-ds-fit-guard` @ `20bd0c5b1bfeff7dee41c1e7d9a6a8d6dca7d4f3` (cut from `strata-016-deepseek-s5` @ `3c2f89555`; diff 1 file +21/−0) |
 | Evidence | `workflow/evidence/HO-STRATA-019/` |
-| Gate results | |
+| Gate results | AC-1 build exit 0, patch applies (`git apply --check` exit 0, tree identity exact) · AC-2 three refusals exit 2, named message, no `after model load`, 108/104/105 ms (+ 4th branch case 102 ms) · AC-3 positive `5+64` exit 0, 64 ids, first 16 = S5 P1 · AC-4 token gate 0/48 · AC-5 Qwen 32 ids == HO-007 (diff exit 0; `build-hip` `d58ee239…` unchanged) · AC-6 `model_family_test`/`gguf_geometry_test` exit 0 · AC-7 only `src/deepseek/ds_engine.cu` · AC-8 `check_bundle --strict` PASS fixed point · AC-9 guard-only, no claim |
+| QAQC must re-run | `bash workflow/evidence/HO-STRATA-019/scripts/test_fit_guard.sh` (exit 0; the refusal transcripts must match `artifacts/guard/*.txt` byte-for-byte apart from the positive-run timing) · `bash …/scripts/gate_regress.sh` + `python3 …/scripts/gate_check.py …/runs` (0/48) · `git apply --check patches/0005-ds-fit-guard.patch` on a `baf16363`+`0001…0004` worktree · `sha256sum build-hip/strata` (must be `d58ee239…`) · `python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-019 --strict` |
