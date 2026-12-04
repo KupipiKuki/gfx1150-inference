@@ -127,3 +127,31 @@ python3 workflow/evidence/HO-STRATA-020/scripts/per_position.py <p1024_kernel_tr
 python3 - <<'PY'   # -> artifacts/kernel-stats-p1024.txt (from p1024_kernel_stats.csv)
 PY
 #   k_mha_decode 842.53 s = 54.6% of that wall (vs 0.6% in the 16-token run)
+
+# ---------------------------------------------------------------- AC-7 check_bundle fixed point
+python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-020 --strict > /tmp/opencode/HO-STRATA-020/cb1.txt   # exit 0; PASS (87 checks, 0 warnings)
+cp /tmp/opencode/HO-STRATA-020/cb1.txt workflow/evidence/HO-STRATA-020/artifacts/check_bundle.txt   # + hashes regen + commit (iter 1)
+python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-020 --strict > /tmp/opencode/HO-STRATA-020/cb2.txt   # exit 0; PASS (88, 0) — +1 B2 line verifying the artifact itself
+cmp /tmp/opencode/HO-STRATA-020/cb2.txt workflow/evidence/HO-STRATA-020/artifacts/check_bundle.txt   # exit 1 (expected: stored was still cb1)
+python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-020 --strict > /tmp/opencode/HO-STRATA-020/cb3.txt   # exit 0; PASS (88 checks, 0 warnings)
+cmp /tmp/opencode/HO-STRATA-020/cb3.txt workflow/evidence/HO-STRATA-020/artifacts/check_bundle.txt   # exit 0  == FIXED POINT
+grep -c '^PASS' workflow/evidence/HO-STRATA-020/artifacts/check_bundle.txt   # 88
+
+# ---------------------------------------------------------------- integrity checks run during assembly
+# (a) a bad pin was caught here: `git show <c>:workflow/evidence/HO-STRATA-019/scripts/walltime_run.py`
+#     -> fatal: path does not exist (the file is under HO-STRATA-017). The empty pipe
+#     had produced e3b0c442… (sha256 of ""), so the row was removed and re-pinned
+#     from the correct 017 path (c16b106b…). Recorded because it is a real trap.
+git cat-file -e "$W:workflow/evidence/HO-STRATA-017/scripts/walltime_run.py"   # exit 0
+# (b) the committed .gz traces decompress byte-identically to the raw files used
+#     for every derived table (digests in hashes-notes.txt):
+gunzip -c workflow/evidence/HO-STRATA-020/artifacts/rocp-gpu16/kernel_trace.csv.gz  | sha256sum   # 4101f4da… OK
+gunzip -c workflow/evidence/HO-STRATA-020/artifacts/rocp-gpu16/hip_api_trace.csv.gz | sha256sum   # b8b12978… OK
+gunzip -c workflow/evidence/HO-STRATA-020/artifacts/rocp-gpu128/kernel_trace.csv.gz | sha256sum   # 217dc180… OK
+# (c) prompt argv digests were computed, not assumed (the first written values were
+#     wrong and were replaced by these verified ones):
+python3 -c "import hashlib;P=[549,6077,280,7239,317]
+for N in (128,1024):
+    s=','.join(str(P[i%5]) for i in range(N)); print(N, hashlib.sha256(s.encode()).hexdigest())"
+#   128  -> 176c53103197288a326d5d66a27f460c13172a7f8a801e81740b4f705b54bb33
+#   1024 -> 01b9d4e96391b0a5c1070df9522ef4d58b48f3d77107969db249340498678435
