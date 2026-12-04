@@ -1,0 +1,150 @@
+# commands.log — HO-STRATA-019 (DeepSeek context fit guard)
+
+All engine commands run from `/home/kupipi/Documents/git/strata` with
+`LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib`. Bundle commands run from
+`/home/kupipi/Documents/git/gfx1150-inference`. Captures write to
+`/tmp/opencode/HO-STRATA-019` first, then are copied into the bundle
+(DEC-041 §2). Non-zero-exit commands are joined with `;`, never `&&`.
+
+Strata branch `strata-019-ds-fit-guard`, cut from `strata-016-deepseek-s5`
+@ `3c2f89555ad5723e4ecfa8e1995fc8921d93b556` (tree clean). Workflow branch
+`wp/strata-019-ds-fit-guard` @ base `main` `76e734e`.
+
+```bash
+# ---------------------------------------------------------------- environment
+uname -r                 # 7.0.0-42-generic
+python3 --version        # Python 3.14.10
+hipcc --version          # HIP 7.16.26385-0000000, AMD clang 24.0.0git
+cmake --version          # 3.28.3
+gcc --version            # 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1)
+nproc                    # 24
+# capture -> artifacts/env.txt
+
+# ---------------------------------------------------------------- paths
+PACK=/home/kupipi/.cache/huggingface/hub/models--Lucy-in-the-Sky--deepseek-moe-16b-base-Q4_K_M-GGUF/snapshots/1f2b397cdb560ffb519aa8371d2f9eebae50d34d/deepseek-moe-16b-base-q4_k_m.gguf
+QWEN=/home/kupipi/Documents/models/gguf/qwen3.6-35b-a3b/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf
+ORACLE=/tmp/opencode/oracle_s5            # built from HO-016 scripts/oracle_s5.cpp against
+LIBORACLE=/tmp/opencode/llama-ref/build/bin  # llama.cpp pin 78e05298 (unchanged, a9575ffd…)
+
+# ---------------------------------------------------------------- acceptance (pre-change pins)
+cd /home/kupipi/Documents/git/strata
+git checkout -b strata-019-ds-fit-guard   # from 3c2f89555, switch line + rev-parse + status -> artifacts/env.txt
+git rev-parse HEAD                        # 3c2f89555ad5723e4ecfa8e1995fc8921d93b556
+git status --porcelain | wc -l            # 0 (clean)
+sha256sum build-hip/strata build-deepseek/strata src/deepseek/ds_engine.cu /tmp/opencode/oracle_s5
+#   d58ee2398596d1a100c15d5b9459e24bd86854cb5e5fb7ce88dbc6c7ed9f5858  build-hip/strata   (signed, never rebuilt)
+#   8b84f55a8332be1340decb94f85fcc49ad6f483ceb9e1889b8d6826b986ae432  build-deepseek/strata (pre-fix, = handoff §3)
+#   9f49e0b23e9ed155550ad36ec7f9faafc87cd70f02e759dd104faee2a6d458dd  src/deepseek/ds_engine.cu (= HO-017 pin for 3c2f89555)
+#   a9575ffd3ae6bde3126b39c1e17b72264dff3169b23c8a1070976d57f691d169  /tmp/opencode/oracle_s5 (= HO-016 pin)
+
+# ---------------------------------------------------------------- AC-1 the fix + build
+# src/deepseek/ds_engine.cu, validation block (after the "--tokens is required"
+# check, before rope/load_model/alloc_buffers):
+#   ctx = std::min<int64_t>(o.max_context, 4096);
+#   if (o.max_new > ctx || (int64_t)o.tokens.size() > ctx - o.max_new)
+#     -> named stderr refusal + return 2
+# (diff: 1 file, +21/-0; see artifacts/ac7-stats.txt)
+cmake --build build-deepseek --target strata model_family_test gguf_geometry_test -j$(nproc)   # exit 0
+# -> artifacts/ac1-build.txt (tail; log is long — full copy kept there)
+sha256sum build-hip/strata build-deepseek/strata build-deepseek/model_family_test build-deepseek/gguf_geometry_test src/deepseek/ds_engine.cu
+#   d58ee2398596d1a100c15d5b9459e24bd86854cb5e5fb7ce88dbc6c7ed9f5858  build-hip/strata   (unchanged — never rebuilt)
+#   3a763ad6bc8bbb7ebfc3eaa4e1968587796e33787eb8575f37058d707a8dbdd7  build-deepseek/strata (post-fix)
+#   e12fa2273f80e5bbf459fe616dfbfe2fe12474f458fec045ce4e1f19866046cb  build-deepseek/model_family_test
+#   af8a8360478c9badc07d1b3d79afbde6fb6907ca92e1dffa0fba9c1e7d35235e  build-deepseek/gguf_geometry_test
+#   58a7aab61a65f1c45a599db00d58996cda5eeecb965cf58077d0a2fe8ba7f11f  src/deepseek/ds_engine.cu (fixed)
+git add src/deepseek/ds_engine.cu; git commit   # -> 20bd0c5b1 (subject "HO-STRATA-019: …"); branch strata-019-ds-fit-guard
+
+# ---------------------------------------------------------------- generator digests (AC-2 argvs)
+# gen_tokens.py: token[i] = P1[i % 5], P1 = 549,6077,280,7239,317 (HO-017 convention)
+python3 workflow/evidence/HO-STRATA-019/scripts/gen_tokens.py 4096 | tr -d '\n' | sha256sum   # cc4008bb… argv(4096)
+python3 workflow/evidence/HO-STRATA-019/scripts/gen_tokens.py 4095 | tr -d '\n' | sha256sum   # 0373ff1a… argv(4095)
+python3 workflow/evidence/HO-STRATA-019/scripts/gen_tokens.py 5000 | tr -d '\n' | sha256sum   # 3efd852b… argv(5000)
+# (recorded via printf '%s' "$T" | sha256sum — identical: the command substitution strips the newline)
+
+# ---------------------------------------------------------------- AC-2/AC-3 fit-guard test
+bash workflow/evidence/HO-STRATA-019/scripts/test_fit_guard.sh > /tmp/opencode/HO-STRATA-019/fit-guard-summary.txt 2>&1   # exit 0
+# observed (raw transcripts -> artifacts/guard/):
+#   PASS refuse_4096_1: exit 2, named refusal, no 'after model load', 108 ms (< 5000 ms)
+#   PASS refuse_4095_2: exit 2, named refusal, no 'after model load', 104 ms
+#   PASS refuse_5000_1: exit 2, named refusal, no 'after model load', 105 ms   (--max-context 5000 -> window 4096)
+#   PASS refuse_5_5000: exit 2, named refusal, no 'after model load', 102 ms   (max_new > ctx branch; beyond-spec, cheap)
+#   PASS positive_5_64: exit 0, 64 tokens, first 16 == signed S5 P1, 78750 ms  (real 4096-clamped run)
+#   summary: 5/5 passed, 0 failed
+grep '^gen: ' /tmp/opencode/HO-STRATA-019/guard/positive_5_64.txt | head -1 | cut -c1-120   # starts 8913 13 185 40619 …
+
+# ---------------------------------------------------------------- AC-4..AC-6 regressions
+# RW-HO-STRATA-019-1 correction: the run that produced artifacts/regress-summary.txt
+# at CODER_DONE used the ABSOLUTE script path from cwd gfx1150-inference
+# (bash /home/kupipi/Documents/git/gfx1150-inference/workflow/evidence/HO-STRATA-019/scripts/gate_regress.sh);
+# this line previously recorded the relative form, which failed for QAQC (old
+# script resolved gate_check.py AFTER `cd "$STRATA"`, so relative $0 broke).
+# QAQC raw failure: /tmp/opencode/qaqc019-regress.txt (driver exit 1, "FAIL
+# token gate", "can't open file '/gate_check.py'"). Fixed in commit de80dfa
+# (SCRIPT_DIR resolved before any cd, both drivers); the recorded and re-run
+# invocations below now agree.
+bash workflow/evidence/HO-STRATA-019/scripts/gate_regress.sh > /tmp/opencode/HO-STRATA-019/regress-summary.txt 2>&1   # exit 0 — post-fix form (re-runs in the RW-1 section below)
+# oracle x3 (env LD_LIBRARY_PATH=$LIBORACLE $ORACLE --model $PACK --tokens $T --n 16) and
+# engine x3 (LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib ./build-deepseek/strata --native $PACK --tokens $T --max-new 16),
+# P1/P2/P3 = HO-016 prompts; no logits dumps (token lines are dump-independent — HO-016 ac7-nodump precedent).
+# -> artifacts/runs/{q4k,engine}_p{1,2,3}_tokens.txt (+.meta with the exact argv and exit code)
+python3 workflow/evidence/HO-STRATA-019/scripts/gate_check.py /tmp/opencode/HO-STRATA-019/runs   # exit 0
+# -> artifacts/token-gate.txt: TOKEN GATE: PASS (0/48); fresh engine lines == signed HO-016 AC-3 refs 3/3;
+#    P1 == HO-010 run1.txt; fresh engine AND oracle lines identical to the stored HO-016 artifacts 3/3
+# Qwen regression (exact HO-016/HO-017 argv):
+#   ./build-deepseek/strata --native $QWEN --tokens 760,6511,314,9338,369 --n 32 --max-context 1024   # exit 0, 32 ids
+#   ./build-hip/strata      (same argv)                                                                # exit 0, 32 ids
+# diff build-deepseek ids vs workflow/evidence/HO-STRATA-007/artifacts/generated-token-ids.txt: exit 0 (identical)
+# cmp deepseek-vs-hip .ids: identical; sha256sum build-hip/strata after ALL runs: d58ee239… (untouched)
+# -> artifacts/runs/qwen-build-{deepseek,hip}.{txt,txt.meta,txt.ids}, qwen-diff-deepseek.txt, build-hip-after-all.txt
+./build-deepseek/model_family_test   # exit 0, ALL PASSED -> artifacts/runs/model_family_test.txt
+./build-deepseek/gguf_geometry_test  # exit 0, all passed -> artifacts/runs/gguf_geometry_test.txt
+# regress summary: 0 failures
+
+# ---------------------------------------------------------------- patch export + apply-check
+git format-patch 3c2f89555..HEAD -o /tmp/opencode/HO-STRATA-019/patches/ ; mv patches/0001-*.patch patches/0005-ds-fit-guard.patch
+sha256sum patches/0005-ds-fit-guard.patch   # 8f70aed297aa503d23c498292445d13562efa5abe8e490154b24ce041459df20
+git worktree add --detach /tmp/opencode/ho019-apply-check baf16363
+cd /tmp/opencode/ho019-apply-check
+git apply <0001>; git apply <0002>; git apply <0003>; git apply <0004>    # exits 0,0,0,0
+git apply --check /tmp/opencode/HO-STRATA-019/patches/0005-ds-fit-guard.patch   # exit 0
+git add -A; [ "$(git write-tree)" = "$(git rev-parse 3c2f89555^{tree})" ]      # 515815d5… == 515815d5… → TREE IDENTITY exact
+# full transcript (series digests, every exit code, the tree-identity proof) -> patches/apply-check.txt
+git worktree remove --force /tmp/opencode/ho019-apply-check   # after capture
+
+# ---------------------------------------------------------------- AC-7 diff measurement
+git diff --stat 3c2f89555 HEAD    # src/deepseek/ds_engine.cu | 21 +++++++++++++++++++++ — 1 file, +21/-0
+git diff --stat baf16363 HEAD     # 15 files changed, 1803 insertions(+), 33 deletions(-)  (HO-016 cumulative +21)
+# -> artifacts/ac7-stats.txt
+
+# ---------------------------------------------------------------- AC-8 check_bundle fixed point (DEC-041 §2)
+python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-019 --strict > /tmp/opencode/HO-STRATA-019/cb1.txt 2>&1   # exit 0; RESULT: PASS (67 checks, 0 warnings)
+cp /tmp/opencode/HO-STRATA-019/cb1.txt workflow/evidence/HO-STRATA-019/artifacts/check_bundle.txt   # + commit cd741aa (iter 1; hashes regen in f816145)
+python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-019 --strict > /tmp/opencode/HO-STRATA-019/cb2.txt 2>&1   # iter 2: exit 0, RESULT: PASS (68 checks, 0 warnings) — +1 B2 line verifying the artifact itself
+cmp /tmp/opencode/HO-STRATA-019/cb2.txt workflow/evidence/HO-STRATA-019/artifacts/check_bundle.txt   # exit 1 (expected: artifact was still cb1)
+cp /tmp/opencode/HO-STRATA-019/cb2.txt workflow/evidence/HO-STRATA-019/artifacts/check_bundle.txt   # + re-hash + commit be5c50a (iter 3)
+python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-019 --strict > /tmp/opencode/HO-STRATA-019/cb3.txt 2>&1   # iter 3: exit 0, PASS (68, 0 warnings)
+cmp /tmp/opencode/HO-STRATA-019/cb3.txt workflow/evidence/HO-STRATA-019/artifacts/check_bundle.txt   # exit 1 — B2 FINDINGS ORDER differs (cb output follows hashes.txt line order; the two hashes regenerations ordered the cross-bundle reference lines differently; line sets identical)
+cp /tmp/opencode/HO-STRATA-019/cb3.txt workflow/evidence/HO-STRATA-019/artifacts/check_bundle.txt   # + hashes stabilized to the find-order + reference tail + commit 66acdc1 (iter 4)
+python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-019 --strict > /tmp/opencode/HO-STRATA-019/cb4.txt 2>&1   # iter 5: exit 0, PASS (68 checks, 0 warnings)
+cmp /tmp/opencode/HO-STRATA-019/cb4.txt workflow/evidence/HO-STRATA-019/artifacts/check_bundle.txt   # exit 0 = FIXED POINT (68 checks, 0 warnings)
+grep -c '^PASS' workflow/evidence/HO-STRATA-019/artifacts/check_bundle.txt   # 68
+
+# ---------------------------------------------------------------- RW-HO-STRATA-019-1 (QAQC FAIL: driver reproducibility)
+# Finding: gate_regress.sh resolved gate_check.py AFTER cd "$STRATA"; the recorded
+# relative invocation failed for QAQC (exit 1; raw: /tmp/opencode/qaqc019-regress.txt).
+git show --oneline -s de80dfa   # fix commit: SCRIPT_DIR via BASH_SOURCE before any cd, both scripts
+bash -n workflow/evidence/HO-STRATA-019/scripts/gate_regress.sh        # exit 0
+bash -n workflow/evidence/HO-STRATA-019/scripts/test_fit_guard.sh      # exit 0
+# re-run 1 — recorded form verbatim (relative, cwd = gfx1150-inference):
+bash workflow/evidence/HO-STRATA-019/scripts/gate_regress.sh > /tmp/opencode/HO-STRATA-019/rw1-regress-r1-driver.txt 2>&1   # driver exit 0; "regress summary: 0 failures"; TOKEN GATE: PASS (0/48); gate_check exit 0
+# re-run 2 — cwd-independence (absolute script path, cwd = /tmp):
+cd /tmp; bash /home/kupipi/Documents/git/gfx1150-inference/workflow/evidence/HO-STRATA-019/scripts/gate_regress.sh > /tmp/opencode/HO-STRATA-019/rw1-regress-r2-driver.txt 2>&1   # driver exit 0; same results
+# F-2 proof (fit-guard from /tmp, absolute, scratch OUT so bundle artifacts untouched):
+cd /tmp; OUT=/tmp/opencode/HO-STRATA-019/rw1-fitguard bash /home/kupipi/Documents/git/gfx1150-inference/workflow/evidence/HO-STRATA-019/scripts/test_fit_guard.sh   # exit 0, 5/5 (refusals 119/99/101/100 ms; positive 76 568 ms)
+# captures -> artifacts/rw1-rerun1.txt, artifacts/rw1-rerun2.txt, artifacts/rw1-fitguard-summary.txt
+# refresh check (DEC-041 §2): the FRESH run outputs are byte-identical to the stored records —
+cmp /tmp/opencode/HO-STRATA-019/token-gate.txt workflow/evidence/HO-STRATA-019/artifacts/token-gate.txt        # exit 0
+cmp /tmp/opencode/HO-STRATA-019/rw1-regress-r2-driver.txt workflow/evidence/HO-STRATA-019/artifacts/regress-summary.txt   # exit 0
+# → command ↔ artifact agreement restored; the stored 0-failures summary is reproducible
+#   from the recorded relative invocation. No Strata/binary/AC-substance change.
+```

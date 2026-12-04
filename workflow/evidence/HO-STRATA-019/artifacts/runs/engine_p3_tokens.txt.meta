@@ -1,0 +1,2 @@
+$ env LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib ./build-deepseek/strata --native /home/kupipi/.cache/huggingface/hub/models--Lucy-in-the-Sky--deepseek-moe-16b-base-Q4_K_M-GGUF/snapshots/1f2b397cdb560ffb519aa8371d2f9eebae50d34d/deepseek-moe-16b-base-q4_k_m.gguf --tokens 21477,6663,8247,418 --max-new 16
+exit: 0

@@ -1,0 +1,6 @@
+PASS refuse_4096_1: prompt=4096 max-new=1 max-context=4096 -> exit 2, named refusal, no 'after model load', 119 ms (< 5000 ms)
+PASS refuse_4095_2: prompt=4095 max-new=2 max-context=4096 -> exit 2, named refusal, no 'after model load', 99 ms (< 5000 ms)
+PASS refuse_5000_1: prompt=5000 max-new=1 max-context=5000 -> exit 2, named refusal, no 'after model load', 101 ms (< 5000 ms)
+PASS refuse_5_5000: prompt=5 max-new=5000 max-context=5000 -> exit 2, named refusal, no 'after model load', 100 ms (< 5000 ms)
+PASS positive_5_64: exit 0, 64 tokens, first 16 == signed S5 P1, 76568 ms
+fit-guard summary: 5/5 cases passed, 0 failed

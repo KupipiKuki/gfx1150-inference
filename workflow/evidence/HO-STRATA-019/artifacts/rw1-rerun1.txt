@@ -1,0 +1,10 @@
+# RW-HO-STRATA-019-1 re-run 1 (relative invocation, cwd=/home/kupipi/Documents/git/gfx1150-inference) @ 2026-12-01T23:00:11Z
+$ bash workflow/evidence/HO-STRATA-019/scripts/gate_regress.sh
+driver exit: 0
+qwen build-deepseek/strata exit: 0 | ids: 32
+qwen build-hip/strata exit: 0 | ids: 32
+cmp deepseek-vs-hip: identical
+d58ee2398596d1a100c15d5b9459e24bd86854cb5e5fb7ce88dbc6c7ed9f5858  build-hip/strata
+regress summary: 0 failures
+gate tail: TOKEN GATE: PASS (0/48)
+gate_check exit: 0

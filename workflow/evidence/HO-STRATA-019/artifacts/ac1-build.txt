@@ -1,0 +1,33 @@
+[  4%] Built target strata_spec
+[ 16%] Built target ggml-base
+[ 16%] Built target strata_core
+[ 20%] Built target strata_quant
+[ 25%] Built target strata_pf_own
+[ 54%] Built target strata_kernels
+[ 66%] Built target ggml-cpu
+[ 66%] Building HIP object CMakeFiles/strata_deepseek.dir/src/deepseek/ds_engine.cu.o
+[ 79%] Built target strata_kernels_cpu
+[ 91%] Built target strata_engine
+[ 95%] Built target strata_prefill
+[ 95%] Built target strata_qwen35
+/home/kupipi/Documents/git/strata/src/deepseek/ds_engine.cu:774:10: warning: unused variable 'teacher_mode' [-Wunused-variable]
+  774 |     bool teacher_mode = false;
+      |          ^~~~~~~~~~~~
+1 warning generated when compiling for gfx1150.
+/home/kupipi/Documents/git/strata/src/deepseek/ds_engine.cu:774:10: warning: unused variable 'teacher_mode' [-Wunused-variable]
+  774 |     bool teacher_mode = false;
+      |          ^~~~~~~~~~~~
+1 warning generated when compiling for host.
+[ 95%] Linking HIP static library libstrata_deepseek.a
+[100%] Built target strata_deepseek
+[100%] Linking HIP executable strata
+[100%] Built target strata
+Built target model_family_test
+Built target gguf_geometry_test
+build exit: 0
+# post-fix digests @ 2026-12-01T03:32:39Z
+d58ee2398596d1a100c15d5b9459e24bd86854cb5e5fb7ce88dbc6c7ed9f5858  build-hip/strata
+3a763ad6bc8bbb7ebfc3eaa4e1968587796e33787eb8575f37058d707a8dbdd7  build-deepseek/strata
+e12fa2273f80e5bbf459fe616dfbfe2fe12474f458fec045ce4e1f19866046cb  build-deepseek/model_family_test
+af8a8360478c9badc07d1b3d79afbde6fb6907ca92e1dffa0fba9c1e7d35235e  build-deepseek/gguf_geometry_test
+58a7aab61a65f1c45a599db00d58996cda5eeecb965cf58077d0a2fe8ba7f11f  src/deepseek/ds_engine.cu
