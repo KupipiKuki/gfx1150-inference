@@ -99,3 +99,42 @@ bash workflow/evidence/HO-STRATA-021/scripts/apply_check.sh   # exit 0
 #   series(0001..0005) tree c0ba8f6491… == 20bd0c5b1 tree — exact; 0006 apply --check exit 0;
 #   series(0001..0006) tree dccf5b01e4… == 23b4ba47b tree — exact
 # -> patches/apply-check.txt
+
+# ---------------------------------------------------------------- AC-3/AC-6 parity verdict
+bash workflow/evidence/HO-STRATA-021/scripts/parity_check.sh /tmp/opencode/HO-STRATA-021/runs \
+  | tee /tmp/opencode/HO-STRATA-021/parity-512.txt                     # exit 0 (PIPESTATUS)
+#   oracle 512 gen: 280 | engine r1: 280 | engine r2: 280
+#   AC-3 PASS (token identical) | AC-6 PASS (deterministic)
+cmp /tmp/opencode/HO-STRATA-021/runs/engine_p512_r1.txt /tmp/opencode/HO-STRATA-021/runs/engine_p512_r2.txt   # exit 0 — FULL transcripts byte-identical (all dequant/assertion lines too)
+grep '^gen: ' /tmp/opencode/HO-STRATA-021/runs/engine_p512_r2.txt     # "gen: 280"
+# r2 wall: real 5m10.077s (23:39:50Z -> 23:45:00Z); r1 real 5m8.810s. Recorded, no claim.
+# -> artifacts/parity-512.txt, artifacts/runs/engine_p512_r{1,2}.txt{,.meta}
+
+# ---------------------------------------------------------------- AC-4/AC-5/AC-6 regression (HO-019 driver, reused unchanged)
+# NOTE (staging): the driver ran with its DEFAULT OUT=/tmp/opencode/HO-STRATA-019
+# (fresh captures overwrote that /tmp staging; the committed HO-019 BUNDLE under
+# workflow/evidence is a git-tracked tree and was NOT touched). Captures were
+# then copied from staging into this bundle (DEC-041 §2 staging pattern).
+bash workflow/evidence/HO-STRATA-019/scripts/gate_regress.sh > /tmp/opencode/HO-STRATA-021/regress-driver.txt 2>&1   # exit 0
+#   internally: oracle x3 + engine x3 (P1/P2/P3 x --n/--max-new 16), Qwen x2 builds,
+#   model_family_test, gguf_geometry_test, build-hip re-hash. stdout tail:
+#     qwen build-deepseek/strata exit: 0 | ids: 32
+#     qwen build-hip/strata exit: 0 | ids: 32
+#     cmp deepseek-vs-hip: identical
+#     d58ee2398596d1a100c15d5b9459e24bd86854cb5e5fb7ce88dbc6c7ed9f5858  build-hip/strata
+#     regress summary: 0 failures
+#   driver's own gate_check run -> /tmp/opencode/HO-STRATA-019/token-gate.txt:
+#     TOKEN GATE: PASS (0/48); signed refs 3/3; HO-010 P1 line yes; HO-016 stored lines 3/3; gate_check exit 0
+# -> artifacts/regress-summary.txt (driver stdout), artifacts/token-gate.txt,
+#    artifacts/runs/{engine,q4k}_p{1,2,3}_tokens.txt{,.meta},
+#    artifacts/runs/qwen-build-{deepseek,hip}.txt{,.meta,.ids}, qwen-diff-deepseek.txt,
+#    artifacts/runs/build-hip-after-all.txt, artifacts/runs/{model_family,gguf_geometry}_test.txt{,.meta}
+
+# ---------------------------------------------------------------- rebuild-verify (binary <-> final source)
+# The comment-only amends post-dated the original build; recompile from 23b4ba47b:
+cmake --build build-deepseek --target strata -j$(nproc)   # exit 0 -> /tmp/opencode/HO-STRATA-021/rebuild-verify.log (copied to artifacts/)
+sha256sum build-deepseek/strata
+#   32ca569e97e5f366084c5f60c146399c4b7bcff2f6ecc99ecf3b99d194fb32c3  — IDENTICAL to the
+#   binary that produced every run above: the engine binary IS a byte-for-byte function
+#   of the final committed source (23b4ba47b); no re-run was needed.
+sha256sum build-hip/strata   # d58ee239… (untouched throughout)

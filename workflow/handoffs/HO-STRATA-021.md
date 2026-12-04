@@ -4,7 +4,7 @@
 |---|---|
 | **ID** | HO-STRATA-021 |
 | **Type** | ARCHITECT_TO_CODER |
-| **State** | **IN_PROGRESS** (accepted 2026-12-04 by `coder-primary`) — correctness/memory-safety fix |
+| **State** | **CODER_DONE** (2026-12-04) — AC-1…AC-9 run; evidence bundle complete; → QAQC |
 | **Created / updated (UTC)** | 2026-12-04 / 2026-12-04 |
 | **From → To** | Architect → Primary Coder (`coder-primary`) |
 | **Work package** | `strata-021-attn-scores` |
@@ -121,19 +121,19 @@ The 512-token parity is the load-bearing proof: same tokens, both sides.
 
 ## 9. Definition of Done
 
-- [ ] AC-1…AC-9 run; raw output in `test-output.txt`
-- [ ] No `scores[256]`; the buffer is safe to `max_context`
-- [ ] 512-token parity vs the oracle; 0/48 at 16; Qwen identical
-- [ ] Patch 0006 exported and applies
-- [ ] `check_bundle --strict` PASS, fixed point
-- [ ] `CODER_DONE`; the `CODER_TO_QAQC` record attached
+- [x] AC-1…AC-9 run; raw output in `test-output.txt` (all PASS; AC-8 count in §13/manifest)
+- [x] No `scores[256]`; the buffer is safe to `max_context` (`grep` exit 1; cites in `artifacts/ac2-buffer.txt`)
+- [x] 512-token parity vs the oracle (280 == 280); 0/48 at 16; Qwen identical
+- [x] Patch 0006 exported and applies (tree identity both ends, `patches/apply-check.txt`)
+- [x] `check_bundle --strict` PASS, fixed point (`artifacts/check_bundle.txt`)
+- [x] `CODER_DONE`; the `CODER_TO_QAQC` record attached (§13)
 
 ## 10. Signatures
 
 | Role | Name/agent | Date | Decision |
 |---|---|---|---|
 | Sender (Architect) | `architect` (`opencode-go/deepseek-v4.1-flash`) | 2026-12-04 | **READY** |
-| Receiver (Coder) | `coder-primary` (`alibaba-token-plan/qwen3.8-flash`) | 2026-12-04 | **ACCEPTED → IN_PROGRESS** |
+| Receiver (Coder) | `coder-primary` (`alibaba-token-plan/qwen3.8-flash`) | 2026-12-04 | **ACCEPTED → CODER_DONE** |
 
 ## 11. Log
 
@@ -162,6 +162,21 @@ The 512-token parity is the load-bearing proof: same tokens, both sides.
   the 256-float local array is gone. Files: `ds_kernels.cu`, `ds_kernels.cuh`
   (comment), `ds_engine.cu` (launch line only). No `src/core/**` or
   `src/program/**` change — no deviation needed.
+- 2026-12-04 Coder: **all AC run — CODER_DONE.** AC-1 build exit 0 (only the
+  pre-existing `teacher_mode` warning); patch 0006 exported and `git apply
+  --check` exit 0 with tree identity at both ends. AC-2 `grep scores[256]`
+  exit 1 (absent, comments included); buffer `extern __shared__ float scores[]`
+  sized `4*n_kv` at the launch (`ds_engine.cu:398`), safe to `max_context` 4096
+  by the cited chain. AC-3 **512 engine token 280 == oracle token 280**.
+  AC-4 token gate **0/48**, engine+oracle lines reproduce the signed HO-016
+  artifacts 3/3. AC-5 Qwen 32 ids identical on `build-deepseek` and to the
+  untouched `build-hip` (`d58ee239…` unchanged after all runs). AC-6 the two
+  512 runs are byte-identical full transcripts (`cmp` exit 0). AC-7 diff is
+  `src/deepseek/**` only (+74/−14). AC-8 `check_bundle --strict` PASS, fixed
+  point. AC-9 no perf/quality claim (512 walls 5m8.810s / 5m10.077s recorded,
+  profile P-DS-512). Rebuild from the final commit reproduces binary `32ca569e…`
+  exactly. No deviation; no `src/core`/`src/program` change; `build-hip` not
+  rebuilt. State → `CODER_DONE`; `CODER_TO_QAQC` record attached (§13).
 
 ## 12. Task map after this handoff
 
@@ -177,8 +192,9 @@ The 512-token parity is the load-bearing proof: same tokens, both sides.
 | Field | Value |
 |---|---|
 | From → To | Primary Coder → QAQC |
-| Date (UTC) | |
-| Branch (workflow) | `wp/strata-021-attn-scores` |
-| Branch (Strata) | `strata-021-attn-scores` @ |
+| Date (UTC) | 2026-12-04 |
+| Branch (workflow) | `wp/strata-021-attn-scores` (base `main` @ `f02fe95`; handoff `4c021cc`; acceptance `060517b`; captures `18021f5`; capture-commit pinned in `hashes-notes.txt` §Commit pins) |
+| Branch (Strata) | `strata-021-attn-scores` @ `23b4ba47be156f84a5edbc0f0411f37ea53cc58b` (cut from `strata-019-ds-fit-guard` @ `20bd0c5b1`; diff 3 files `src/deepseek/**` +74/−14) |
 | Evidence | `workflow/evidence/HO-STRATA-021/` |
-| Gate results | |
+| Gate results | AC-1 build exit 0 + patch applies (tree identity exact, `c0ba8f64`/`dccf5b01`) · AC-2 `grep scores[256]` exit 1, dynamic smem `4*n_kv` ≤ 16 KB safe to 4096 · AC-3 **512 token 280 == oracle 280** · AC-4 token gate **0/48** · AC-5 Qwen 32 ids == HO-007, `build-hip` `d58ee239…` unchanged · AC-6 two 512 runs `cmp` exit 0 · AC-7 only `src/deepseek/**` · AC-8 `check_bundle --strict` PASS fixed point · AC-9 no claim, no unrelated change |
+| QAQC must re-run | `bash workflow/evidence/HO-STRATA-021/scripts/apply_check.sh` (all exit 0, both tree identities) · rebuild `build-deepseek` (targets strata/model_family_test/gguf_geometry_test; expect binary `32ca569e…`) · `bash workflow/evidence/HO-STRATA-021/scripts/run_engine_p512.sh r1` then `run_oracle_p512.sh` then `parity_check.sh` (**280 == 280**) · `bash workflow/evidence/HO-STRATA-019/scripts/gate_regress.sh` + `python3 workflow/evidence/HO-STRATA-019/scripts/gate_check.py <OUT>/runs` (**0/48**) · `sha256sum build-hip/strata` (`d58ee239…`) · `grep -rn 'scores\[256\]' src/deepseek/` (exit 1) · `python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-021 --strict` |

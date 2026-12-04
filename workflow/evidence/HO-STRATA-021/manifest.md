@@ -4,7 +4,7 @@
 |---|---|
 | **Handoff** | HO-STRATA-021 — Attention score buffer overflow (`n_kv > 256`), P0 |
 | **Commit / branch (Strata)** | `23b4ba47be156f84a5edbc0f0411f37ea53cc58b` on `strata-021-attn-scores`, cut from `strata-019-ds-fit-guard` @ `20bd0c5b1bfeff7dee41c1e7d9a6a8d6dca7d4f3`; diff **3 files, +74 / −14** (all under `src/deepseek/**`): `ds_kernels.cu` (kernel), `ds_kernels.cuh` (comment), `ds_engine.cu` (launch line + comment) |
-| **Commit / branch (workflow)** | `wp/strata-021-attn-scores` (base `main` @ `f02fe95`); handoff `4c021cc`; acceptance+scaffold `060517b` (pins: `hashes-notes.txt` §Commit pins) |
+| **Commit / branch (workflow)** | `wp/strata-021-attn-scores` (base `main` @ `f02fe95`); handoff `4c021cc45adf…`; acceptance+scaffold `060517b`; captures `18021f5a13c1…`; capture-commit (final handoff record + bundle) pinned in `hashes-notes.txt` §Commit pins |
 | **Author / date (UTC)** | Primary Coder (`coder-primary`, `alibaba-token-plan/qwen3.8-flash`) / 2026-12-04 |
 | **Environment** | Linux 7.0.0-42-generic · AMD gfx1150 (Radeon 890M iGPU, Ryzen AI 9 HX 370) · ROCm 10.1 (`/opt/rocm/core-10.1`, HIP 7.16.26385, clang 24.0.0git) · cmake 3.28.3 · gcc 13.3.0 · Python 3.14.10 · 24 cores |
 | **Working directory** | `/home/kupipi/Documents/git/strata` for engine/oracle commands; `/home/kupipi/Documents/git/gfx1150-inference` for bundle commands |
@@ -46,7 +46,7 @@ DEC-041 §2: captures to `/tmp/opencode/HO-STRATA-021` then copy, `;` never
 | 3 | `grep -rn 'scores\[256\]' src/deepseek/` (post-fix) + buffer/launch excerpt | Strata | 1 / 0 | `artifacts/ac2-buffer.txt` |
 | 4 | `bash scripts/run_engine_p512.sh r1; bash scripts/run_engine_p512.sh r2` → `LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib ./build-deepseek/strata --native $PACK --tokens $(cat …/prompt_512.tokens) --max-new 1` | Strata | 0 | `artifacts/runs/engine_p512_r{1,2}.txt{,.meta}` |
 | 5 | `bash scripts/parity_check.sh` | gfx1150-inference | 0 | `artifacts/parity-512.txt` |
-| 6 | `STRATA_DIR=… OUT=/tmp/opencode/HO-STRATA-021 bash workflow/evidence/HO-STRATA-019/scripts/gate_regress.sh` (oracle ×3, engine ×3 @ 16, Qwen ×2 builds, `model_family_test`, `gguf_geometry_test`, `build-hip` re-hash; reuses the RW-1-fixed HO-019 driver) | caller cwd (script `cd`s to Strata) | 0 | `artifacts/regress-summary.txt`, `artifacts/runs/*` |
+| 6 | `bash workflow/evidence/HO-STRATA-019/scripts/gate_regress.sh` (oracle ×3, engine ×3 @ 16, Qwen ×2 builds, `model_family_test`, `gguf_geometry_test`, `build-hip` re-hash; reuses the RW-1-fixed HO-019 driver **unchanged**, default `OUT=/tmp/opencode/HO-STRATA-019` staging — committed HO-019 bundle untouched) | caller cwd (script `cd`s to Strata) | 0 | `artifacts/regress-summary.txt`, `artifacts/runs/*` |
 | 7 | `python3 workflow/evidence/HO-STRATA-019/scripts/gate_check.py /tmp/opencode/HO-STRATA-021/runs` | gfx1150-inference | 0 | `artifacts/token-gate.txt` |
 | 8 | `git format-patch 20bd0c5b1..HEAD` → `patches/0006-attn-scores.patch` | Strata | 0 | `patches/0006-attn-scores.patch` |
 | 9 | `bash scripts/apply_check.sh` (worktree `baf16363` + `git apply` 0001…0005 + tree identity vs `20bd0c5b1` + `git apply --check 0006` + apply + tree identity vs `23b4ba47b`) | gfx1150-inference | 0 | `patches/apply-check.txt` |
@@ -84,10 +84,13 @@ transfer claimed to other quants, context lengths beyond the tested
 - **512-token parity**: engine r1/r2 and the oracle all emitted token
   **280**. Transcripts `artifacts/runs/`.
 - **Wall time, 512 prompt + 1 token (record only — no perf claim)**:
-  engine r1 TBD s, r2 TBD s (pre-fix HO-017 reference: 428.671 s, and the
+  engine r1 **5m8.810s**, r2 **5m10.077s** (bash `time`, same invocation;
+  pre-fix HO-017 reference on `3a763ad6…`: 428.671 s = 7m8.66, and the
   pre-fix build in that instance also emitted 280 — **UB is not
   determinism**, the old token value was luck of the scratch layout, not a
-  contract); oracle 8 s (5.305 s internal).
+  contract); oracle 8 s wall (5.305 s internal). Post-fix rebuild from
+  `23b4ba47b` re-produces the exact binary `32ca569e…`
+  (`artifacts/rebuild-verify.txt`).
 - **Token gate 16**: 0/48, signed refs reproduce.
 - **Qwen**: 32 ids identical both builds.
 - HO-STRATA-022 owns performance; nothing here optimises or claims speed.

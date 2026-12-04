@@ -1,0 +1,8 @@
+oracle 512 gen: 280
+engine 512 r1 : 280
+engine 512 r2 : 280
+AC-3: PASS — engine token identical to Q4_K oracle token at 512 prompt
+AC-6: PASS — 512-token engine runs r1 == r2 (deterministic)
+oracle_p512 gen-line word count: 1
+engine_p512_r1 gen-line word count: 1
+engine_p512_r2 gen-line word count: 1
