@@ -4,6 +4,7 @@ PASS B1-structure commands.log exists
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/artifacts/ac1-build.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/artifacts/ac2-buffer.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/artifacts/ac7-stats.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/artifacts/check_bundle.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/artifacts/env.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/artifacts/parity-512.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/artifacts/rebuild-verify.txt
@@ -51,6 +52,7 @@ PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/scripts/parity_check.sh
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/scripts/run_all.sh
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/scripts/run_engine_p512.sh
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/scripts/run_oracle_p512.sh
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/test-output.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/runs/engine_p1_tokens.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/runs/engine_p2_tokens.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/runs/engine_p3_tokens.txt
@@ -66,8 +68,8 @@ PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/patches/0004-s5-tokens.p
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-019/patches/0005-ds-fit-guard.patch
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-017/prompts/prompt_512.tokens
 PASS B3-hash-coverage all files listed
-FAIL B4-tracked not tracked: workflow/evidence/HO-STRATA-021/hashes.txt
-FAIL B4-tracked git status not clean for bundle
+PASS B4-tracked all files tracked
+PASS B4-tracked git status clean
 PASS B5-not-ignored no bundle file ignored
 PASS B6-pins pin ok: e9f75809c29b2235f2af99efaa76cacd62eee7f7:workflow/handoffs/HO-STRATA-021.md
 PASS B6-pins pin ok: 4c021cc45adf0f2248c3d915be96694809deb518:workflow/handoffs/HO-STRATA-021.md
@@ -75,4 +77,4 @@ PASS B6-pins pin ok: 18021f5a13c1c04578f6b28794c1eeb991192351:workflow/tools/che
 PASS B6-pins pin ok: 18021f5a13c1c04578f6b28794c1eeb991192351:workflow/evidence/HO-STRATA-019/scripts/gate_regress.sh
 PASS B7-secrets no credential-shaped strings
 PASS B8-read-only git status unchanged
-RESULT: FAIL (77 checks, 0 warnings)
+RESULT: PASS (79 checks, 0 warnings)
