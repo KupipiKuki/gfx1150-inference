@@ -21,7 +21,7 @@ wall 23.882 s -> 1.137 s per position; LM-head work applies to the 16 generated 
                                       kernels: dequant_kernel g131072
    1,134    1,134    OK     0.753    3.2     35.9  shared gate/up GEMV n_out=2816 (:521-522)
                                       kernels: k_f32_matvec g2816
-     588      588    OK     0.141    0.6      6.7  attention: <<<1, n_head=16>>> = ONE wavefront on ONE of 40 CUs (:392, ds_kernels.cu:31-66)
+     588      588    OK     0.141    0.6      6.7  attention: <<<1, n_head=16>>> = ONE wavefront on ONE of the 16 CUs this agent exposes (:392, ds_kernels.cu:31-66)
                                       kernels: k_mha_decode g16
       65       63    OK     0.106    0.4      5.0  dense block-0 matrices dequantised (:419-422 -> :151)
                                       kernels: dequant_kernel g700416, dequant_q8_0_kernel g2801664

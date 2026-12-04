@@ -101,7 +101,7 @@ SITES = {
     ("dequant", NED * FFD): (3 * NPOS, "dense block-0 matrices dequantised (:419-422 -> :151)"),
     ("matvec", 64):         (NMOE * NPOS, "router GEMV n_out=64 (:467)"),
     ("other", "k_mha_decode", 16): (NL * NPOS, "attention: <<<1, n_head=16>>> = ONE wavefront "
-                                              "on ONE of 40 CUs (:392, ds_kernels.cu:31-66)"),
+                                              "on ONE of the 16 CUs this agent exposes (:392, ds_kernels.cu:31-66)"),
     ("other", "k_rope_norm", 16):  (2 * NL * NPOS, "RoPE <<<1,16>>> (:382,:384)"),
     ("other", "rms_norm_weighted_kernel", 128): (2 * NL * NPOS + NGEN, "pre-norm RMSNorm (:369,:417,:464,:543)"),
     ("other", "k_swiglu_mul", None): (None, "SwiGLU (:509,:523,:421)"),

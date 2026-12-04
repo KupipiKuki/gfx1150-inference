@@ -1,7 +1,7 @@
 97a00318f57c00dafe4832ab23e1ddb920459dfd4b45c548e43f205ddeb2d6f1  workflow/evidence/HO-STRATA-020/artifacts/ac1-pins.txt
 eb50d44a55fbdcc4d6f68eb859a3ca8fe094e617b9dfed4ccc1b7fb44f8d362e  workflow/evidence/HO-STRATA-020/artifacts/ac6-tree-clean.txt
 cf33798efed838c2dc15c05ec95a6fd0b750593f12a11baa4a46c1d3470adaca  workflow/evidence/HO-STRATA-020/artifacts/amd-smi-samples.txt
-a6b01f8b2f7d009577dbdf7642216ee6402cc0a056661b7bd7064412877efb22  workflow/evidence/HO-STRATA-020/artifacts/call-site-budget.txt
+20bee28dfd4f46edd1a9db9f642c5420b84b90be85a5737f3cbe241ea22fbd59  workflow/evidence/HO-STRATA-020/artifacts/call-site-budget.txt
 fbf899afcf5043cb547faa3a3a2104a38c60b2cd0290fb7134f579af0c713193  workflow/evidence/HO-STRATA-020/artifacts/check_bundle.txt
 22a9cecc7b0ed41e2d2a08d628c20fca0cec31171c2ba43779b11ec12f0147e6  workflow/evidence/HO-STRATA-020/artifacts/code-path.md
 b4bff85bafa5db4086bba0f2184bd1c293a8d05947d496bdc132a0297c673728  workflow/evidence/HO-STRATA-020/artifacts/cpu64-summary.txt
@@ -56,7 +56,7 @@ e2b8285832ebf4379bd3b40cee8275bb9bccf4762770a17bde700332800ac44d  workflow/evide
 ea31f7b0f99d829b26f8602c3adfaf47af8c3acab095a2bc07ffae4bdea2a8d2  workflow/evidence/HO-STRATA-020/manifest.md
 1c2179159072bae487c0a40c34b26c1f5974a582a8c3239be5632588e7ac5b12  workflow/evidence/HO-STRATA-020/scripts/analyze_trace.py
 592dc57c22f1a3861a21274548bbfe554c3ae1308cc1114d85e5db2690be4538  workflow/evidence/HO-STRATA-020/scripts/assemble-test-output.sh
-0f8514f69f889e2285c2110950487765e33be41c7fb4e70ea105f78656d61482  workflow/evidence/HO-STRATA-020/scripts/call_site_budget.py
+e6a6b080b3708b8476648f527d13c6ca1b3da8c040ed1db1e171c1384a58338e  workflow/evidence/HO-STRATA-020/scripts/call_site_budget.py
 3accefb72afac1e60ad29244775c989d2e57f8648b5387efe48fae20cfdc31d5  workflow/evidence/HO-STRATA-020/scripts/cpu_sampler.sh
 699abbd5dda3122f19ea60300383c871c1a587dc110da84160280a64d6ef0b84  workflow/evidence/HO-STRATA-020/scripts/cpu_summary.py
 0b7cf3d335921fe697bd6b7d0c4125554668608773bee7cf3b73f6b1232320cb  workflow/evidence/HO-STRATA-020/scripts/gdb_attempt.sh
@@ -65,4 +65,4 @@ ea31f7b0f99d829b26f8602c3adfaf47af8c3acab095a2bc07ffae4bdea2a8d2  workflow/evide
 bbc29b8200dd4f02dea743949d17c4ecac71704c55afa34c063a18af298a2aa5  workflow/evidence/HO-STRATA-020/scripts/proc_sampler.sh
 9392b60ca05117eedacfdb0e5527359ce00534ca002c6501ecfcbafae7969576  workflow/evidence/HO-STRATA-020/scripts/profiled_run.sh
 69bc5b7fc2cabb3b3edfca8cdb7e94a8c50c4874276e292070ca05f833f7e366  workflow/evidence/HO-STRATA-020/scripts/sampler.gdb
-c63dddbb5247ba66bc9dcbfc136ce12321a30db469a0023715e5e89f3f5cd476  workflow/evidence/HO-STRATA-020/test-output.txt
+a0e2351d806d6df0fc11dc4eff9dc414318a3c7862eccc0e7935356389aba23c  workflow/evidence/HO-STRATA-020/test-output.txt
