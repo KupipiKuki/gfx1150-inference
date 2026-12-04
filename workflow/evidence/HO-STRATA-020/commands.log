@@ -1,0 +1,44 @@
+# HO-STRATA-020 — commands.log
+# Every entry: cwd, env, exact command, exit code. Raw outputs live in artifacts/.
+# Staging dir /tmp/opencode/HO-STRATA-020 was used for live captures; the
+# files were copied (not edited) into workflow/evidence/HO-STRATA-020/artifacts/.
+
+# ---------------------------------------------------------------- AC-1 pins
+# cwd: /home/kupipi/Documents/git/gfx1150-inference
+sha256sum workflow/evidence/HO-STRATA-020/../../../../strata/build-deepseek/strata
+# (canonical form, run in the strata tree:)
+cd /home/kupipi/Documents/git/strata
+git rev-parse HEAD                 # -> 20bd0c5b1bfeff7dee41c1e7d9a6a8d6dca7d4f3
+git rev-parse --abbrev-ref HEAD    # -> strata-019-ds-fit-guard
+git status --porcelain             # -> empty (clean)
+sha256sum build-deepseek/strata build-hip/strata
+# -> 3a763ad6bc8bbb7ebfc3eaa4e1968587796e33787eb8575f37058d707a8dbdd7
+# -> d58ee2398596d1a100c15d5b9459e24bd86854cb5e5fb7ce88dbc6c7ed9f5858
+sha256sum <pack>                   # -> f00ecd83d2fc...  (= handoff §3)
+# raw capture: artifacts/ac1-pins.txt
+
+# ---------------------------------------------------------------- environment
+# cwd: /home/kupipi/Documents/git/gfx1150-inference
+uname -a; lscpu; free -b; amd-smi version; perf --version; rocprofv3 --version
+cat /proc/sys/kernel/perf_event_paranoid    # -> 4
+cat /proc/sys/kernel/yama/ptrace_scope      # -> 1
+sudo -n true                                # -> "a password is required" (exit 1)
+# raw capture: artifacts/env.txt
+
+# ---------------------------------------------------------------- AC-2 perf attempt (DENIED — recorded verbatim)
+# cwd: /home/kupipi/Documents/git/strata
+perf stat -e task-clock,cycles,instructions true
+perf record -o /tmp/opencode/HO-STRATA-020/smoke.data -- sleep 0.3
+# both fail: "Access to performance monitoring and observability operations is
+# limited" / "Failure to open any events for recording", perf_event_paranoid=4.
+# Raw: artifacts/perf-denied.txt.  No sysctl was changed (that would be a
+# host-state change outside the guard rails; no passwordless sudo anyway).
+# FALLBACK per handoff §6: /proc sampling (CPU ticks per thread, schedstat) +
+# amd-smi metric + a ptrace-based gdb sampler (allowed on own descendants under
+# ptrace_scope=1).
+
+# ---------------------------------------------------------------- tool notes
+rocprofv3 --version                          # -> 1.4.1 (7da43026); initializes OK
+amd-smi metric -g 0                          # works; the `-m <METRIC>` selective
+                                             # form raises AmdSmiInvalidParameterException
+                                             # on 27.1.0 -> full table + awk parsing
