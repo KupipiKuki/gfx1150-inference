@@ -138,3 +138,17 @@ sha256sum build-deepseek/strata
 #   binary that produced every run above: the engine binary IS a byte-for-byte function
 #   of the final committed source (23b4ba47b); no re-run was needed.
 sha256sum build-hip/strata   # d58ee239… (untouched throughout)
+
+# ---------------------------------------------------------------- AC-8 check_bundle fixed point (DEC-041 §2)
+python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-021 --strict > /tmp/opencode/HO-STRATA-021/cb1.txt 2>&1   # FAIL (84, 9 warnings): B4 untracked hashes.txt; B6 digest cells carried prose notes; READY row File cell not a bare path
+# fix: notes table cleaned (bare 64-hex digests, bare paths; annotations moved to Row notes prose)
+python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-021 --strict > /tmp/opencode/HO-STRATA-021/cb2.txt 2>&1   # FAIL (83, 5 warnings): strata-row digest cells still annotated
+# fix: all Digest cells bare hex
+python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-021 --strict > /tmp/opencode/HO-STRATA-021/cb3.txt 2>&1   # FAIL (77, 0 warnings): only B4 (hashes.txt untracked, status dirty) -> resolved by commits
+cp /tmp/opencode/HO-STRATA-021/cb3.txt workflow/evidence/HO-STRATA-021/artifacts/check_bundle.txt   # trial staged; test-output assembled (scripts/assemble_test_output.sh); hashes regenerated; commit bddd94e
+python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-021 --strict > /tmp/opencode/HO-STRATA-021/cb4.txt 2>&1   # exit 0, PASS (79 checks, 0 warnings)  (+2 B2 lines verifying the newly-listed gate files themselves)
+cmp /tmp/opencode/HO-STRATA-021/cb4.txt workflow/evidence/HO-STRATA-021/artifacts/check_bundle.txt   # exit 1 (expected: artifact still held cb3)
+cp /tmp/opencode/HO-STRATA-021/cb4.txt workflow/evidence/HO-STRATA-021/artifacts/check_bundle.txt   # + re-assemble test-output + regen hashes + commit (iter 2)
+python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-021 --strict > /tmp/opencode/HO-STRATA-021/cb5.txt 2>&1   # exit 0, PASS (79, 0 warnings)
+cmp /tmp/opencode/HO-STRATA-021/cb5.txt workflow/evidence/HO-STRATA-021/artifacts/check_bundle.txt   # exit 0 = FIXED POINT
+# final manifest/§11/STATUS polish commits follow; one last fresh-run cmp after them is recorded next section

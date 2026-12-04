@@ -177,6 +177,12 @@ The 512-token parity is the load-bearing proof: same tokens, both sides.
   profile P-DS-512). Rebuild from the final commit reproduces binary `32ca569e…`
   exactly. No deviation; no `src/core`/`src/program` change; `build-hip` not
   rebuilt. State → `CODER_DONE`; `CODER_TO_QAQC` record attached (§13).
+- 2026-12-04 Coder (additive): evidence gate closed — `check_bundle --strict`
+  **PASS (79 checks, 0 warnings)**, fixed point by `cmp` exit 0 of a fresh run
+  vs `artifacts/check_bundle.txt` (iterations 77 → 79 → stable; raw
+  `commands.log` §AC-8). Workflow commit chain on `wp/strata-021-attn-scores`:
+  `060517b` accept → `18021f5` patch + r1 → `e9f7580` captures + CODER_DONE
+  record (pinned) → gate-iteration commits thereafter (tip in `git log`).
 
 ## 12. Task map after this handoff
 

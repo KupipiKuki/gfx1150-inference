@@ -64,7 +64,7 @@ DEC-041 §2: captures to `/tmp/opencode/HO-STRATA-021` then copy, `;` never
 | **AC-5** | Qwen regression | cmd 6 | 32 ids on `build-deepseek`: `diff` vs HO-007 `generated-token-ids.txt` exit **0**; `build-hip` run cmp-identical; `build-hip/strata` re-hashed after ALL runs = `d58ee239…` (never rebuilt) | PASS |
 | **AC-6** | Determinism | cmds 4, 5 | engine 512 r1 == r2 (identical token, identical full transcripts — cmp); (16-token lines also reproduce the signed refs under cmd 7) | PASS |
 | **AC-7** | Patch measured | cmds 8, 10 | per-base `20bd0c5b1..HEAD`: 3 files in `src/deepseek/**` only, **+74/−14**; cumulative `baf16363..HEAD`: **15 files, +1,863/−33** (HO-019's +1,803/−33, net +60; same file set — this fix adds no files to the series) | PASS |
-| **AC-8** | Evidence gate | cmd 11 | `check_bundle --strict` — **PASS (NN checks, 0 warnings)**, exit 0; **fixed point** proven by `cmp` exit 0 of a fresh run vs the committed artifact (iterations in commands.log) | PASS |
+| **AC-8** | Evidence gate | cmd 11 | `check_bundle --strict` — **PASS (79 checks, 0 warnings)**, exit 0; **fixed point** proven: a fresh run `cmp`-exit-0 against the committed `artifacts/check_bundle.txt` (iterations 77 → 79 → stable, commands.log §AC-8) | PASS |
 | **AC-9** | No perf claim; no unrelated change | diff review, §4 | timings recorded with the profile named, no claim verb; diff touches `src/deepseek/**` only (Qwen/generic path untouched — `build-deepseek` Qwen ids identical, `build-hip` binary digest unchanged) | PASS |
 
 ## 3. Profile (one profile per observation — §8 rules)
