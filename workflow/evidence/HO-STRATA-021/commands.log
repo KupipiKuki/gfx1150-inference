@@ -9,8 +9,8 @@ run from `/home/kupipi/Documents/git/gfx1150-inference`. Captures write to
 
 Strata branch `strata-021-attn-scores`, cut from `strata-019-ds-fit-guard`
 @ `20bd0c5b1bfeff7dee41c1e7d9a6a8d6dca7d4f3` (tree clean); fix commit
-`5b9f118e1c0c0f2e15ce6f8061b356c4b229776d` (amended once, comment-only, before
-handoff — private branch, not shared). Workflow branch
+`23b4ba47be156f84a5edbc0f0411f37ea53cc58b`  (amended twice, comment-only, before
+handoff: wording of kernel comments — no codegen effect; private branch, not shared). Workflow branch
 `wp/strata-021-attn-scores` @ base `main` `f02fe95`, handoff commit `4c021cc`.
 
 ```bash
@@ -69,10 +69,33 @@ sha256sum build-deepseek/strata build-deepseek/model_family_test build-deepseek/
 # single build warning, pre-existing: ds_engine.cu:780 unused variable
 # 'teacher_mode' (region untouched by this fix).
 git add src/deepseek/ds_kernels.cu src/deepseek/ds_kernels.cuh src/deepseek/ds_engine.cu
-git commit    # -> 3cbeef507, amended to 5b9f118e1 (comment-only: the worded
-              # references to the old array avoided the literal grep token so
-              # AC-2's `grep "scores[256]"` is empty even in comments)
+git commit    # -> 3cbeef507; amended twice (both comment-only, no codegen
+              # effect, branch private and un-shared): 5b9f118e1 reworded the
+              # two comments that named the old array so AC-2's literal grep
+              # is empty even in comments; 23b4ba47b corrected one barrier
+              # comment (P2/sync wording). Final tip: 23b4ba47b below.
 
 # ---------------------------------------------------------------- AC-2 no fixed 256 buffer
 grep -rn "scores\[256\]" src/deepseek/ ; echo "grep exit: $? (1 = absent)"
 # -> artifacts/ac2-buffer.txt (grep + the post-fix buffer/launch excerpt with line numbers)
+
+# ---------------------------------------------------------------- AC-3 engine 512 x2 (r1, r2)
+bash /tmp/opencode/HO-STRATA-021/run_engine_p512.sh r1   # exit 0; 23:34:41Z -> 23:39:50Z (real 5m8.810s — recorded, no claim)
+bash /tmp/opencode/HO-STRATA-021/run_engine_p512.sh r2   # exit 0 (runs chained in one background job)
+# engine r1 transcript: block-0 assertion "513 positions ... ok"; gen: 280
+# -> artifacts/runs/engine_p512_r{1,2}.txt{,.meta} after r2 (parity verdict below)
+
+# ---------------------------------------------------------------- AC-7/AC-1 patch export + apply-check
+cd /home/kupipi/Documents/git/strata
+git format-patch 20bd0c5b1..HEAD -o /tmp/opencode/HO-STRATA-021/patches/
+mv /tmp/opencode/HO-STRATA-021/patches/0001-*.patch \
+   workflow/evidence/HO-STRATA-021/patches/0006-attn-scores.patch   # (from repo root; name as §5)
+sha256sum workflow/evidence/HO-STRATA-021/patches/0006-attn-scores.patch
+#   3f37b6c75abc81503e1ac6960b77ead263f5c4946bc02a2eb9b24d7c1e87d777
+git diff --stat 20bd0c5b1 HEAD    # src/deepseek/ds_{engine.cu,kernels.cu,kernels.cuh} — 3 files, +74/-14
+git diff --stat baf16363 HEAD     # 15 files changed, 1863 insertions(+), 33 deletions(-)  (= HO-019 cumulative +60 net, same file set)
+# -> artifacts/ac7-stats.txt (incl. name-only check: nothing outside src/deepseek/**)
+bash workflow/evidence/HO-STRATA-021/scripts/apply_check.sh   # exit 0
+#   series(0001..0005) tree c0ba8f6491… == 20bd0c5b1 tree — exact; 0006 apply --check exit 0;
+#   series(0001..0006) tree dccf5b01e4… == 23b4ba47b tree — exact
+# -> patches/apply-check.txt

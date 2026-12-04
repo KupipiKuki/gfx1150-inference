@@ -1,5 +1,5 @@
 # AC-2 — no fixed 256-float score buffer; buffer safe to max_context
-# (strata 5b9f118e1, src/deepseek/ds_kernels.cu + ds_engine.cu)
+# (strata 23b4ba47b, src/deepseek/ds_kernels.cu + ds_engine.cu)
 
 $ grep -rn 'scores\[256\]' src/deepseek/   # exit 1 — the fixed buffer is ABSENT
 

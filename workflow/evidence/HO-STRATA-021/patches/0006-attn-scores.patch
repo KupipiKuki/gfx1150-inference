@@ -1,0 +1,179 @@
+From 23b4ba47be156f84a5edbc0f0411f37ea53cc58b Mon Sep 17 00:00:00 2001
+From: KupipiKuki <masterkookus@gmail.com>
+Date: Fri, 4 Dec 2026 18:36:11 -0500
+Subject: [PATCH] =?UTF-8?q?HO-STRATA-021:=20attention=20score=20buffer=20o?=
+ =?UTF-8?q?verflow=20=E2=80=94=20k=5Fmha=5Fdecode=20goes=20block-per-head?=
+ =?UTF-8?q?=20with=20n=5Fkv-sized=20dynamic=20shared=20memory?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+What: replace the fixed 'float scores[256]' local array (indexed at
+scores[p] for every p < n_kv, i.e. out of bounds for any n_kv > 256)
+with dynamic shared memory sized from the call's n_kv, launched as one
+block per head (grid x = n_head, 256 threads, 4*n_kv bytes <= 16 KB at
+the engine's 4096 clamp, under the 48 KB default dynamic-shared limit).
+ds_engine.cu changes only the launch line; ds_kernels.cuh only comments.
+
+Why: the engine claims context up to 4096; any attention call with
+n_kv > 256 wrote and read past the array — undefined behaviour found
+in the HO-STRATA-020 diagnosis (S5/S6 only exercised <= 16 tokens).
+
+Evidence: HO-STRATA-021 bundle (workflow/evidence/HO-STRATA-021):
+512-token prompt + 1 token matches the Q4_K oracle token (oracle gen:
+280); 16-token token gate 0/48 against the signed S5 references; Qwen
+32 IDs identical on build-deepseek and vs the untouched build-hip
+control; 512 deterministic across two runs; patch 0006 applies on
+20bd0c5b1 + 0001..0005.
+
+Limits: per-value arithmetic order is unchanged vs the S5/S6 scalar
+loops (order-sensitive passes stay sequential: exp+sum on thread 0,
+per-d weighted and per-position dot FMA chains in original order), so
+outputs are bit-identical where the old kernel was defined; no
+performance claim is made — timings are recorded, HO-STRATA-022 owns
+performance.
+---
+ src/deepseek/ds_engine.cu   |  8 +++-
+ src/deepseek/ds_kernels.cu  | 76 ++++++++++++++++++++++++++++++-------
+ src/deepseek/ds_kernels.cuh |  4 ++
+ 3 files changed, 74 insertions(+), 14 deletions(-)
+
+diff --git a/src/deepseek/ds_engine.cu b/src/deepseek/ds_engine.cu
+index 050f81b4a..d4c397b33 100644
+--- a/src/deepseek/ds_engine.cu
++++ b/src/deepseek/ds_engine.cu
+@@ -389,7 +389,13 @@ static void run_attention(const Model& m, Buffers& b, int layer_idx, int pos, in
+     CK(cudaMemcpyAsync(b.vcache + layer_cache_off, b.v, N * 4, cudaMemcpyDeviceToDevice, (cudaStream_t) stream));
+ 
+     // attention: q/k/vcache -> attn_out
+-    D::k_mha_decode<<<1, n_head, 0, (cudaStream_t) stream>>>(
++    // HO-STRATA-021 (A): block-per-head; the n_kv score buffer moves from the
++    // old fixed 256-float local array (out of bounds for n_kv > 256) to dynamic
++    // shared memory sized from this call's n_kv. n_kv <= pos+1 <= max_context
++    // <= 4096 (clamp above in main()), so smem <= 16 KB < the 48 KB default
++    // dynamic-shared limit; 256 threads per block (red[] staging bound in
++    // ds_kernels.cu). Arithmetic order per value is unchanged.
++    D::k_mha_decode<<<n_head, 256, (size_t) n_kv * sizeof(float), (cudaStream_t) stream>>>(
+         b.q, kcache_layer, vcache_layer, b.attn_out, n_head, head_dim, n_kv, attn_scale);
+ 
+     // output projection
+diff --git a/src/deepseek/ds_kernels.cu b/src/deepseek/ds_kernels.cu
+index 16261e8f6..259ec402c 100644
+--- a/src/deepseek/ds_kernels.cu
++++ b/src/deepseek/ds_kernels.cu
+@@ -28,34 +28,84 @@ __global__ void k_zero(float* y, int64_t n) {
+     y[i] = 0.0f;
+ }
+ 
++// k_mha_decode — HO-STRATA-021 design (A): one block per head, the score
++// buffer in DYNAMIC SHARED MEMORY sized from the call's n_kv (launch passes
++// 4*n_kv bytes; n_kv <= max_context <= 4096 by the ds_engine clamp, so
++// <= 16 KB < the 48 KB default dynamic-shared limit — no attribute opt-in).
++// The previous fixed 256-float local `scores` array was written at scores[p]
++// for every p < n_kv, i.e. out of bounds for any attention call with n_kv > 256.
++//
++// Arithmetic-order discipline (guard rail: no change to the S5/S6 arithmetic):
++// every value the kernel produces is bit-identical to the original scalar
++// loops for any n_kv where the original was defined. Only order-free or
++// per-element steps are parallelised:
++//   P1 score dots — each score is one thread's sequential FMA chain over d
++//      (identical per-score order as the scalar loop); positions are parallel.
++//   max          — fmaxf is set-based (order/association-free), staged per
++//      thread and reduced sequentially by thread 0 (deterministic).
++//   P2 exp + sum — thread 0 only, in ascending p order exactly as the scalar
++//      loop (float addition is order-sensitive, so this stays serial).
++//   P3 scale     — elementwise, parallel.
++//   P4 weighted  — one thread per output dim d, sequential FMA over p
++//      (identical per-d accumulation order as the scalar loop).
++// blockDim.x is fixed at 256 by the launch site (red[] holds one partial per
++// thread); head_dim (128 on this geometry) needs no upper bound — P4 strides.
+ __global__ void k_mha_decode(const float* q, const float* kcache, const float* vcache, float* out,
+                              int n_head, int head_dim, int n_kv, float scale) {
+-    const int h = blockIdx.x * blockDim.x + threadIdx.x;
+-    if (h >= n_head) return;
++    extern __shared__ float scores[];  // n_kv floats, dynamic — this block's head
++    __shared__ float red[256];         // per-thread partial-max staging
++    __shared__ float sh_max;           // broadcast: max score
++    __shared__ float sh_inv;           // broadcast: 1 / sum(exp)
++
++    const int h = blockIdx.x;          // block per head (gridDim.x = n_head)
++    if (h >= n_head) return;           // block-uniform: no divergent barriers
++    const int tid = threadIdx.x;
++    const int nthr = blockDim.x;
+ 
+     const float* qh = q + (size_t) h * head_dim;
+-    float scores[256];
+ 
+-    float max_s = -INFINITY;
+-    for (int p = 0; p < n_kv; ++p) {
++    // P1: scores + per-thread max. Per-score FMA chain over d: same order as
++    // the scalar loop (s = fmaf(qh[d], kh[d], s) from s = 0).
++    float lmax = -INFINITY;
++    for (int p = tid; p < n_kv; p += nthr) {
+         const float* kh = kcache + ((size_t) p * n_head + h) * head_dim;
+         float s = 0.0f;
+         for (int d = 0; d < head_dim; ++d) s = fmaf(qh[d], kh[d], s);
+         s *= scale;
+         scores[p] = s;
+-        max_s = fmaxf(max_s, s);
++        lmax = fmaxf(lmax, s);
++    }
++    red[tid] = lmax;
++    __syncthreads();
++    if (tid == 0) {
++        float m = -INFINITY;
++        for (int t = 0; t < nthr; ++t) m = fmaxf(m, red[t]);
++        sh_max = m;
+     }
++    __syncthreads();  // sh_max visible to all before P2 (tid 0) rewrites scores[]
++    const float max_s = sh_max;
+ 
+-    float sum = 0.0f;
+-    for (int p = 0; p < n_kv; ++p) {
+-        scores[p] = expf(scores[p] - max_s);
+-        sum += scores[p];
++    // P2: exp + denominator, single thread, ascending p — byte-for-byte the
++    // original two-statement loop body order.
++    if (tid == 0) {
++        float sum = 0.0f;
++        for (int p = 0; p < n_kv; ++p) {
++            scores[p] = expf(scores[p] - max_s);
++            sum += scores[p];
++        }
++        sh_inv = 1.0f / sum;
+     }
+-    const float inv_sum = 1.0f / sum;
+-    for (int p = 0; p < n_kv; ++p) scores[p] *= inv_sum;
++    __syncthreads();
++    const float inv_sum = sh_inv;
++
++    // P3: normalise (elementwise).
++    for (int p = tid; p < n_kv; p += nthr) scores[p] *= inv_sum;
++    __syncthreads();  // P4 reads the whole array
+ 
++    // P4: weighted sum. One thread per output dim; accumulation over p stays
++    // sequential in ascending order — same FMA chain as the scalar loop.
+     float* oh = out + (size_t) h * head_dim;
+-    for (int d = 0; d < head_dim; ++d) {
++    for (int d = tid; d < head_dim; d += nthr) {
+         float acc = 0.0f;
+         for (int p = 0; p < n_kv; ++p) {
+             const float* vh = vcache + ((size_t) p * n_head + h) * head_dim;
+diff --git a/src/deepseek/ds_kernels.cuh b/src/deepseek/ds_kernels.cuh
+index 406d600fe..accfb16e0 100644
+--- a/src/deepseek/ds_kernels.cuh
++++ b/src/deepseek/ds_kernels.cuh
+@@ -19,6 +19,10 @@ __global__ void k_axpy(float alpha, const float* x, float* y, int64_t n);
+ __global__ void k_zero(float* y, int64_t n);
+ 
+ // MHA decode: one query position, n_kv cached positions, causal already satisfied.
++// HO-STRATA-021: launch as one BLOCK per head (gridDim.x = n_head, blockDim.x
++// = 256) with dynamic shared memory of 4*n_kv bytes for the score buffer —
++// the old fixed 256-float local array overflowed for n_kv > 256 (context is
++// up to 4096). Per-value arithmetic order is unchanged vs the scalar loops.
+ __global__ void k_mha_decode(const float* q, const float* kcache, const float* vcache, float* out,
+                              int n_head, int head_dim, int n_kv, float scale);
+ 
+-- 
+2.43.0
+
