@@ -1,0 +1,78 @@
+# commands.log — HO-STRATA-021 (attention score buffer overflow, n_kv > 256)
+
+All engine commands run from `/home/kupipi/Documents/git/strata` with
+`LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib`. Oracle commands run from the same
+cwd with `LD_LIBRARY_PATH=/tmp/opencode/llama-ref/build/bin`. Bundle commands
+run from `/home/kupipi/Documents/git/gfx1150-inference`. Captures write to
+`/tmp/opencode/HO-STRATA-021` first, then are copied into the bundle
+(DEC-041 §2). Non-zero-exit commands are joined with `;`, never `&&`.
+
+Strata branch `strata-021-attn-scores`, cut from `strata-019-ds-fit-guard`
+@ `20bd0c5b1bfeff7dee41c1e7d9a6a8d6dca7d4f3` (tree clean); fix commit
+`5b9f118e1c0c0f2e15ce6f8061b356c4b229776d` (amended once, comment-only, before
+handoff — private branch, not shared). Workflow branch
+`wp/strata-021-attn-scores` @ base `main` `f02fe95`, handoff commit `4c021cc`.
+
+```bash
+# ---------------------------------------------------------------- environment
+uname -r                 # 7.0.0-42-generic
+python3 --version        # Python 3.14.10
+hipcc --version          # HIP 7.16.26385-0000000, AMD clang 24.0.0git
+cmake --version          # 3.28.3
+gcc --version            # 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1)
+nproc                    # 24
+# capture -> artifacts/env.txt
+
+# ---------------------------------------------------------------- paths
+PACK=/home/kupipi/.cache/huggingface/hub/models--Lucy-in-the-Sky--deepseek-moe-16b-base-Q4_K_M-GGUF/snapshots/1f2b397cdb560ffb519aa8371d2f9eebae50d34d/deepseek-moe-16b-base-q4_k_m.gguf
+QWEN=/home/kupipi/Documents/models/gguf/qwen3.6-35b-a3b/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf
+ORACLE=/tmp/opencode/oracle_s5            # built from HO-016 scripts/oracle_s5.cpp against
+LIBORACLE=/tmp/opencode/llama-ref/build/bin  # llama.cpp pin 78e05298 (unchanged, a9575ffd…)
+P512=/home/kupipi/Documents/git/gfx1150-inference/workflow/evidence/HO-STRATA-017/prompts/prompt_512.tokens   # 512 comma-separated IDs, 184bd6ed…
+
+# ---------------------------------------------------------------- acceptance (pre-change pins)
+cd /home/kupipi/Documents/git/strata
+git checkout -b strata-021-attn-scores 20bd0c5b1   # "Switched to a new branch", rev-parse 20bd0c5b1bfeff…; git status --porcelain | wc -l = 0
+git rev-parse HEAD                        # 20bd0c5b1bfeff7dee41c1e7d9a6a8d6dca7d4f3
+sha256sum build-hip/strata build-deepseek/strata /tmp/opencode/oracle_s5
+#   d58ee2398596d1a100c15d5b9459e24bd86854cb5e5fb7ce88dbc6c7ed9f5858  build-hip/strata   (signed, never rebuilt)
+#   3a763ad6bc8bbb7ebfc3eaa4e1968587796e33787eb8575f37058d707a8dbdd7  build-deepseek/strata (pre-fix, = HO-019 post-fit-guard build)
+#   a9575ffd3ae6bde3126b39c1e17b72264dff3169b23c8a1070976d57f691d169  /tmp/opencode/oracle_s5 (= HO-016 pin)
+sha256sum workflow/evidence/HO-STRATA-017/prompts/prompt_512.tokens   # 184bd6ed5d5c3726d4ba13245d7da2397d7b073e9e512e6f1d9d4436a742a41b
+git -C /home/kupipi/Documents/git/strata show 20bd0c5b1:src/deepseek/ds_engine.cu | sha256sum   # 58a7aab6… (= HO-019 "after" pin — base is byte-identical to the reviewed tree)
+git -C /home/kupipi/Documents/git/strata show 20bd0c5b1:src/deepseek/ds_kernels.cu | sha256sum  # c4339e6a… (pre-fix blob)
+git -C /home/kupipi/Documents/git/strata show 20bd0c5b1:src/deepseek/ds_kernels.cuh | sha256sum # 8b95307f…
+# before-context (record, not a gate): HO-017 p512r1 on the PRE-fix build emitted
+# `gen: 280` (workflow/evidence/HO-STRATA-017/artifacts/runs/p512r1.transcript.txt,
+# wall 7:08.66) — the old UB happened to produce the oracle token in that instance;
+# UB is not a contract, hence this handoff.
+
+# ---------------------------------------------------------------- AC-3 oracle (512 prompt, 1 token)
+bash scripts/run_oracle_p512.sh          # (copy executed from /tmp/opencode/HO-STRATA-021 first) exit 0
+# 2026-12-04T23:31:50Z → 23:31:58Z (8 s process; oracle reports wall_s: 5.305)
+# -> artifacts/runs/oracle_p512.txt      # "gen: 280"
+# -> artifacts/runs/oracle_p512.txt.meta
+
+# ---------------------------------------------------------------- AC-1 the fix + build
+# Design (A): see handoff §11 log + artifacts/new-buffer.txt (post-fix excerpt).
+#   ds_kernels.cu: k_mha_decode -> block-per-head, extern __shared__ float
+#     scores[] (dynamic, 4*n_kv <= 16 KB), order-disciplined two-pass (§11).
+#   ds_kernels.cuh: comment only (signature unchanged).
+#   ds_engine.cu: launch line 1 -> grid n_head blocks x 256 threads x n_kv*4 B
+#     dynamic shared; no other change in the file.
+cmake --build build-deepseek --target strata model_family_test gguf_geometry_test -j$(nproc)   # exit 0 -> artifacts/ac1-build.txt
+sha256sum build-deepseek/strata build-deepseek/model_family_test build-deepseek/gguf_geometry_test build-hip/strata
+#   32ca569e97e5f366084c5f60c146399c4b7bcff2f6ecc99ecf3b99d194fb32c3  build-deepseek/strata (post-fix, used for every run below)
+#   e12fa2273f80e5bbf459fe616dfbfe2fe12474f458fec045ce4e1f19866046cb  build-deepseek/model_family_test  (= HO-019: unchanged)
+#   af8a8360478c9badc07d1b3d79afbde6fb6907ca92e1dffa0fba9c1e7d35235e  build-deepseek/gguf_geometry_test  (= HO-019: unchanged)
+#   d58ee2398596d1a100c15d5b9459e24bd86854cb5e5fb7ce88dbc6c7ed9f5858  build-hip/strata (untouched)
+# single build warning, pre-existing: ds_engine.cu:780 unused variable
+# 'teacher_mode' (region untouched by this fix).
+git add src/deepseek/ds_kernels.cu src/deepseek/ds_kernels.cuh src/deepseek/ds_engine.cu
+git commit    # -> 3cbeef507, amended to 5b9f118e1 (comment-only: the worded
+              # references to the old array avoided the literal grep token so
+              # AC-2's `grep "scores[256]"` is empty even in comments)
+
+# ---------------------------------------------------------------- AC-2 no fixed 256 buffer
+grep -rn "scores\[256\]" src/deepseek/ ; echo "grep exit: $? (1 = absent)"
+# -> artifacts/ac2-buffer.txt (grep + the post-fix buffer/launch excerpt with line numbers)

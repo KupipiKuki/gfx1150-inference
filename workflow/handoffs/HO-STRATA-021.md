@@ -4,7 +4,7 @@
 |---|---|
 | **ID** | HO-STRATA-021 |
 | **Type** | ARCHITECT_TO_CODER |
-| **State** | **READY** (2026-12-04) — correctness/memory-safety fix |
+| **State** | **IN_PROGRESS** (accepted 2026-12-04 by `coder-primary`) — correctness/memory-safety fix |
 | **Created / updated (UTC)** | 2026-12-04 / 2026-12-04 |
 | **From → To** | Architect → Primary Coder (`coder-primary`) |
 | **Work package** | `strata-021-attn-scores` |
@@ -133,13 +133,35 @@ The 512-token parity is the load-bearing proof: same tokens, both sides.
 | Role | Name/agent | Date | Decision |
 |---|---|---|---|
 | Sender (Architect) | `architect` (`opencode-go/deepseek-v4.1-flash`) | 2026-12-04 | **READY** |
-| Receiver (Coder) | `coder-primary` (`alibaba-token-plan/qwen3.8-flash`) | | |
+| Receiver (Coder) | `coder-primary` (`alibaba-token-plan/qwen3.8-flash`) | 2026-12-04 | **ACCEPTED → IN_PROGRESS** |
 
 ## 11. Log
 
 - 2026-12-04 Architect: created `READY` (P0). The diagnosis found a fixed
   256-float score array indexed to `n_kv` up to 4096. Correctness first; the
   performance fix waits.
+- 2026-12-04 Coder: **accepted**, DoR checked in full (§8): every field present,
+  Strata base verified at `20bd0c5b1` (tip of `strata-019-ds-fit-guard`, tree
+  clean, `git status --porcelain` empty); binaries match §3 pins — pre-fix
+  `build-deepseek/strata` `3a763ad6…`, signed control `build-hip/strata`
+  `d58ee239…`, oracle `a9575ffd…`, pack `f00ecd83…`; `prompt_512.tokens`
+  present (512 IDs, `184bd6ed…`). Every AC has a runnable command. State →
+  `IN_PROGRESS`. Branch `strata-021-attn-scores` cut from `20bd0c5b1`;
+  workflow branch `wp/strata-021-attn-scores` @ `4c021cc`.
+- 2026-12-04 Coder: **design chosen — (A) block-per-head with dynamic shared
+  memory**, with an extra discipline the handoff allows and (B) cannot offer:
+  every *order-sensitive* step (exp+sum pass, per-d weighted accumulation,
+  per-position dot chain) stays in the original scalar **IEEE order**, so the
+  new kernel is not merely gate-equivalent but **bit-identical per value** to
+  the S5/S6 kernel wherever that one was defined (n_kv ≤ 256); only the
+  order-free steps (per-score dots across positions, elementwise exp/scale,
+  set-based `fmaxf`) are parallelised. Chosen over (B) because (B) changes the
+  arithmetic order at every n_kv — an unnecessary risk against AC-4/AC-6 for a
+  P0 safety fix. Buffer: one block per head, `4*n_kv` ≤ 16 KB dynamic shared
+  (n_kv ≤ 4096 by the engine clamp, < 48 KB default — no attribute opt-in);
+  the 256-float local array is gone. Files: `ds_kernels.cu`, `ds_kernels.cuh`
+  (comment), `ds_engine.cu` (launch line only). No `src/core/**` or
+  `src/program/**` change — no deviation needed.
 
 ## 12. Task map after this handoff
 

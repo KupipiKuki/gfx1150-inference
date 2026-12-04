@@ -1,0 +1,4 @@
+start: 2026-12-04T23:31:50Z
+$ LD_LIBRARY_PATH=/tmp/opencode/llama-ref/build/bin /tmp/opencode/oracle_s5 --model /home/kupipi/.cache/huggingface/hub/models--Lucy-in-the-Sky--deepseek-moe-16b-base-Q4_K_M-GGUF/snapshots/1f2b397cdb560ffb519aa8371d2f9eebae50d34d/deepseek-moe-16b-base-q4_k_m.gguf --tokens <512 IDs from prompt_512.tokens> --n 1
+exit: 0
+end: 2026-12-04T23:31:58Z

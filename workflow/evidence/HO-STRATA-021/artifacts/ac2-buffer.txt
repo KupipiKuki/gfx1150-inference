@@ -1,0 +1,43 @@
+# AC-2 — no fixed 256-float score buffer; buffer safe to max_context
+# (strata 5b9f118e1, src/deepseek/ds_kernels.cu + ds_engine.cu)
+
+$ grep -rn 'scores\[256\]' src/deepseek/   # exit 1 — the fixed buffer is ABSENT
+
+$ grep -n 'float scores' src/deepseek/ds_kernels.cu
+55:    extern __shared__ float scores[];  // n_kv floats, dynamic — this block's head
+
+# --- buffer declaration (ds_kernels.cu:55-58): dynamic shared, block-per-head ---
+    55	    extern __shared__ float scores[];  // n_kv floats, dynamic — this block's head
+    56	    __shared__ float red[256];         // per-thread partial-max staging
+    57	    __shared__ float sh_max;           // broadcast: max score
+    58	    __shared__ float sh_inv;           // broadcast: 1 / sum(exp)
+# 'red[256]' (line 56) is PER-THREAD max staging, one slot per thread, bounded
+# by the launch blockDim.x = 256 (ds_engine.cu:398) — NOT per-position. The
+# per-position buffer is scores[]: dynamic shared, exactly n_kv floats.
+
+# --- P1/P3 strided over positions with 'p < n_kv' (ds_kernels.cu) ---
+70:    for (int p = tid; p < n_kv; p += nthr) {
+102:    for (int p = tid; p < n_kv; p += nthr) scores[p] *= inv_sum;
+# P2 exp+sum and P4 weighted read scores[p] for p < n_kv only (lines:
+92:        for (int p = 0; p < n_kv; ++p) {
+110:        for (int p = 0; p < n_kv; ++p) {
+
+# --- launch (ds_engine.cu run_attention): smem sized from n_kv ---
+   398	    D::k_mha_decode<<<n_head, 256, (size_t) n_kv * sizeof(float), (cudaStream_t) stream>>>(
+   399	        b.q, kcache_layer, vcache_layer, b.attn_out, n_head, head_dim, n_kv, attn_scale);
+
+# --- safety chain to max_context ---
+ds_engine.cu:734  const int max_context = std::min<int64_t>(o.max_context, 4096);   // clamp
+ds_engine.cu:319  cudaMalloc(&b.kcache, n_layers * max_context * N * 4);           // KV rows = max_context
+ds_engine.cu:320  cudaMalloc(&b.vcache, n_layers * max_context * N * 4);
+ds_engine.cu:984  run_block(m, b, l, pos, pos + 1, ...)     // per-position loop (prompt+gen), n_kv = pos+1
+ds_engine.cu:904  run_block(m, b, l, pos, pos + 1, ...)     // same, in the STRATA_DEEPSEEK_DIAG-only path (not built normally)
+ds_engine.cu:570  run_attention(m, b, layer_idx, pos, n_kv, ...)
+ds_engine.cu:398  k_mha_decode<<<n_head, 256, n_kv*4>>>
+
+# ==> n_kv <= pos+1 <= max_context <= 4096 by construction (KV cache is only
+#     allocated for max_context rows, so n_kv cannot exceed it). Therefore
+#     smem = n_kv*4 <= 4096*4 = 16384 B < 49152 B (the default dynamic-
+#     shared limit — no cudaFuncSetAttribute opt-in needed). scores[p] for
+#     p < n_kv is in-bounds for the ENTIRE claimed context. The old fixed
+#     256-float array overflowed for every n_kv in [257, 4096].
