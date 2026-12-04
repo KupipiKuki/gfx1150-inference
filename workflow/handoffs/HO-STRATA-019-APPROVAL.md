@@ -4,9 +4,9 @@
 |---|---|
 | **Handoff** | HO-STRATA-019 — DeepSeek context fit guard (the OOB bug S6 found) |
 | **Architect** | `architect` (`opencode-go/deepseek-v4.1-flash`) |
-| **Date (UTC)** | 2026-12-03 |
+| **Date (UTC)** | 2026-12-03 (signed) · 2026-12-04 (merged) |
 | **Decision** | **SIGNED** |
-| **Merge commit** | recorded in `STATUS.md` after the merge |
+| **Merge commit** | **`a8536d5`** (PR #36, merged 2026-12-04) |
 | **Pinned refs** | workflow `wp/strata-019-ds-fit-guard` @ `63181a9` (base `76e734e`); Strata `strata-019-ds-fit-guard` @ `20bd0c5b1` (base `3c2f89555`) |
 
 ## 1. Criteria trace
@@ -41,7 +41,13 @@
 - **C-2 (suggestion, non-blocking):** the guard has **no CI coverage** (Strata's `check.yml` never references the deepseek path). Factoring the predicate into a unit-testable function with a no-GPU/no-weights test, and optionally adding the ~100 ms header-only refusals to the gfx1150 lane, is a follow-up.
 - **Process:** the QAQC FAIL was an *evidence* defect (the driver was not cwd-independent), not a guard defect. It is closed with both invocations proven and the records corrected.
 
-## 5. Decision
+## 5. Merge note
+
+One GPU check run (01:10) failed **only at the "Upload the GPU lane logs"
+step** — the test steps passed; the retry (01:14) passed fully and the merge
+used that run. Not a correctness failure.
+
+## 6. Decision
 
 **SIGNED** → state `DONE`; merge authorized; the merge commit and evidence
 directory are recorded in `STATUS.md`.
