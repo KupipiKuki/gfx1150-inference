@@ -1,0 +1,55 @@
+GGUF version 3; 363 tensors; 38 KV pairs
+
+--- geometry metadata ---
+  deepseek.attention.head_count = 16
+  deepseek.attention.head_count_kv = 16
+  deepseek.block_count = 28
+  deepseek.context_length = 4096
+  deepseek.embedding_length = 2048
+  deepseek.expert_count = 64
+  deepseek.expert_feed_forward_length = 1408
+  deepseek.expert_shared_count = 2
+  deepseek.expert_used_count = 6
+  deepseek.expert_weights_scale = 1.0
+  deepseek.feed_forward_length = 10944
+  deepseek.leading_dense_block_count = 1
+  deepseek.rope.dimension_count = 128
+  deepseek.rope.freq_base = 10000.0
+  deepseek.rope.scaling.type = none
+  deepseek.vocab_size = 102400
+  general.architecture = deepseek
+  general.file_type = 15
+
+--- tensor info section (name, ggml type, shape) ---
+  record order assumed: name,n_dims,dims[],type,offset
+  parsed 363 tensor infos; header ends at offset 3994320
+  smallest tensor offset: 0 (tensor-data section starts here)
+
+--- the tensors on the hot path ---
+  token_embd.weight                  dims=[2048, 102400]         type=12 Q4_K    elems=209,715,200 payload~118.0 MB  f32_if_dequant=838.9 MB
+  output.weight                      dims=[2048, 102400]         type=14 Q6_K    elems=209,715,200 payload~172.0 MB  f32_if_dequant=838.9 MB
+  blk.0.attn_q.weight                dims=[2048, 2048]           type=12 Q4_K    elems=4,194,304 payload~2.4 MB  f32_if_dequant=16.8 MB
+  blk.0.attn_k.weight                dims=[2048, 2048]           type=12 Q4_K    elems=4,194,304 payload~2.4 MB  f32_if_dequant=16.8 MB
+  blk.0.attn_v.weight                dims=[2048, 2048]           type=14 Q6_K    elems=4,194,304 payload~3.4 MB  f32_if_dequant=16.8 MB
+  blk.0.attn_output.weight           dims=[2048, 2048]           type=12 Q4_K    elems=4,194,304 payload~2.4 MB  f32_if_dequant=16.8 MB
+  blk.0.ffn_gate.weight              dims=[2048, 10944]          type=12 Q4_K    elems=22,413,312 payload~12.6 MB  f32_if_dequant=89.7 MB
+  blk.0.ffn_up.weight                dims=[2048, 10944]          type=12 Q4_K    elems=22,413,312 payload~12.6 MB  f32_if_dequant=89.7 MB
+  blk.0.ffn_down.weight              dims=[10944, 2048]          type= 8 Q8_0    elems=22,413,312 payload~23.8 MB  f32_if_dequant=89.7 MB
+  blk.1.ffn_gate_inp.weight          dims=[2048, 64]             type= 0 F32     elems=131,072 payload~0.0 MB  f32_if_dequant=0.5 MB
+  blk.1.ffn_gate_shexp.weight        dims=[2048, 2816]           type=12 Q4_K    elems=5,767,168 payload~3.2 MB  f32_if_dequant=23.1 MB
+  blk.1.ffn_up_shexp.weight          dims=[2048, 2816]           type=12 Q4_K    elems=5,767,168 payload~3.2 MB  f32_if_dequant=23.1 MB
+  blk.1.ffn_down_shexp.weight        dims=[2816, 2048]           type=14 Q6_K    elems=5,767,168 payload~4.7 MB  f32_if_dequant=23.1 MB
+  blk.1.ffn_gate_exps.weight         dims=[2048, 1408, 64]       type=12 Q4_K    elems=184,549,376 payload~103.8 MB  f32_if_dequant=738.2 MB
+  blk.1.ffn_up_exps.weight           dims=[2048, 1408, 64]       type=12 Q4_K    elems=184,549,376 payload~103.8 MB  f32_if_dequant=738.2 MB
+  blk.1.ffn_down_exps.weight         dims=[1408, 2048, 64]       type= 8 Q8_0    elems=184,549,376 payload~196.1 MB  f32_if_dequant=738.2 MB
+  blk.19.ffn_gate_inp.weight         dims=[2048, 64]             type= 0 F32     elems=131,072 payload~0.0 MB  f32_if_dequant=0.5 MB
+
+--- tensor-type census (how many tensors of each type) ---
+  type 12 Q4_K    :  223 tensors, 11,023,417,344 elements
+  type  0 F32     :   84 tensors, 3,655,680 elements
+  type 14 Q6_K    :   28 tensors, 343,408,640 elements
+  type  8 Q8_0    :   14 tensors, 2,421,555,200 elements
+  type  6 Q5_0    :   14 tensors, 2,583,691,264 elements
+
+--- the 3-D expert tensors ---
+  3-D tensors: 81, total elements 14,948,499,456 = 59.79 GB if all materialised as f32

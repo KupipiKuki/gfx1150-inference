@@ -1,0 +1,22 @@
+% time     seconds  usecs/call     calls      function
+------ ----------- ----------- --------- --------------------
+ 47.97   12.073913       19825       609 hipStreamSynchronize
+  9.88    2.486426          59     41927 hipLaunchKernel
+  8.08    2.034165          47     43164 hipGetLastError
+  7.91    1.990289          47     41927 __hipPushCallConfiguration
+  7.80    1.963961          46     41927 __hipPopCallConfiguration
+  4.69    1.180286          46     25408 hipDeviceGetAttribute
+  4.38    1.101511          46     23641 hipGetDevice
+  4.27    1.074891        1124       956 hipMemcpy
+  3.49    0.877523        2221       395 hipMalloc
+  1.14    0.285743          68      4174 hipMemcpyAsync
+  0.22    0.054687          18      2882 __hipRegisterFunction
+  0.09    0.023397        2127        11 hipFree
+  0.06    0.014268         116       123 __hipUnregisterFatBinary
+  0.02    0.004210        4210         1 hipStreamCreate
+  0.00    0.001207        1207         1 hipStreamDestroy
+  0.00    0.001119          20        55 __hipRegisterFatBinary
+  0.00    0.000207          23         9 __hipRegisterVar
+  0.00    0.000157         157         1 hipMemGetInfo
+------ ----------- ----------- --------- --------------------
+100.00   25.167960                227211 total

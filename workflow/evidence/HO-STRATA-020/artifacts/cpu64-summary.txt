@@ -1,0 +1,36 @@
+==========================================================================
+HO-STRATA-020 CPU/GPU verdict — 146 amd-smi rows, 1146 /proc rows
+wall 78.331 s, positions 69 -> 1.135 s per position
+==========================================================================
+
+[1] HOST CPU (from /proc/<pid>/task/*/stat, USER_HZ=100)
+    first sample  : user 0.00 s  sys 0.00 s
+    last  sample  : user 78.22 s  sys 1.16 s
+    over the 78.3 s sampled window:
+      USER CPU    = 78.22 s  -> 1.000 cores
+      SYSTEM CPU  = 1.16 s  -> 0.015 cores
+      TOTAL       = 79.38 s  -> 1.014 cores
+      user share  = 98.5 %   sys share = 1.5 %
+    per-sample cores_all: mean 1.014  min 0.000  max 1.355
+    per-sample cores_u  : mean 0.999
+    per-sample cores_s  : mean 0.015
+    threads observed     : [1, 3]
+
+[2] GPU / chip (from `amd-smi metric -g 0`, APU_AVERAGE_* fields)
+    gfx_act_pct   : mean       97.2 %     min        8.0  max      100.0  (n=146)
+    dram_r_mbs    : mean   21,921.3 MB/s  min    4,254.0  max   24,068.0  (n=146)
+    dram_w_mbs    : mean   19,996.6 MB/s  min    2,277.0  max   25,224.0  (n=146)
+    uclk_mhz      : mean    2,782.4 MHz   min    1,933.0  max    2,800.0  (n=146)
+    gfxclk_mhz    : mean    2,853.5 MHz   min    1,191.0  max    2,900.0  (n=146)
+    socket_W      : mean       41.1 W     min       10.3  max       43.7  (n=146)
+    apu_W         : mean       41.1 W     min       10.3  max       43.7  (n=146)
+    used_gtt_MB   : mean   14,966.4 MB    min    1,145.0  max   15,174.0  (n=146)
+    used_vram_MB  : mean      886.1 MB    min      879.0  max      900.0  (n=146)
+    DRAM read+write mean = 41,918 MB/s combined
+
+[3] VERDICT inputs (same rows, paired)
+    paired samples: 145
+    mean cores_used_all = 1.014
+    mean gfx_activity   = 97.1 %
+    main-thread schedstat run_time  = 77.420 s of the 78.3 s wall (98.8 %)
+    main-thread schedstat wait_time = 0.013 s (time runnable-but-not-running)

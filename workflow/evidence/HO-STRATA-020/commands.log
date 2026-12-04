@@ -42,3 +42,72 @@ rocprofv3 --version                          # -> 1.4.1 (7da43026); initializes 
 amd-smi metric -g 0                          # works; the `-m <METRIC>` selective
                                              # form raises AmdSmiInvalidParameterException
                                              # on 27.1.0 -> full table + awk parsing
+
+# ---------------------------------------------------------------- AC-4 code path (read-only)
+# cwd: /home/kupipi/Documents/git/strata   (no writes; tree verified clean again at close)
+wc -l src/deepseek/*                      # 1431 lines total in the family path
+grep -n "matvec\|dequant_to_f32\|cudaStreamSynchronize\|k_mha_decode\|weight_scratch" src/deepseek/ds_engine.cu
+grep -n "expert_cache\|peer_experts\|remote_expert\|cudaGraph\|hipGraph\|ncols\|batch" src/deepseek/*
+#   -> only hit is ds_engine.cu:2, the comment saying they are ABSENT
+grep -n "mmvq\|Gemm\|grouped\|gemm" src/deepseek/*
+#   -> only hit is ds_engine.cu:11, the #include of native_mmvq.hpp; no call site
+python3 workflow/evidence/HO-STRATA-020/scripts/gguf_meta.py <pack>     # -> artifacts/gguf-metadata.txt
+#   deepseek.vocab_size = 102400; output.weight = ggml type 14 (Q6_K);
+#   ffn_gate_inp = type 0 (F32); ffn_gate_exps/up_exps = 12 (Q4_K);
+#   ffn_down_exps = 8 (Q8_0); attn_v = 14 (Q6_K) in ~half the layers.
+
+# ---------------------------------------------------------------- AC-2 CPU: perf denied -> /proc
+# (perf errors verbatim in artifacts/perf-denied.txt)
+# cwd: /home/kupipi/Documents/git/strata
+# One 64-token run, sampled by two independent /proc readers (no ptrace, no stop):
+workflow/evidence/HO-STRATA-020/scripts/profiled_run.sh cpu64 5 64 /tmp/opencode/HO-STRATA-020/cpu64 0.2
+#   FINE=1 FINE_PERIOD=0.05 in the env; wall_s=78.331 exit=0 pid=1537653
+#   -> artifacts/amd-smi-samples.txt (proc.tsv, 145 paired samples, achieved dt ~0.55 s)
+#   -> artifacts/runs/cpu64.proc-ticks.tsv (cpu.tsv, 1145 samples, dt ~0.067 s)
+python3 workflow/evidence/HO-STRATA-020/scripts/cpu_summary.py <proc.tsv> <cpu.tsv> 78.331 69
+#   -> artifacts/cpu64-summary.txt
+#   USER 78.22 s = 1.000 cores, SYSTEM 1.16 s = 0.015 cores, 98.5 % user share,
+#   1..3 threads, main-thread on-CPU 98.8 % of wall, wait_time 0.013 s,
+#   gfx_activity mean 97.2 %, DRAM 21.9 + 20.0 = 41.9 GB/s combined,
+#   USED_GTT mean 14 966 MB / max 15 174 MB, power 41.1 W, gfxclk 2853 MHz.
+
+# ---------------------------------------------------------------- gdb symbol sampler: ATTEMPTED, FAILED
+bash workflow/evidence/HO-STRATA-020/scripts/gdb_attempt.sh /tmp/opencode/HO-STRATA-020/gdb-attempt.txt
+# -> artifacts/gdb-attempt.txt (4 attempts, raw errors: no gdb.events.stop.wait,
+#    no gdb.check_events, "Selected thread is running" on every frame read, on
+#    both a spin target and the real engine).  Binary is not stripped
+#    (.symtab present, 15 794 symbols), so symbolisation was not the obstacle.
+
+# ---------------------------------------------------------------- AC-3 GPU: rocprofv3 on a 16-token run
+# cwd: /home/kupipi/Documents/git/strata ; the first launch failed for a real
+# reason and is kept: rocprofv3 requires `--` before the application.
+SAMPLER=0 PREFIX="rocprofv3 --output-format csv --kernel-trace --hip-trace --stats -d <out>/rocp -o trace --" \
+  workflow/evidence/HO-STRATA-020/scripts/profiled_run.sh gpu16 5 16 /tmp/opencode/HO-STRATA-020/gpu16
+#   exit=0 wall_s=23.882 (21 positions = 5 prompt + 16 generated)
+#   -> artifacts/rocp-gpu16/ (kernel+hip traces gzipped, stats CSVs verbatim)
+python3 workflow/evidence/HO-STRATA-020/scripts/analyze_trace.py <kernel_trace.csv> <hip_api.csv> 23.882
+#   -> artifacts/rocprof-summary.txt
+#   46 725 dispatches, 14 distinct names, kernel-sum 20.770 s, busy-union
+#   20.770 s (no overlap), GPU BUSY 87.0 % of wall, IDLE 13.0 %.
+python3 <ad-hoc shape grouper, kept at /tmp/.../bw.py and re-committed as
+#   artifacts/shape-attribution.txt
+# second instrument, independent of rocprofv3:
+cd /home/kupipi/Documents/git/strata && ltrace -c -l libamdhip64.so.7 -o ltrace-16.txt \
+   build-deepseek/strata --native <pack> --tokens 549,6077,280,7239,317 --max-new 16 --max-context 4096
+#   exit=0 wall=27.952 s -> artifacts/ltrace-16.txt (227 211 library calls, 25.168 s)
+cd /home/kupipi/Documents/git/strata && strace -c -o strace-16.txt \
+   build-deepseek/strata --native <pack> --tokens 549,6077,280,7239,317 --max-new 16 --max-context 4096
+#   exit=0 wall=23.429 s -> artifacts/strace-16.txt
+#   ALL syscalls combined 0.821 s of a 23.429 s wall (3.5 %); 1 606 ioctls
+#   0.615 s; 1 593 futexes ~0.000 s; 11 pread64.  The host thread does not
+#   block: its user CPU is a user-space spin, not I/O and not host math.
+
+# ---------------------------------------------------------------- AC-3 prompt scaling
+TOK128=$(python3 -c "p=[549,6077,280,7239,317];print(','.join(str(p[i%5]) for i in range(128)))")
+SAMPLER=0 TOKENS="$TOK128" PREFIX="rocprofv3 --output-format csv --kernel-trace --stats -d <out>/rocp -o p128 --" \
+  workflow/evidence/HO-STRATA-020/scripts/profiled_run.sh p128 128 1 /tmp/opencode/HO-STRATA-020/gpu128
+#   exit=0 wall_s=90.082 -> artifacts/rocp-gpu128/
+python3 workflow/evidence/HO-STRATA-020/scripts/per_position.py <p128_kernel_trace.csv>
+#   -> artifacts/per-position-p128.txt
+#   k_mha_decode is linear in n_kv over 1..129: 5.0 us + 26.44 us per KV element,
+#   max residual 60.7 us (n=65).  Same prompt at 1024 follows (see below).
