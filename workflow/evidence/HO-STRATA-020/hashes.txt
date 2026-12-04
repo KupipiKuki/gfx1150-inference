@@ -2,6 +2,7 @@
 eb50d44a55fbdcc4d6f68eb859a3ca8fe094e617b9dfed4ccc1b7fb44f8d362e  workflow/evidence/HO-STRATA-020/artifacts/ac6-tree-clean.txt
 cf33798efed838c2dc15c05ec95a6fd0b750593f12a11baa4a46c1d3470adaca  workflow/evidence/HO-STRATA-020/artifacts/amd-smi-samples.txt
 a6b01f8b2f7d009577dbdf7642216ee6402cc0a056661b7bd7064412877efb22  workflow/evidence/HO-STRATA-020/artifacts/call-site-budget.txt
+1f8aa3513af81553a767169e62e746c390f53a65800bb79c15ef34b9ede6e254  workflow/evidence/HO-STRATA-020/artifacts/check_bundle.txt
 22a9cecc7b0ed41e2d2a08d628c20fca0cec31171c2ba43779b11ec12f0147e6  workflow/evidence/HO-STRATA-020/artifacts/code-path.md
 b4bff85bafa5db4086bba0f2184bd1c293a8d05947d496bdc132a0297c673728  workflow/evidence/HO-STRATA-020/artifacts/cpu64-summary.txt
 5d54532b593a9f80e0911050aab7f40f8f58c159a6fb4ec65024823f4cc29d91  workflow/evidence/HO-STRATA-020/artifacts/env.txt

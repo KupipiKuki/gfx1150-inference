@@ -1,0 +1,88 @@
+PASS B1-structure manifest.md exists
+PASS B1-structure hashes.txt exists
+PASS B1-structure commands.log exists
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/ac1-pins.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/ac6-tree-clean.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/amd-smi-samples.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/call-site-budget.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/code-path.md
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/cpu64-summary.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/env.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/gdb-attempt.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/gguf-metadata.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/hypotheses.md
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/kernel-stats-p1024.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/ltrace-16.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/parity-of-profiled-runs.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/per-position-p1024.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/per-position-p128.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/perf-denied.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/rocp-gpu1024/k_mha_decode_rows.csv
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/rocp-gpu1024/p1024_agent_info.csv
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/rocp-gpu1024/p1024_domain_stats.csv
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/rocp-gpu1024/p1024_kernel_stats.csv
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/rocp-gpu128/kernel_trace.csv.gz
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/rocp-gpu128/p128_domain_stats.csv
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/rocp-gpu128/p128_kernel_stats.csv
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/rocp-gpu16/hip_api_trace.csv.gz
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/rocp-gpu16/kernel_trace.csv.gz
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/rocp-gpu16/trace_agent_info.csv
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/rocp-gpu16/trace_domain_stats.csv
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/rocp-gpu16/trace_hip_api_stats.csv
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/rocp-gpu16/trace_kernel_stats.csv
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/rocprof-summary.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/runs/cpu64.meta.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/runs/cpu64.proc-ticks.tsv
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/runs/cpu64.smi-after.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/runs/cpu64.smi-before.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/runs/cpu64.transcript.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/runs/gpu16.meta.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/runs/gpu16.smi-after.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/runs/gpu16.smi-before.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/runs/gpu16.transcript.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/runs/ltrace-probe-empty.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/runs/p1024.meta.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/runs/p1024.smi-after.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/runs/p1024.smi-before.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/runs/p1024.transcript.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/runs/prompt1024.tokens.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/runs/prompt128.tokens.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/runs/smoke2.meta.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/runs/smoke2.smi-after.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/runs/smoke2.smi-before.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/runs/smoke2.transcript.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/shape-attribution.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/artifacts/strace-16.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/commands.log
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/hashes-notes.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/manifest.md
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/scripts/analyze_trace.py
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/scripts/assemble-test-output.sh
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/scripts/call_site_budget.py
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/scripts/cpu_sampler.sh
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/scripts/cpu_summary.py
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/scripts/gdb_attempt.sh
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/scripts/gguf_meta.py
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/scripts/per_position.py
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/scripts/proc_sampler.sh
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/scripts/profiled_run.sh
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/scripts/sampler.gdb
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-020/test-output.txt
+PASS B3-hash-coverage all files listed
+PASS B4-tracked all files tracked
+PASS B4-tracked git status clean
+PASS B5-not-ignored no bundle file ignored
+PASS B6-pins pin ok: 223316c31fd5f4617835c45ca7c44e34cef985ea:workflow/handoffs/HO-STRATA-020.md
+PASS B6-pins pin ok: 223316c31fd5f4617835c45ca7c44e34cef985ea:workflow/tools/check_bundle.py
+PASS B6-pins pin ok: 223316c31fd5f4617835c45ca7c44e34cef985ea:workflow/handoffs/HO-STRATA-017-APPROVAL.md
+PASS B6-pins pin ok: 223316c31fd5f4617835c45ca7c44e34cef985ea:workflow/evidence/HO-STRATA-019/scripts/gate_check.py
+PASS B6-pins pin ok: 20bd0c5b1bfeff7dee41c1e7d9a6a8d6dca7d4f3:src/deepseek/ds_engine.cu
+PASS B6-pins pin ok: 20bd0c5b1bfeff7dee41c1e7d9a6a8d6dca7d4f3:src/deepseek/ds_f32_matvec.cu
+PASS B6-pins pin ok: 20bd0c5b1bfeff7dee41c1e7d9a6a8d6dca7d4f3:src/deepseek/ds_kernels.cu
+PASS B6-pins pin ok: 20bd0c5b1bfeff7dee41c1e7d9a6a8d6dca7d4f3:src/kernels/cuda/dequant_bf16.cu
+PASS B6-pins pin ok: 20bd0c5b1bfeff7dee41c1e7d9a6a8d6dca7d4f3:include/strata/kernels/native_mmvq.hpp
+PASS B6-pins pin ok: 20bd0c5b1bfeff7dee41c1e7d9a6a8d6dca7d4f3:src/qwen35/q36_engine.cu
+PASS B6-pins pin ok: 223316c31fd5f4617835c45ca7c44e34cef985ea:workflow/evidence/HO-STRATA-017/scripts/walltime_run.py
+PASS B7-secrets no credential-shaped strings
+PASS B8-read-only git status unchanged
+RESULT: PASS (87 checks, 0 warnings)
