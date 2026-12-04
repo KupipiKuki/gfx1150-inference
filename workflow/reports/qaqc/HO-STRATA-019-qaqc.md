@@ -4,8 +4,8 @@
 |---|---|
 | **Handoff** | HO-STRATA-019 — DeepSeek context fit guard (the OOB bug S6 found) |
 | **Reviewer** | QAQC (`opencode-go/glm-5.3-flash`) |
-| **Date (UTC)** | 2026-12-01 |
-| **Verdict** | **FAIL** (Major — evidence reproducibility only; see §3 F-1) |
+| **Date (UTC)** | 2026-12-01 (review) · 2026-12-03 (RW-1 re-check — final) |
+| **Verdict** | **PASS** (final, after RW-1 re-check; original review FAILED on F-1, see §3/§6) |
 | **Scope reviewed** | Strata `strata-019-ds-fit-guard` @ `20bd0c5b1bfeff7dee41c1e7d9a6a8d6dca7d4f3` (base `3c2f89555ad5723e4ecfa8e1995fc8921d93b556`); workflow `wp/strata-019-ds-fit-guard` @ `e1cab109a29563bb0d7b83776f3669129fa2e97b` (base `76e734e`); bundle `workflow/evidence/HO-STRATA-019/` |
 
 ## 1. Acceptance criteria re-run
@@ -71,15 +71,13 @@ verified first: Strata HEAD `20bd0c5b1`; `build-hip/strata`
 
 ## 4. Verdict and next state
 
-- **FAIL** → `REWORK`: the acceptance-criteria *substance* all reproduced
-  (AC-1…AC-9 green under independent re-run), but the bundle's own acceptance
-  driver for AC-4/5/6 is not reproducible as documented, and the recorded
-  "exit 0" for that command is not the command that was run. Per the evidence
-  contract this cannot pass QAQC as-is. Rework handoff:
-  `workflow/handoffs/RW-HO-STRATA-019-1.md` (scope: the bundle scripts +
-  their documentation only; the guard, the Strata commit `20bd0c5b1`, and the
-  engine artefacts are **not** in the rework scope and are not disputed).
-- Re-run after the fix returns to QAQC (this reviewer), per the rework loop.
+- Original review (2026-12-01): **FAIL** → `REWORK` `RW-HO-STRATA-019-1`
+  (F-1 Major — the bundle's acceptance driver for AC-4/5/6 was not
+  reproducible as documented; the recorded "exit 0" was not the command that
+  was run. F-2 Minor — same latent pattern in `test_fit_guard.sh`).
+- **RW-1 re-check (2026-12-03): PASS — see §6.** The next state is
+  `AUDIT_REVIEW`; this report and `workflow/evidence/HO-STRATA-019/` are the
+  record. QAQC does not approve the release; the auditor and architect do.
 
 ## 5. Statement
 
@@ -88,3 +86,29 @@ workflow file outside this report; the temporary apply-check worktree
 `/tmp/opencode/ho019-qaqc-apply` was created and removed). This report and
 `workflow/handoffs/RW-HO-STRATA-019-1.md` are the only artifacts I wrote.
 Model: `opencode-go/glm-5.3-flash` (coder model `alibaba-token-plan/qwen3.8-flash` — different base; model separation noted).
+
+## 6. RW-1 re-check (2026-12-03) — PASS
+
+Rework closed at workflow `wp/strata-019-ds-fit-guard` @ `63181a9` (fix
+`de80dfa`, records `eef7b89`, gate `e223d86`, finalize `63181a9`); Strata
+untouched. QAQC re-ran everything itself; the coder's reported numbers were
+not trusted.
+
+| Check | Command (QAQC run) | Observed | Result |
+|---|---|---|---|
+| R-1 Documented relative invocation | `bash workflow/evidence/HO-STRATA-019/scripts/gate_regress.sh` from `/home/kupipi/Documents/git/gfx1150-inference` (the exact form that failed at F-1) | **exit 0**, `regress summary: 0 failures`, `TOKEN GATE: PASS (0/48)`, `gate_check exit: 0`, Qwen 32 ids ×2, `cmp` identical, `build-hip` re-hashed `d58ee239…` (raw: `/tmp/opencode/qaqc019-rw1-relative.txt`) | **PASS** |
+| R-2 cwd-independence | same script via absolute path from `cwd=/tmp` | **exit 0**, identical results incl. 0/48 (raw: `/tmp/opencode/qaqc019-rw1-absolute.txt`) | **PASS** |
+| R-3 Fresh == stored | `cmp` of the fresh `/tmp/opencode/HO-STRATA-019/{token-gate.txt,regress-summary.txt,runs/engine_p1_tokens.txt}` vs `artifacts/…` | **exit 0 all three** — the stored 0-failures/0-48 record is now reproducible from the recorded relative command; command ↔ artifact agreement restored | **PASS** |
+| R-4 Bundle gate | `python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-019 --strict` → `cmp` vs stored | **RESULT: PASS (71 checks, 0 warnings)**, exit 0; `cmp` **IDENTICAL** — fixed point; `grep -c '^PASS'` = 71 (the +3 B2 lines are the three new raw re-run captures) | **PASS** |
+| R-5 F-2 hardening | inspected `test_fit_guard.sh:27,32` (`SCRIPT_DIR` before the `cd`; `GEN="$SCRIPT_DIR/gen_tokens.py"`) + coder's `/tmp` run (`artifacts/rw1-fitguard-summary.txt`, 5/5, refusals 119/99/101/100 ms) | fixed as required | **PASS** |
+| R-6 No AC substance changed | `git -C strata rev-parse HEAD` = `20bd0c5b1`; `git diff --stat 3c2f89555 HEAD` = `src/deepseek/ds_engine.cu +21` only; `sha256sum build-hip/strata` = `d58ee239…` | unchanged | **PASS** |
+| R-7 Records corrected | `commands.log` §RW-1 (names the F-1 failure verbatim + fix commit + both re-runs + the `cmp` agreements), `commands.log:85` annotated, manifest §1 cmd 4 + §4 note, hashes regenerated (all 57 entries re-verified — 0 mismatches), RW §5 acknowledgment filled | record and run now agree | **PASS** |
+| R-8 Rework scope held | `git diff --stat 8b148b7..63181a9` | only bundle scripts/artifacts/records + log-only handoff/RW edits; **no** Strata file, no binary, no AC-1…AC-9 measurement touched | **PASS** |
+
+**RW-1 re-check verdict: PASS.** F-1 and F-2 are closed. The overall HO-STRATA-019
+verdict is **PASS** (AC-1…AC-9 all independently reproduced in §1; the sole
+blocking finding fixed and re-verified above). Next state: `AUDIT_REVIEW`.
+
+Statement (re-check): again, I modified nothing outside this report and the
+RW §5 acknowledgment row; the temporary captures under `/tmp/opencode/` are
+scratch, not repo state.

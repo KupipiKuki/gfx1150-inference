@@ -4,7 +4,7 @@
 |---|---|
 | **ID** | HO-STRATA-019 |
 | **Type** | ARCHITECT_TO_CODER |
-| **State** | **CODER_DONE** (2026-11-30/12-01) — guard implemented; AC-1…AC-9 run, evidence bundle assembled |
+| **State** | **DONE** (2026-12-03, **SIGNED**) — OOB fit guard; 5/5 guard cases; 0/48; Qwen identical; gate 71/0. Approval `workflow/handoffs/HO-STRATA-019-APPROVAL.md`; see §11, §13, §14 |
 | **Created / updated (UTC)** | 2026-11-30 / 2026-11-30 |
 | **From → To** | Architect → Primary Coder (`coder-primary`) |
 | **Work package** | `strata-019-ds-fit-guard` |
@@ -169,8 +169,10 @@ that the guard fires before allocation. Keep them verbatim.
   `artifacts/check_bundle.txt`). **Limits:** the optional
   `--max-context` clamp notice was not added (the refusal already names
   the 4096 cap; §1 says "do not add noise otherwise"); no boundary-accept
-  run at exactly `n_prompt + max_new = 4096` (would need the full ~79 s+
-  prefill path; acceptance is proven by the positive control and the
+  run at exactly `n_prompt + max_new = 4096` (would need the full 4095-token
+  prefill — tens of minutes at the S6 prompt rate; the 78.5 s figure is the
+  5+64 positive control, not a 4095-token prefill; acceptance is proven by the
+  positive control and the
   guard's inequality). No arithmetic/prompt/greedy/pack/token change; no
   perf or quality claim — the timing figures are refusal-path wall-clock
   only.
@@ -210,3 +212,22 @@ that the guard fires before allocation. Keep them verbatim.
 | Evidence | `workflow/evidence/HO-STRATA-019/` |
 | Gate results | AC-1 build exit 0, patch applies (`git apply --check` exit 0, tree identity exact) · AC-2 three refusals exit 2, named message, no `after model load`, 108/104/105 ms (+ 4th branch case 102 ms) · AC-3 positive `5+64` exit 0, 64 ids, first 16 = S5 P1 · AC-4 token gate 0/48 · AC-5 Qwen 32 ids == HO-007 (diff exit 0; `build-hip` `d58ee239…` unchanged) · AC-6 `model_family_test`/`gguf_geometry_test` exit 0 · AC-7 only `src/deepseek/ds_engine.cu` · AC-8 `check_bundle --strict` PASS fixed point · AC-9 guard-only, no claim |
 | QAQC must re-run | `bash workflow/evidence/HO-STRATA-019/scripts/test_fit_guard.sh` (exit 0; the refusal transcripts must match `artifacts/guard/*.txt` byte-for-byte apart from the positive-run timing) · `bash …/scripts/gate_regress.sh` + `python3 …/scripts/gate_check.py …/runs` (0/48) · `git apply --check patches/0005-ds-fit-guard.patch` on a `baf16363`+`0001…0004` worktree · `sha256sum build-hip/strata` (must be `d58ee239…`) · `python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-019 --strict` |
+
+## 14. Sign-off — SIGNED (2026-12-03)
+
+- **QAQC:** PASS (`glm-5.3-flash`). The first verdict was a **FAIL on evidence
+  reproducibility** (F-1: `gate_regress.sh` resolved `gate_check.py` after
+  `cd "$STRATA"`, so the documented relative command failed). RW-1 fixed the
+  script (`SCRIPT_DIR` before the `cd`) and proved both the relative and the
+  `/tmp` absolute invocations: exit 0, `0 failures`, **0/48**. Re-check PASS.
+- **Audit:** PASS (`minimax-m3.1-flash`). Guard at `ds_engine.cu:695–714` before
+  `load_model()` (`:723`); the refusal transcripts carry no geometry assertions;
+  the predicate covers `max_new > ctx` and `n_prompt > ctx − max_new`; the audit
+  added `--max-context 2048`/1024 windows and `2000+48 = 2048` **accepted** (no
+  over-refusal). Patch applies with exact tree identity; diff is one file, +21.
+- **Evidence:** `check_bundle --strict` **PASS 71/0**, fixed point; 57/57 hashes.
+- **Conditions:** C-1 the "no boundary-accept at exactly 4096" limitation stays
+  on the record (a 4095-token prefill is tens of minutes); C-2 the guard has no
+  CI coverage — a unit-testable predicate + optional gfx1150 lane is a follow-up.
+- **Merge:** PR to `main`; the Strata branch `strata-019-ds-fit-guard` @
+  `20bd0c5b1` is the base for the performance handoff.
