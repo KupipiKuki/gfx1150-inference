@@ -1,0 +1,59 @@
+====================================================================================================
+CALL-SITE BUDGET — prompt 5 + max-new 16 = 21 positions, 16 of them generate logits
+wall 23.882 s -> 1.137 s per position; LM-head work applies to the 16 generated tokens only (ds_engine.cu:985)
+====================================================================================================
+     obs     pred         total_s  %wall   ms/pos  call site
+      16       16    OK     5.533   23.2    263.5  LM head f32 GEMV, one thread per vocab row (:545 -> :148, ds_f32_matvec.cu:40-50,142-144)
+                                      kernels: k_f32_matvec g102400
+      16       16    OK     2.349    9.8    111.8  LM head weights dequantised EVERY generated token (compute_logits ds_engine.cu:545 -> matvec :151)
+                                      kernels: dequant_kernel g6553600
+   6,342    6,342    OK     2.245    9.4    106.9  GEMV with n_out=n_embd=2048: attn q/k/v/o (:372-374,:396) + routed down (:511) + shared down (:524) + dense down (:422)
+                                      kernels: k_f32_matvec g2048
+  10,207   10,206    OK     2.157    9.0    102.7  routed expert matrices (gate|up|down = 3 per expert) dequantised per token per expert (:507-511 -> :161)
+                                      kernels: dequant_kernel g90112, dequant_q8_0_kernel g360448
+   6,804    6,804    OK     2.127    8.9    101.3  routed gate+up GEMV, n_out=n_ff=1408 -> grid 1536 (:507-508)
+                                      kernels: k_f32_matvec g1536
+      42       42    OK     1.831    7.7     87.2  dense block-0 gate+up GEMV, n_out=n_ff_dense=10944 -> grid 11008 (:419-420)
+                                      kernels: k_f32_matvec g11008
+   1,702    1,701    OK     1.730    7.2     82.4  shared-expert matrices dequantised per token (:521-524 -> :151)
+                                      kernels: dequant_kernel g180224
+   2,352    2,352    OK     1.558    6.5     74.2  attention projections dequantised per token (:372-374,:396 -> :151)
+                                      kernels: dequant_kernel g131072
+   1,134    1,134    OK     0.753    3.2     35.9  shared gate/up GEMV n_out=2816 (:521-522)
+                                      kernels: k_f32_matvec g2816
+     588      588    OK     0.141    0.6      6.7  attention: <<<1, n_head=16>>> = ONE wavefront on ONE of 40 CUs (:392, ds_kernels.cu:31-66)
+                                      kernels: k_mha_decode g16
+      65       63    OK     0.106    0.4      5.0  dense block-0 matrices dequantised (:419-422 -> :151)
+                                      kernels: dequant_kernel g700416, dequant_q8_0_kernel g2801664
+     567      567    OK     0.078    0.3      3.7  router GEMV, n_out=n_expert=64 -> grid 256 (:467)
+                                      kernels: k_f32_matvec g256
+   1,192    1,192    OK     0.046    0.2      2.2  pre-norm RMSNorm (:369,:417,:464,:543)
+                                      kernels: rms_norm_weighted_kernel g128
+   4,798        -   n/a     0.031    0.1      1.5  cudaMemcpyAsync D2D copies (:368,:388,:389,:416,:463,:542,:950)
+                                      kernels: __amd_rocclr_copyBuffer g512
+   1,176    1,176    OK     0.019    0.1      0.9  RoPE <<<1,16>>> (:382,:384)
+                                      kernels: k_rope_norm g16
+   3,402    3,402    OK     0.018    0.1      0.8  weighted expert accumulate (:516)
+                                      kernels: k_axpy g2048
+   3,990    3,990    OK     0.017    0.1      0.8  SwiGLU: 6 routed + 1 shared per MoE layer, + dense (:509,:523,:421)
+                                      kernels: 3 grids
+   1,743    1,764    OK     0.015    0.1      0.7  residual adds (:402,:427,:529,:536)
+                                      kernels: k_add g2048
+       1        1    OK     0.013    0.1      0.6  token_embd whole-table dequant, ONCE at load (:264) — not on the per-token path
+                                      kernels: dequant_flat_kernel g26214400
+     567      567    OK     0.003    0.0      0.1  ffn_out zeroing (:498)
+                                      kernels: k_zero g2048
+      21       21    OK     0.000    0.0      0.0  block-0 input-assertion embedding-row dequant, 1 row x 2048 -> grid 256 (:955)
+                                      kernels: dequant_kernel g256
+----------------------------------------------------------------------------------------------------
+                  20 OK / 0 BAD    20.770   87.0    989.0  TOTAL GPU kernel time
+
+====================================================================================================
+HEADLINE SPLIT
+====================================================================================================
+  k_f32_matvec (all GEMVs)    12.567 s =  52.6 % of wall    598.5 ms/position
+  dequant-to-f32 (all)         7.900 s =  33.1 % of wall    376.2 ms/position
+    of which the LM head       7.882 s =  33.0 % of wall    492.6 ms per GENERATED token
+  attention (k_mha_decode)     0.141 s =   0.6 % of wall
+  everything else              0.302 s =   1.3 % of wall
+  TOTAL kernel time           20.770 s =  87.0 % of wall

@@ -1,0 +1,21 @@
+# HO-STRATA-020 — the profiled runs compute the signed sequence (so the profile describes S6's work)
+# captured UTC 2026-12-04T22:58:58Z
+# reference: workflow/evidence/HO-STRATA-019/scripts/gate_check.py SIGNED['P1'] (3 prompts x 16 = 48 token gate)
+# prompt P1 = 549,6077,280,7239,317 ; --max-context 4096 ; engine build-deepseek/strata 3a763ad6…
+
+file: /tmp/opencode/HO-STRATA-020/gpu16/gpu16.transcript.txt
+  gen tokens: 16
+  first 16 : 8913 13 185 40619 317 254 6077 280 7239 13 185 40619 317 254 6077 280
+  first-16 == signed P1 16-token sequence: YES
+
+file: /tmp/opencode/HO-STRATA-020/cpu64/cpu64.transcript.txt
+  gen tokens: 64
+  first 16 : 8913 13 185 40619 317 254 6077 280 7239 13 185 40619 317 254 6077 280
+  first-16 == signed P1 16-token sequence: YES
+
+file: /tmp/opencode/HO-STRATA-020/smoke2/smoke2.transcript.txt
+  gen tokens: 1
+  first 16 : 8913
+  first-16 == signed P1 16-token sequence: NO
+
+note: the 64-token run continues into the period-8 cycle '7239 13 185 40619 317 254 6077 280', which is the same repetition S6 recorded (HO-017 AC-2 determinism pairs B1/B2/B3).
