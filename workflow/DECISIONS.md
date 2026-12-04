@@ -1415,3 +1415,34 @@ in the conservative direction. The same correction applies to
   in `/tmp`; copy them into the bundle if they are to outlive the session).
 - **Affected:** HO-STRATA-016, QAQC report, audit report, RW-1,
   `.opencode/skills/handoff-authoring/SKILL.md` (add "write the report early").
+
+## DEC-054 — Execution seats move to `alibaba-token-plan`; Kimi is ineligible
+
+- **Date:** 2026-12-04
+- **Context:** the `opencode-go` seats have limited usage; the owner directed the
+  execution seats (coder, QAQC) to the `alibaba-token-plan`, which has more
+  usage available for the next tasks. The owner named Kimi K2.7 Code, GLM-5.3
+  and Qwen3.8 Flash.
+- **Live verification (2026-12-04):** on `alibaba-token-plan`,
+  `kimi-k2.7-code` and `kimi-k2.6` are **denied** (`Access to model denied`),
+  `MiniMax-M2.5` is unavailable; `qwen3.8-flash`, `glm-5.3` and `qwen4-max`
+  answer. The catalogue lists Kimi as `active`, so the refusal is an account
+  eligibility limit, not a missing model.
+- **Decision:**
+  1. **coder-primary** `alibaba-token-plan/qwen3.8-flash` (already the seat).
+  2. **coder-secondary** `alibaba-token-plan/qwen3.8-flash` (was
+     `opencode-go/qwen3.8-flash#low`).
+  3. **QAQC** `alibaba-token-plan/glm-5.3` (was `opencode-go/glm-5.3-flash`).
+  4. **Architect** `opencode-go/deepseek-v4.1-flash` and **auditor**
+     `opencode-go/minimax-m3.1-flash` stay; the judgment seats keep their
+     independent families.
+  5. **Kimi is not used** until the account is eligible; `qwen4-max` is the
+     available stronger alternative if a seat needs it.
+- **Policy check:** `check_model_policy.py --strict` → **PASS**. Families:
+  deepseek (architect), qwen3.8 (both coders), glm (QAQC), minimax (auditor).
+  The two coders may share a family; R4 only requires QAQC to differ from them.
+- **Consequences:** the execution seats consume the token plan; the coder and
+  secondary share a family (permitted); the QAQC model moves from
+  `glm-5.3-flash` to `glm-5.3`; the change takes effect on the next session.
+- **Affected:** `.opencode/agents/{coder-primary,coder-secondary,qaqc}.md`,
+  `MODEL_POLICY.md` §3/§6.

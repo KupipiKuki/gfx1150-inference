@@ -1,6 +1,6 @@
 # Model selection policy
 
-**Status:** adopted 2026-11-15 · **all five roles assigned (2026-11-29)**:
+**Status:** adopted 2026-11-15 · **all five roles assigned (2026-12-04)**:
 architect `deepseek-v4.1-flash`, auditor `minimax-m3.1-flash`, QAQC
 `glm-5.3-flash`, coder-primary `qwen3.8-flash` (alibaba-token-plan),
 coder-secondary `qwen3.8-flash` (opencode-go). **WAIVER-001 is retired**: the
@@ -46,14 +46,14 @@ provider’s model; the family rule is what matters.
 | **Architect** | `opencode-go/deepseek-v4.1-flash` | **yes** | planning/orchestration; DeepSeek family exclusive |
 | **Auditor** | `opencode-go/minimax-m3.1-flash` | **yes** | independent family; owner-selected 2026-11-29 (R3) |
 | **coder-primary** | `alibaba-token-plan/qwen3.8-flash` | no | code-tuned; token-plan seat (DEC-049 closure) |
-| **coder-secondary** | `opencode-go/qwen3.8-flash#low` | no | cheap/fast; low-priority work |
-| **QAQC** | `opencode-go/glm-5.3-flash` | no | reviewer; different family from both coders |
+| **coder-secondary** | `alibaba-token-plan/qwen3.8-flash` | no | cheap/fast; token-plan seat (DEC-054) |
+| **QAQC** | `alibaba-token-plan/glm-5.3` | no | reviewer; different family from both coders (DEC-054) |
 
 **Status: APPLIED (2026-11-29).** Every role has an explicit `model` in its
 agent file: architect `opencode-go/deepseek-v4.1-flash`, auditor
 `opencode-go/minimax-m3.1-flash`, coder-primary
 `alibaba-token-plan/qwen3.8-flash`, coder-secondary
-`opencode-go/qwen3.8-flash#low`, QAQC `opencode-go/glm-5.3-flash`.
+`alibaba-token-plan/qwen3.8-flash`, QAQC `alibaba-token-plan/glm-5.3`.
 `check_model_policy.py --strict` reports **PASS** (no waiver): the five families
 are `deepseek`, `qwen3.8`, `qwen3.8`, `glm`, `minimax`. Both coders may share a
 family (R4 only requires QAQC to differ from the coder).
@@ -160,9 +160,9 @@ mode with unassigned roles.
 - **Architect:** `opencode-go/deepseek-v4.1-flash` — applied 2026-11-29 (DEC-052).
 - **Auditor:** `opencode-go/minimax-m3.1-flash` — applied 2026-11-29;
   WAIVER-001 retired.
-- **QAQC:** `opencode-go/glm-5.3-flash` — applied 2026-11-29.
+- **QAQC:** `alibaba-token-plan/glm-5.3` — applied 2026-12-04 (DEC-054).
 - **coder-primary:** `alibaba-token-plan/qwen3.8-flash` — applied (DEC-049).
-- **coder-secondary:** `opencode-go/qwen3.8-flash#low` — applied.
+- **coder-secondary:** `alibaba-token-plan/qwen3.8-flash` — applied 2026-12-04 (DEC-054).
 - `check_model_policy.py --strict` → **PASS** (R1, R2, R4, R6).
 - **R3 note:** the auditor is the strongest reasoning model the owner has
   available on `opencode-go` (`minimax-m3.1-flash`). R3 is a human decision; if

@@ -2,7 +2,7 @@
 description: QAQC — independent review, reports only, no code modifications
 mode: subagent
 steps: 80
-model: opencode-go/glm-5.3-flash
+model: alibaba-token-plan/glm-5.3
 permissions:
   - action: edit
     resource: "*"
