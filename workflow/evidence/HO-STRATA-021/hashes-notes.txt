@@ -15,40 +15,44 @@ repo-relative; the strict gate treats them as findings).
 
 | File | Repository | Commit | Command | Digest (git show … \| sha256sum) |
 |---|---|---|---|---|
-| `workflow/handoffs/HO-STRATA-021.md` | gfx1150-inference | HANDOFF_PIN_COMMIT | `git show HANDOFF_PIN_COMMIT:workflow/handoffs/HO-STRATA-021.md \| sha256sum` | HANDOFF_PIN_DIGEST |
-| `workflow/handoffs/HO-STRATA-021.md` (READY contract, pre-acceptance) | gfx1150-inference | 4c021cc45adf0f2248c3d915be96694809deb518 | `git show 4c021cc45adf0f2248c3d915be96694809deb518:workflow/handoffs/HO-STRATA-021.md \| sha256sum` | 9c9b06079a6555a04a4ee7fa8e8a2a6b7bf1854d7cdb16ad7e9eeab4431a829a |
-| `workflow/tools/check_bundle.py` | gfx1150-inference | 18021f5a13c1c04578f6b28794c1eeb991192351 | `git show 18021f5a13c1c04578f6b28794c1eeb991192351:workflow/tools/check_bundle.py \| sha256sum` | f81e51da27ca813df81190c120371bb4d8f1e829174de4ea6e364846e8c9addc (= HO-019 pin: tool unchanged) |
-| `workflow/evidence/HO-STRATA-019/scripts/gate_regress.sh` | gfx1150-inference | 18021f5a13c1c04578f6b28794c1eeb991192351 | `git show 18021f5a13c1c04578f6b28794c1eeb991192351:workflow/evidence/HO-STRATA-019/scripts/gate_regress.sh \| sha256sum` | 71e3f5f43b556aa058a8e0e2d17ca331fb30de4233ad12b964922d387725c196 (RW-1-fixed driver, reused unchanged) |
-| `src/deepseek/ds_kernels.cu` | strata | 20bd0c5b1bfeff7dee41c1e7d9a6a8d6dca7d4f3 | `git -C /home/kupipi/Documents/git/strata show 20bd0c5b1bfeff7dee41c1e7d9a6a8d6dca7d4f3:src/deepseek/ds_kernels.cu \| sha256sum` | c4339e6a86769e5e029d2615cb7fd328667df710224dedaf72d6863a51e145c9 (pre-fix, the defective blob: fixed 256-float array) |
-| `src/deepseek/ds_kernels.cu` | strata | 23b4ba47be156f84a5edbc0f0411f37ea53cc58b | `git -C /home/kupipi/Documents/git/strata show 23b4ba47be156f84a5edbc0f0411f37ea53cc58b:src/deepseek/ds_kernels.cu \| sha256sum` | 5e2c3a6846e458552319b1dba3d7360f5972b85ea4af68839de73590b54a8b82 (post-fix) |
-| `src/deepseek/ds_kernels.cuh` | strata | 20bd0c5b1bfeff7dee41c1e7d9a6a8d6dca7d4f3 | `git -C /home/kupipi/Documents/git/strata show 20bd0c5b1:src/deepseek/ds_kernels.cuh \| sha256sum` | 8b95307fb32ed92be3cc1a74ade966a1dd86317fbbc82c3c08f105b8f3534be6 |
-| `src/deepseek/ds_kernels.cuh` | strata | 23b4ba47be156f84a5edbc0f0411f37ea53cc58b | `git -C /home/kupipi/Documents/git/strata show 23b4ba47b:src/deepseek/ds_kernels.cuh \| sha256sum` | ab450549daabe380c04fb776bf552c9d11c7929b351ba18579c2db6ac0a2231c (comment-only change) |
-| `src/deepseek/ds_engine.cu` | strata | 20bd0c5b1bfeff7dee41c1e7d9a6a8d6dca7d4f3 | `git -C /home/kupipi/Documents/git/strata show 20bd0c5b1:src/deepseek/ds_engine.cu \| sha256sum` | 58a7aab61a65f1c45a599db00d58996cda5eeecb965cf58077d0a2fe8ba7f11f (= HO-019 "after" pin — this handoff's base is byte-for-byte the HO-019 reviewed tree) |
-| `src/deepseek/ds_engine.cu` | strata | 23b4ba47be156f84a5edbc0f0411f37ea53cc58b | `git -C /home/kupipi/Documents/git/strata show 23b4ba47b:src/deepseek/ds_engine.cu \| sha256sum` | 97ff341b5e658d437e66b9233920033fc23980aa7ae4467cf764da50ed00d9dd (launch line + comment only) |
+| `workflow/handoffs/HO-STRATA-021.md` | gfx1150-inference | e9f75809c29b2235f2af99efaa76cacd62eee7f7 | `git show e9f75809c29b2235f2af99efaa76cacd62eee7f7:workflow/handoffs/HO-STRATA-021.md \| sha256sum` | b50f3e63ba0baed53c0db75271186aa9d66fe16a6699c145bf55e88a6cf86d0d |
+| `workflow/handoffs/HO-STRATA-021.md` | gfx1150-inference | 4c021cc45adf0f2248c3d915be96694809deb518 | `git show 4c021cc45adf0f2248c3d915be96694809deb518:workflow/handoffs/HO-STRATA-021.md \| sha256sum` | 9c9b06079a6555a04a4ee7fa8e8a2a6b7bf1854d7cdb16ad7e9eeab4431a829a |
+| `workflow/tools/check_bundle.py` | gfx1150-inference | 18021f5a13c1c04578f6b28794c1eeb991192351 | `git show 18021f5a13c1c04578f6b28794c1eeb991192351:workflow/tools/check_bundle.py \| sha256sum` | f81e51da27ca813df81190c120371bb4d8f1e829174de4ea6e364846e8c9addc |
+| `workflow/evidence/HO-STRATA-019/scripts/gate_regress.sh` | gfx1150-inference | 18021f5a13c1c04578f6b28794c1eeb991192351 | `git show 18021f5a13c1c04578f6b28794c1eeb991192351:workflow/evidence/HO-STRATA-019/scripts/gate_regress.sh \| sha256sum` | 71e3f5f43b556aa058a8e0e2d17ca331fb30de4233ad12b964922d387725c196 |
+| `src/deepseek/ds_kernels.cu` | strata | 20bd0c5b1bfeff7dee41c1e7d9a6a8d6dca7d4f3 | `git -C /home/kupipi/Documents/git/strata show 20bd0c5b1bfeff7dee41c1e7d9a6a8d6dca7d4f3:src/deepseek/ds_kernels.cu \| sha256sum` | c4339e6a86769e5e029d2615cb7fd328667df710224dedaf72d6863a51e145c9 || `src/deepseek/ds_kernels.cu` | strata | 23b4ba47be156f84a5edbc0f0411f37ea53cc58b | `git -C /home/kupipi/Documents/git/strata show 23b4ba47be156f84a5edbc0f0411f37ea53cc58b:src/deepseek/ds_kernels.cu \| sha256sum` | 5e2c3a6846e458552319b1dba3d7360f5972b85ea4af68839de73590b54a8b82 || `src/deepseek/ds_kernels.cuh` | strata | 20bd0c5b1bfeff7dee41c1e7d9a6a8d6dca7d4f3 | `git -C /home/kupipi/Documents/git/strata show 20bd0c5b1:src/deepseek/ds_kernels.cuh \| sha256sum` | 8b95307fb32ed92be3cc1a74ade966a1dd86317fbbc82c3c08f105b8f3534be6 |
+| `src/deepseek/ds_kernels.cuh` | strata | 23b4ba47be156f84a5edbc0f0411f37ea53cc58b | `git -C /home/kupipi/Documents/git/strata show 23b4ba47b:src/deepseek/ds_kernels.cuh \| sha256sum` | ab450549daabe380c04fb776bf552c9d11c7929b351ba18579c2db6ac0a2231c || `src/deepseek/ds_engine.cu` | strata | 20bd0c5b1bfeff7dee41c1e7d9a6a8d6dca7d4f3 | `git -C /home/kupipi/Documents/git/strata show 20bd0c5b1:src/deepseek/ds_engine.cu \| sha256sum` | 58a7aab61a65f1c45a599db00d58996cda5eeecb965cf58077d0a2fe8ba7f11f || `src/deepseek/ds_engine.cu` | strata | 23b4ba47be156f84a5edbc0f0411f37ea53cc58b | `git -C /home/kupipi/Documents/git/strata show 23b4ba47b:src/deepseek/ds_engine.cu \| sha256sum` | 97ff341b5e658d437e66b9233920033fc23980aa7ae4467cf764da50ed00d9dd |
+Row notes: Digest cells are bare 64-hex (the B6 checker compares the exact
+cell); the annotations live here instead.
 
-Row notes: the first pin freezes the **CODER_DONE contract + record** (state,
-§9 DoD checkboxes, §10 signatures, §11 log, §13 CODER_TO_QAQC) at the capture
-commit named in `commands.log`; the READY pin freezes the architect's contract
-as received (digest 9c9b0607…, commit `4c021cc`) so reviewer diffs see exactly
-what changed. `check_bundle.py` matches the HO-016/017/019 pins — the gate tool
-did not change. The three `src/deepseek/**` before/after pairs are the entire
-Strata diff of this fix (`git diff --stat 20bd0c5b1 HEAD`: 3 files, +74/−14);
-the `ds_engine.cu` "before" digest equals HO-019's "after" — continuity of the
-reviewed base. Patch-series continuity: `patches/apply-check.txt` proves
-`baf16363 + 0001…0005` tree == `20bd0c5b1` tree (`c0ba8f64…`),
-`git apply --check 0006` exit 0, and `…+0006` tree == `23b4ba47b` tree
-(`dccf5b01…`).
+- `workflow/handoffs/HO-STRATA-021.md` is pinned twice on purpose: the first
+  row freezes the **CODER_DONE record** (state line, §9 DoD checkboxes, §10
+  signatures, §11 log, §13 CODER_TO_QAQC) at capture commit `e9f7580`; the
+  second pins the **READY contract as received** (digest `9c9b0607…`, commit
+  `4c021cc45adf…`) so reviewer diffs see exactly what changed. If a later
+  commit adds only a further §11 line (e.g. this bundle's fixed-point record),
+  the pinned blob of `e9f7580` is unaffected — pin commits are append-only
+  references, never handoff substance changes.
+- `check_bundle.py` digest `f81e51da…` equals the HO-016/017/019 pins: the
+  gate tool did not change between handoffs. `gate_regress.sh` `71e3f5f4…` is
+  the RW-1-fixed HO-019 driver, invoked unchanged.
+- The five `src/deepseek/**` rows are the before/after pairs of the entire
+  Strata diff of this fix (`git diff --stat 20bd0c5b1 HEAD`: 3 files,
+  +74/−14): `ds_kernels.cu` pre-fix `c4339e6a…` (the defective blob) /
+  post-fix `5e2c3a68…`; `ds_kernels.cuh` `8b95307f…` / `ab450549…`
+  (comment-only); `ds_engine.cu` `58a7aab6…` / `97ff341b…` (launch line +
+  comment). The `ds_engine.cu` "before" digest equals HO-019's "after" pin —
+  this handoff's base is byte-for-byte the HO-019 reviewed tree.
+- Patch-series continuity: `patches/apply-check.txt` proves
+  `baf16363 + 0001…0005` tree == `20bd0c5b1` tree (`c0ba8f64…`),
+  `git apply --check 0006` exit 0, and `… + 0006` tree == `23b4ba47b` tree
+  (`dccf5b01…`).
 
 ## External / machine-local artifacts (not repo-relative)
 
 | Artifact | Path | SHA256 |
 |---|---|---|
-| DeepSeek-MoE-16B Q4_K_M pack | `/home/kupipi/.cache/huggingface/hub/models--Lucy-in-the-Sky--deepseek-moe-16b-base-Q4_K_M-GGUF/snapshots/1f2b397cdb560ffb519aa8371d2f9eebae50d34d/deepseek-moe-16b-base-q4_k_m.gguf` | f00ecd83d2fc4f28d1d5531c9583ed9c07452263c84590167bbe014f65c330f5 (= handoff §3) |
-| Oracle binary | `/tmp/opencode/oracle_s5` | a9575ffd3ae6bde3126b39c1e17b72264dff3169b23c8a1070976d57f691d169 (= HO-016 pin; llama.cpp libs `/tmp/opencode/llama-ref/build/bin`, pin 78e05298) |
-| Engine binary (pre-fix) | `/home/kupipi/Documents/git/strata/build-deepseek/strata` | 3a763ad6bc8bbb7ebfc3eaa4e1968587796e33787eb8575f37058d707a8dbdd7 (= HO-019 post-fit-guard build, superseded) |
-| Engine binary (post-fix; every DeepSeek run in this bundle) | `/home/kupipi/Documents/git/strata/build-deepseek/strata` | 32ca569e97e5f366084c5f60c146399c4b7bcff2f6ecc99ecf3b99d194fb32c3 |
-| Test binaries (post-fix) | `build-deepseek/model_family_test` · `build-deepseek/gguf_geometry_test` | e12fa2273f80e5bbf459fe616dfbfe2fe12474f458fec045ce4e1f19866046cb · af8a8360478c9badc07d1b3d79afbde6fb6907ca92e1dffa0fba9c1e7d35235e (both = HO-019 digests: unchanged targets) |
-| Signed control binary (never rebuilt; re-hashed after ALL runs, `artifacts/runs/build-hip-after-all.txt`) | `/home/kupipi/Documents/git/strata/build-hip/strata` | d58ee2398596d1a100c15d5b9459e24bd86854cb5e5fb7ce88dbc6c7ed9f5858 |
+| DeepSeek-MoE-16B Q4_K_M pack | `/home/kupipi/.cache/huggingface/hub/models--Lucy-in-the-Sky--deepseek-moe-16b-base-Q4_K_M-GGUF/snapshots/1f2b397cdb560ffb519aa8371d2f9eebae50d34d/deepseek-moe-16b-base-q4_k_m.gguf` | f00ecd83d2fc4f28d1d5531c9583ed9c07452263c84590167bbe014f65c330f5 || Oracle binary | `/tmp/opencode/oracle_s5` | a9575ffd3ae6bde3126b39c1e17b72264dff3169b23c8a1070976d57f691d169 || Engine binary (pre-fix) | `/home/kupipi/Documents/git/strata/build-deepseek/strata` | 3a763ad6bc8bbb7ebfc3eaa4e1968587796e33787eb8575f37058d707a8dbdd7 || Engine binary (post-fix; every DeepSeek run in this bundle) | `/home/kupipi/Documents/git/strata/build-deepseek/strata` | 32ca569e97e5f366084c5f60c146399c4b7bcff2f6ecc99ecf3b99d194fb32c3 |
+| Test binaries (post-fix) | `build-deepseek/model_family_test` · `build-deepseek/gguf_geometry_test` | e12fa2273f80e5bbf459fe616dfbfe2fe12474f458fec045ce4e1f19866046cb || Signed control binary (never rebuilt; re-hashed after ALL runs, `artifacts/runs/build-hip-after-all.txt`) | `/home/kupipi/Documents/git/strata/build-hip/strata` | d58ee2398596d1a100c15d5b9459e24bd86854cb5e5fb7ce88dbc6c7ed9f5858 |
 | Qwen pack (AC-5 regression) | `/home/kupipi/Documents/models/gguf/qwen3.6-35b-a3b/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf` | 22 853 663 008 B (HO-007/HO-017 pack, size-pin; not re-hashed here — same file the signed refs were produced with) |
 
 ## Notes
