@@ -111,3 +111,19 @@ python3 workflow/evidence/HO-STRATA-020/scripts/per_position.py <p128_kernel_tra
 #   -> artifacts/per-position-p128.txt
 #   k_mha_decode is linear in n_kv over 1..129: 5.0 us + 26.44 us per KV element,
 #   max residual 60.7 us (n=65).  Same prompt at 1024 follows (see below).
+
+# ---------------------------------------------------------------- AC-3 prompt scaling, long run
+TOK1024=$(python3 -c "p=[549,6077,280,7239,317];print(','.join(str(p[i%5]) for i in range(1024)))")
+SAMPLER=0 TOKENS="$TOK1024" PREFIX="rocprofv3 --output-format csv --kernel-trace --stats -d <out>/rocp -o p1024 --" \
+  workflow/evidence/HO-STRATA-020/scripts/profiled_run.sh p1024 1024 1 /tmp/opencode/HO-STRATA-020/gpu1024 0.2
+#   exit=0 wall_s=1543.089 (1025 positions; 1.505 s/position average)
+#   raw p1024_kernel_trace.csv is 499 MB and is NOT committed; the k_mha_decode
+#   rows (28 700) and the stats CSVs are, and the full file is pinned by digest
+#   in hashes-notes.txt
+python3 workflow/evidence/HO-STRATA-020/scripts/per_position.py <p1024_kernel_trace.csv> 28 2048
+#   -> artifacts/per-position-p1024.txt
+#   attention per KV element: 26.17 us (n_kv 1..496) -> 66.87 us (n_kv 537..1025);
+#   knee n_kv ~ 497 (K footprint 4.07 MB/layer/tensor); step 2.56x
+python3 - <<'PY'   # -> artifacts/kernel-stats-p1024.txt (from p1024_kernel_stats.csv)
+PY
+#   k_mha_decode 842.53 s = 54.6% of that wall (vs 0.6% in the 16-token run)

@@ -10,7 +10,7 @@ Answers, from raw timestamps only (no invented values):
      launch vs sync vs memcpy);
   4. OCCUPANCY per kernel shape: grid / workgroup / wavefronts / VGPRs, which is
      what separates "the GPU is slow" from "the kernel does not fill the GPU".
-     The 890M has 40 CUs; a dispatch of 6 wavefronts cannot use the chip.
+     the agent reports 16 CUs (agent_info.csv, rocminfo agree); a dispatch of 6 wavefronts cannot use the chip.
 
 Usage: analyze_trace.py KERNEL_TRACE.CSV HIP_API_TRACE.CSV [WALL_S] [--cus 40]
 """
@@ -18,7 +18,7 @@ import csv
 import sys
 from collections import defaultdict
 
-CU_DEFAULT = 40          # Radeon 890M: 40 compute units (RDNA3.5)
+CU_DEFAULT = 16          # agent_info.csv: Cu_Count = 16 for the gfx1150 agent (rocminfo agrees)
 
 
 def load(path):
@@ -117,7 +117,7 @@ def main():
         p["vgpr"] = max(p["vgpr"], ival(r, "VGPR_Count"))
         p["scr"] = max(p["scr"], ival(r, "Scratch_Size"))
     print("=" * 96)
-    print(f"B. OCCUPANCY BY DISPATCH SHAPE (CU count for this profile: {cus})")
+    print(f"B. OCCUPANCY BY DISPATCH SHAPE (CU count from agent_info.csv: {cus})")
     print("=" * 96)
     print("wavefronts = Grid_Size_X / 32 (RDNA wavefront=32 lanes) averaged per CU;")
     print("CUs usable = min(wavefronts, CU count) at best. 16 threads = 1 wavefront.")

@@ -13,6 +13,13 @@ gain" is a *projection from measured shares* with its assumption named, and is
 marked **⟶projected**. No claim transfers to other hardware, other quants, other
 context lengths, or the Qwen path.
 
+Device facts used below, from the instruments in this bundle (not from marketing
+material): `agent_info.csv` reports **`Cu_Count = 16`, `Simd_Count = 32`,
+`Wave_Front_Size = 32`, `Max_Waves_Per_Cu = 32`, `Lds_Size_In_Kb = 64`** for the
+`gfx1150` agent (node 1); `rocminfo` independently reports `Compute Unit: 16` for
+the same agent. Occupancy statements use **16 CUs**. The L2 capacity is **not**
+reported by either, and is therefore never named here.
+
 ---
 
 ## 0. The hotspot, stated first
@@ -31,9 +38,9 @@ per token, serially, on a GPU that is occupied but almost empty.**
 | host time inside `hipLaunchKernel` | 0.472 s = **2.0 %** of wall, 41 927 calls at 11.3 µs | same |
 | `k_f32_matvec` (the f32 GEMV) | **12.567 s = 52.6 % of wall** | `artifacts/call-site-budget.txt` |
 | dequantise-to-f32 | **7.900 s = 33.1 % of wall** | same |
-| attention `k_mha_decode` | 0.141 s = 0.6 % of wall at n_kv ≤ 21 | same |
-| expert GEMV occupancy | grid 1536–2048 threads = **48–64 wavefronts over 40 CUs (1.2–1.6/CU)** | `artifacts/shape-attribution.txt` |
-| attention occupancy | grid **16 threads = 1 wavefront on 1 of 40 CUs** | same |
+| attention `k_mha_decode` | 0.141 s = 0.6 % of wall at n_kv ≤ 21; **842.53 s = 54.6 % of wall at n_kv ≤ 1025** | `artifacts/call-site-budget.txt`, `artifacts/kernel-stats-p1024.txt` |
+| expert GEMV occupancy | grid 1536–2048 threads = **48–64 wavefronts over the 16 CUs this agent exposes (3.0–4.0/CU)** | `artifacts/shape-attribution.txt` |
+| attention occupancy | grid **16 threads = 1 wavefront on 1 of 16 CUs** | same |
 | GEMV effective bandwidth | **2.0–2.4 GB/s** useful, vs 53–54 GB/s for dequants and 227 GB/s for Q8_0 **in the same run** | same |
 | DRAM (chip-wide, amd-smi) | 21.9 GB/s read + 20.0 GB/s write ≈ 41.9 GB/s combined | `artifacts/cpu64-summary.txt` |
 | `USED_GTT` | 14 966 MB mean, **15 174 MB max**, flat through decode; `Swaps: 0` | same |
@@ -83,9 +90,12 @@ cost (1.134 s/token). Reconciled arithmetically in `artifacts/code-path.md` §6:
 
 ## 2. Ranked hypotheses
 
-Ranked by expected gain per unit risk for **decode**, which is the headline
-number. Each has measured evidence for, measured evidence against, a bounded
-projection, risk and effort.
+Ranked by expected gain per unit risk. **The two headline numbers have two
+different causes, so they are ranked separately**: for **decode** (0.88 tok/s) the
+order is H1 › H2 › H3/H5 › H4; for the **prompt rate** (0.30 tok/s, superlinear)
+it is **H4 › H3 › H1/H2** — attention is 54.6 % of the 1024-token run and 0.6 % of
+the 16-token one. Each hypothesis has measured evidence for, measured evidence
+against, a bounded projection, risk and effort.
 
 ### H1 — Weights are re-materialised to f32 on every call, and the LM head is the largest instance. **Confidence: high. Rank 1.**
 
@@ -148,7 +158,7 @@ worse, not better). `VGPR_Count` is in the trace and must be re-checked after.
 **Claim.** `k_f32_matvec` (`ds_f32_matvec.cu:40-50`) gives each thread one output
 row and walks `n_in` serially, so lanes of a wavefront read addresses `n_in*4 B =
 8192 B` apart: 4 useful bytes per line touched, and with `blocks = ceil(n_out/256)`
-an expert GEMV is 6 blocks = **48 wavefronts across 40 CUs**. There is nothing to
+an expert GEMV is 6 blocks = **48 wavefronts, i.e. 3 per CU on the 16-CU agent**. There is nothing to
 overlap a dependent load chain with.
 
 **Evidence for.**
@@ -199,23 +209,20 @@ prompt, so prefill pays the full context-independent weight cost
   (one weight read per expert)"* — the DeepSeek path reads every active expert's
   weights once **per position** instead.
 
-**Evidence against.**
-- The linear part of attention (26.4 µs per KV element) accounts for only ~0.76
-  s of the 2.74 s/position at 2048; the residual says the per-KV-element cost
-  itself grows with `n_kv` (see H4). So batching alone does not fully explain the
-  prompt number.
-- At `n_kv ≤ 129` the measured attention curve is linear (max residual 60.7 µs
-  over 65 points, `per-position-p128.txt`), so the bend happens at larger
-  contexts than this bundle could trace in one run; `per-position-p1024.txt`
-  extends it to 1024.
+**Evidence against / limits.**
+- Attention is linear in `n_kv` only *below* the measured knee at n_kv ≈ 497
+  (H4); above it the per-element cost is 2.56× higher. So the fixed per-position
+  weight cost (H3) and the attention cliff (H4) are **both** needed to reproduce
+  S6's 2.739 s/position at 2048 — batching alone would leave the cliff in place.
+- At 512 the fixed term is 78 % of the cost, so H3 is the right first lever for
+  *medium* prompts while H4 owns the long ones.
+- The `native_mmvq` interface caps `ncols` at 8 (`native_mmvq.hpp:20-22`), so a
+  large chunk needs a GEMM path, not mmvq.
 
-**Expected gain.** Prefill is dominated by the fixed term at 512 (0.65 of 0.837
-= 78 %) and by attention+fixed at 2048. Turning `n_positions` weight passes into
-`n_positions/chunk` passes is the only way to move the 0.30 tok/s slope much:
-**⟶projected 3–8× prompt rate at 512–2048 for chunk 8–16** — but the
-`native_mmvq` interface supports `ncols` only **1..8** (`native_mmvq.hpp:20-22`),
-so a large chunk needs a GEMM path, not mmvq.
-**Risk.** High: a batched GEMM/GEMV accumulation order differs row-by-row →
+**Expected gain.** Turning `n_positions` weight passes into `n_positions/chunk`
+passes removes the 0.680 s fixed term for the batched rows: **⟶projected 1.5–3×
+prompt rate at 512 for chunk 4–8**, more as chunk grows, and it also amortises
+H1/H2's traffic across the chunk. **Risk.** High: a batched GEMM/GEMV accumulation order differs row-by-row →
 parity breaks unless the per-column result is bitwise equal to the single-column
 call (which `native_mmvq_set_multi_exact` is documented to provide — *"every
 column bitwise equal to a single-column call"*). **Effort.** L (buffers, KV writes
@@ -223,31 +230,66 @@ per row, the router dependency at `:468-478` must move to device).
 
 ---
 
-### H4 — `k_mha_decode` is a 16-thread kernel: attention uses 1 of 40 CUs, and its cost per KV element grows with context. **Confidence: medium-high. Rank 4.**
+### H4 — `k_mha_decode` is a 16-thread kernel with a **measured 2.6× cost cliff at n_kv ≈ 500**. **Confidence: high. Rank 1 for the prompt number, rank 4 for decode.**
 
 **Claim.** `ds_engine.cu:392` launches `<<<1, n_head>>>` = 16 threads
 (`ds_kernels.cu:31-66`); the P·V loop at `:58-65` strides 8192 B between
-successive `p`. At small context it is cheap; it is the term that grows with
-`n_kv`, so it dominates long prompts.
+successive `p`. At short context it is cheap; its cost per KV element **steps up
+2.6× around n_kv ≈ 500**, and that is what makes the prompt rate superlinear.
 
-**Evidence for.**
-- Measured `Grid_Size_X = 16` → 1 wavefront, 1 CU (0.03 wavefronts/CU).
-- Measured **26.4 µs per KV element per head**, linear over n_kv ∈ [65,129], max
-  residual 60.7 µs — i.e. ~10 000× the cost of touching one float.
-- The 512→2048 superlinearity (0.837 → 2.739 s/position) is *only* explicable by
-  an `n_kv`-dependent term; attention is the only one in the path.
+**Evidence for — measured on a 1024-token prompt (`artifacts/per-position-p1024.txt`,
+`artifacts/kernel-stats-p1024.txt`).**
+- In the p1024 run, `k_mha_decode` is the **largest kernel in the whole trace**:
+  **842.53 s = 54.6 % of the 1543.089 s wall** (55.2 % of all GPU time), against
+  **0.6 %** in the 16-token run. The two hotspots are cleanly separated by workload.
+- Cost per KV element per head, fitted in two regimes from the same trace:
+
+| regime | n_kv | mean µs per KV element | spread |
+|---|---|---|---|
+| low | 1..496 | **26.17** | 19.14 – 37.56 (n=496) |
+| high | 537..1025 | **66.87** | 46.65 – 72.75 (n=489) |
+
+  **knee at n_kv ≈ 497; a 2.56× step.** The p128 trace shows no knee (24.49 µs,
+  flat) — consistent, since 129 < 497.
+- Footprint at the knee, from the cache layout in the source
+  (`ds_engine.cu:319-320,364-365`): K = 497 × 2048 × 4 B = **4.07 MB per layer per
+  tensor**, K+V = **8.14 MB**. A capacity cliff at ~4 MB is the natural reading,
+  **but this bundle does not name a cache size**: the L2 capacity is not reported
+  by `rocprofv3 agent_info.csv`, by `rocminfo` on this build, nor under
+  `/sys/class/drm/card1/device/`. The knee and the footprint are measured; the
+  mechanism is an inference.
+- **The two-regime model, fitted only on data up to n_kv = 1025, reproduces S6's
+  prompt rates without ever running 2048** (`code-path.md` §6):
+
+| prompt | model (floor 0.680 s + measured attention curve) | S6 measured | error |
+|---|---|---|---|
+| 512 | 0.886 s/position | 0.837 | +5.9 % |
+| 1024 | 1.502 s/position | 1.505 (this run) | −0.2 % |
+| 2048 | **2.530 s/position** | **2.739** | **−7.6 %** |
+
+  A linear-in-`n_kv` model (the low regime alone) predicts 1.412 s/position at
+  2048 and misses by **−48 %**. The knee is therefore not a detail: it *is* the
+  explanation of the superlinearity S6 recorded as 0.84 → 2.74 s/position.
+- Occupancy is the reason the slope is so bad in the first place: measured
+  `Grid_Size_X = 16` → **1 wavefront on 1 of the 16 CUs** this agent exposes
+  (`agent_info.csv Cu_Count = 16`, confirmed independently by `rocminfo`).
+  39/40ths of the chip — rather than 15/16ths — is idle during attention.
 
 **Evidence against.**
-- At decode context it is **0.6 % of wall** (0.141 s / 20.770 s) — fixing it does
-  not help the 0.88 tok/s headline at all. It is a prompt-rate fix only.
-- The measured `ns_per_kv` is *not* constant across the whole range (21.6 µs at
-  n_kv≈11 → 26.4 µs at 129 → the S6 macro implies ~70 µs at 2048), so the cost
-  law is not simply linear and this bundle cannot state it beyond 1024.
+- At decode context (n_kv ≤ 69) it is **0.6 % of wall** — fixing it does not move
+  the 0.88 tok/s headline at all. It is a *prompt-rate* fix.
+- The high-regime mean (66.9 µs) is itself still rising gently with n_kv
+  (46.7 → 72.8 µs across the regime), so above 1024 the true cost may exceed the
+  model's 2.530 s/position; S6's 2.739 is within 8 % but the residual is
+  unexplained (it could be the rising trend, or the untraced load term).
 
-**Expected gain.** A parallel-KV / flash-style kernel would move attention
-toward bandwidth-bound: **⟶projected 5–20× on the attention term**, i.e. prompt
-rate ~1.5–2× at 2048 and little at 512. **Risk.** High for parity (online
-softmax rescales partial sums). **Effort.** L.
+**Expected gain.** A parallel-KV / split-attention kernel (waves over `n_kv` with
+a cross-block combine, or at minimum a coalesced P·V walk) moves attention toward
+bandwidth-bound: **⟶projected 5–20× on the attention term**, i.e. prompt rate
+**⟶projected ~2× at 1024 and ~2.5–3× at 2048**, and negligible at 512.
+**Risk.** High for parity: online-softmax rescaling changes partial sums.
+**Effort.** L.
+
 
 ---
 

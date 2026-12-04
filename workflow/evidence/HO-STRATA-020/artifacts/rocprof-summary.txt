@@ -30,33 +30,33 @@ non-kernel time of wall    : 3.112 s
       567     0.003        4.8       0.6      0.04   0.01    0.0  strata::deepseek::k_zero(float*, long)
 
 ================================================================================================
-B. OCCUPANCY BY DISPATCH SHAPE (CU count for this profile: 40)
+B. OCCUPANCY BY DISPATCH SHAPE (CU count from agent_info.csv: 16)
 ================================================================================================
 wavefronts = Grid_Size_X / 32 (RDNA wavefront=32 lanes) averaged per CU;
 CUs usable = min(wavefronts, CU count) at best. 16 threads = 1 wavefront.
     calls     avg_us     wfx  wfx/CU  CUs_hit  VGPR  scr_KB  shape
-       16  345,829.0   3,200   80.00       40     8       0  strata::deepseek::(anonymous namespace)::k_f  wg=256 grid_x=102400
-       16  146,798.5 204,800 5120.00       40    24       0  void strata::kernels::(anonymous namespace):  wg=256 grid_x=6553600
-    6,342      354.0      64    1.60       40     8       0  strata::deepseek::(anonymous namespace)::k_f  wg=256 grid_x=2048
-    6,804      312.6      48    1.20       40     8       0  strata::deepseek::(anonymous namespace)::k_f  wg=256 grid_x=1536
-       42   43,594.0     344    8.60       40     8       0  strata::deepseek::(anonymous namespace)::k_f  wg=256 grid_x=11008
-    6,804      212.0   2,816   70.40       40    64       0  void strata::kernels::(anonymous namespace):  wg=256 grid_x=90112
-      274    4,096.5   5,632  140.80       40    24       0  void strata::kernels::(anonymous namespace):  wg=256 grid_x=180224
-      294    3,103.0   4,096  102.40       40    24       0  void strata::kernels::(anonymous namespace):  wg=256 grid_x=131072
-    1,134      664.3      88    2.20       40     8       0  strata::deepseek::(anonymous namespace)::k_f  wg=256 grid_x=2816
-    2,058      313.8   4,096  102.40       40    64       0  void strata::kernels::(anonymous namespace):  wg=256 grid_x=131072
-    1,428      425.7   5,632  140.80       40    64       0  void strata::kernels::(anonymous namespace):  wg=256 grid_x=180224
-    1,765      216.0   2,816   70.40       40    64       0  void strata::kernels::(anonymous namespace):  wg=256 grid_x=90112
-    1,638      203.2  11,264  281.60       40    16       0  void strata::kernels::(anonymous namespace):  wg=256 grid_x=360448
-      588      239.9       1    0.03        1    16       1  strata::deepseek::k_mha_decode(float const*,  wg=16 grid_x=16
-      567      137.4       8    0.20        8     8       0  strata::deepseek::(anonymous namespace)::k_f  wg=256 grid_x=256
-       43    1,578.9  21,888  547.20       40    64       0  void strata::kernels::(anonymous namespace):  wg=256 grid_x=700416
-    1,192       39.0       4    0.10        4    16       0  strata::kernels::(anonymous namespace)::rms_  wg=128 grid_x=128
-       22    1,723.4  87,552 2188.80       40    16       0  void strata::kernels::(anonymous namespace):  wg=256 grid_x=2801664
-    4,798        6.4      16    0.40       16    16       0  __amd_rocclr_copyBuffer  wg=512 grid_x=512
-    1,176       16.5       1    0.03        1    16       0  strata::deepseek::k_rope_norm(float const*,   wg=16 grid_x=16
-    3,402        5.2      64    1.60       40     8       0  strata::deepseek::k_axpy(float, float const*  wg=256 grid_x=2048
-    1,743        8.3      64    1.60       40     8       0  strata::deepseek::k_add(float const*, float*  wg=256 grid_x=2048
+       16  345,829.0   3,200  200.00       16     8       0  strata::deepseek::(anonymous namespace)::k_f  wg=256 grid_x=102400
+       16  146,798.5 204,800 12800.00       16    24       0  void strata::kernels::(anonymous namespace):  wg=256 grid_x=6553600
+    6,342      354.0      64    4.00       16     8       0  strata::deepseek::(anonymous namespace)::k_f  wg=256 grid_x=2048
+    6,804      312.6      48    3.00       16     8       0  strata::deepseek::(anonymous namespace)::k_f  wg=256 grid_x=1536
+       42   43,594.0     344   21.50       16     8       0  strata::deepseek::(anonymous namespace)::k_f  wg=256 grid_x=11008
+    6,804      212.0   2,816  176.00       16    64       0  void strata::kernels::(anonymous namespace):  wg=256 grid_x=90112
+      274    4,096.5   5,632  352.00       16    24       0  void strata::kernels::(anonymous namespace):  wg=256 grid_x=180224
+      294    3,103.0   4,096  256.00       16    24       0  void strata::kernels::(anonymous namespace):  wg=256 grid_x=131072
+    1,134      664.3      88    5.50       16     8       0  strata::deepseek::(anonymous namespace)::k_f  wg=256 grid_x=2816
+    2,058      313.8   4,096  256.00       16    64       0  void strata::kernels::(anonymous namespace):  wg=256 grid_x=131072
+    1,428      425.7   5,632  352.00       16    64       0  void strata::kernels::(anonymous namespace):  wg=256 grid_x=180224
+    1,765      216.0   2,816  176.00       16    64       0  void strata::kernels::(anonymous namespace):  wg=256 grid_x=90112
+    1,638      203.2  11,264  704.00       16    16       0  void strata::kernels::(anonymous namespace):  wg=256 grid_x=360448
+      588      239.9       1    0.06        1    16       1  strata::deepseek::k_mha_decode(float const*,  wg=16 grid_x=16
+      567      137.4       8    0.50        8     8       0  strata::deepseek::(anonymous namespace)::k_f  wg=256 grid_x=256
+       43    1,578.9  21,888 1368.00       16    64       0  void strata::kernels::(anonymous namespace):  wg=256 grid_x=700416
+    1,192       39.0       4    0.25        4    16       0  strata::kernels::(anonymous namespace)::rms_  wg=128 grid_x=128
+       22    1,723.4  87,552 5472.00       16    16       0  void strata::kernels::(anonymous namespace):  wg=256 grid_x=2801664
+    4,798        6.4      16    1.00       16    16       0  __amd_rocclr_copyBuffer  wg=512 grid_x=512
+    1,176       16.5       1    0.06        1    16       0  strata::deepseek::k_rope_norm(float const*,   wg=16 grid_x=16
+    3,402        5.2      64    4.00       16     8       0  strata::deepseek::k_axpy(float, float const*  wg=256 grid_x=2048
+    1,743        8.3      64    4.00       16     8       0  strata::deepseek::k_add(float const*, float*  wg=256 grid_x=2048
 
 ================================================================================================
 C. HOST-SIDE HIP API TIME (rocprofv3 --hip-trace)

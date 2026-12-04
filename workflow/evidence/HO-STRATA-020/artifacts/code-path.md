@@ -151,7 +151,7 @@ a fallback; **one expert at a time**, no grouped GEMM, and a
 layer. In `ds_kernels.cu:31-66` **[S]**:
 
 * one thread per head (`h = blockIdx.x*blockDim.x + threadIdx.x`, `:33`), so
-  with n_head = 16 the dispatch is 16 threads = **1 wavefront, 1 of 40 CUs
+  with n_head = 16 the dispatch is 16 threads = **1 wavefront, 1 of the 16 CUs this agent exposes
   (0.03 wavefronts/CU measured, `artifacts/shape-attribution.txt`)**;
 * the score loop `:40-47` walks all `n_kv` positions serially per thread;
 * `float scores[256]` (`:37`) is indexed by `p < n_kv` (`:45`, `:51`, `:55`)
@@ -325,6 +325,6 @@ bend directly up to `n_kv = 1024` rather than extrapolating it.
 A parity engine that, for every token, **dequantises the LM head plus 6 routed
 and 2 shared experts of each of 27 MoE layers plus 4 attention projections into
 one 781 MiB f32 scratch buffer**, multiplies each with a **one-thread-per-row,
-non-coalesced f32 GEMV on 48–64 wavefronts across 40 CUs**, does attention in a
+non-coalesced f32 GEMV on 48–64 wavefronts across 16 CUs**, does attention in a
 **16-thread single-wavefront kernel**, drains the stream **27+ times per token**
 to let host code pick the top-6 experts, and **never batches a prompt position**.

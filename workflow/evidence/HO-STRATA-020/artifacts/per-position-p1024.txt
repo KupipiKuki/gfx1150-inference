@@ -1,0 +1,56 @@
+k_mha_decode dispatches: 28700   layers: 28   positions: 1025
+(trace span 1539.587 s / 1025 positions = 1.502 s per position average)
+
+ n_kv   mean_us    sum_ms  us_per_kv
+    1      20.5     0.574     20.484
+    2      42.3     1.184     21.146
+    3      62.3     1.744     20.763
+    4      82.1     2.298     20.514
+    5     110.8     3.101     22.151
+    6     114.9     3.216     19.144
+   40     892.4    24.987     22.310
+   79    2130.5    59.653     26.968
+  118    3068.1    85.906     26.001
+  157    4112.0   115.136     26.191
+  196    5249.9   146.997     26.785
+  235    6131.4   171.680     26.091
+  274    7020.6   196.578     25.623
+  313    8326.4   233.139     26.602
+  352    9458.4   264.837     26.871
+  391   10408.9   291.448     26.621
+  430   11527.8   322.780     26.809
+  469   13129.8   367.634     27.995
+  508   23640.2   661.925     46.536
+  547   32109.7   899.072     58.702
+  586   36747.7  1028.935     62.709
+  625   40629.2  1137.616     65.007
+  664   44029.3  1232.819     66.309
+  703   46655.4  1306.352     66.366
+  742   48806.8  1366.590     65.777
+  781   53753.2  1505.091     68.826
+  820   57284.4  1603.963     69.859
+  859   57781.9  1617.894     67.266
+  898   63300.6  1772.416     70.491
+  937   65101.5  1822.843     69.479
+  976   69706.2  1951.773     71.420
+ 1015   72521.8  2030.609     71.450
+ 1025   74222.3  2078.226     72.412
+
+==============================================================================
+TWO-REGIME FIT of attention cost per KV element (measured, no extrapolation)
+==============================================================================
+  low  regime n_kv 1..  496: mean  26.17 us/element (min 19.14, max 37.56, n=496)
+  high regime n_kv 537..1025: mean  66.87 us/element (min 46.65, max 72.75, n=489)
+  knee (first sustained >1.5x the low-regime mean): n_kv ~ 497
+  cost step at the knee: 2.56x more per KV element above it
+  footprint at the knee: K = 497 x 2048 x 4 B = 4.07 MB per layer per tensor; K+V = 8.14 MB
+  -> model: floor 0.680 s/pos + attention; mean over 512 positions = 0.886 s/position
+  -> model: floor 0.680 s/pos + attention; mean over 1024 positions = 1.502 s/position
+  -> model: floor 0.680 s/pos + attention; mean over 2048 positions = 2.530 s/position
+
+  NOTE ON CACHE SIZE: the device's L2 capacity is not exposed by rocprofv3
+  agent_info.csv, by `rocminfo` on this build, or under
+  /sys/class/drm/card1/device/.  This bundle therefore reports the measured knee
+  and the K/V footprint at it, and does not name a cache size.  Confirming the
+  mechanism needs the L2 size, or a same-run A/B of k_mha_decode's access pattern
+  (both are out of scope here: src/** is read-only in this handoff).
