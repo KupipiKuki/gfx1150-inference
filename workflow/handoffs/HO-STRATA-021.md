@@ -4,7 +4,7 @@
 |---|---|
 | **ID** | HO-STRATA-021 |
 | **Type** | ARCHITECT_TO_CODER |
-| **State** | **CODER_DONE** (2026-12-04) — AC-1…AC-9 run; evidence bundle complete; → QAQC |
+| **State** | **DONE** (2026-12-09, **SIGNED**) — attention score buffer fixed; 512 parity 280==280; 0/48; 79/0. Approval `workflow/handoffs/HO-STRATA-021-APPROVAL.md`; see §11, §13, §14 |
 | **Created / updated (UTC)** | 2026-12-04 / 2026-12-04 |
 | **From → To** | Architect → Primary Coder (`coder-primary`) |
 | **Work package** | `strata-021-attn-scores` |
@@ -204,3 +204,17 @@ The 512-token parity is the load-bearing proof: same tokens, both sides.
 | Evidence | `workflow/evidence/HO-STRATA-021/` |
 | Gate results | AC-1 build exit 0 + patch applies (tree identity exact, `c0ba8f64`/`dccf5b01`) · AC-2 `grep scores[256]` exit 1, dynamic smem `4*n_kv` ≤ 16 KB safe to 4096 · AC-3 **512 token 280 == oracle 280** · AC-4 token gate **0/48** · AC-5 Qwen 32 ids == HO-007, `build-hip` `d58ee239…` unchanged · AC-6 two 512 runs `cmp` exit 0 · AC-7 only `src/deepseek/**` · AC-8 `check_bundle --strict` PASS fixed point · AC-9 no claim, no unrelated change |
 | QAQC must re-run | `bash workflow/evidence/HO-STRATA-021/scripts/apply_check.sh` (all exit 0, both tree identities) · rebuild `build-deepseek` (targets strata/model_family_test/gguf_geometry_test; expect binary `32ca569e…`) · `bash workflow/evidence/HO-STRATA-021/scripts/run_engine_p512.sh r1` then `run_oracle_p512.sh` then `parity_check.sh` (**280 == 280**) · `bash workflow/evidence/HO-STRATA-019/scripts/gate_regress.sh` + `python3 workflow/evidence/HO-STRATA-019/scripts/gate_check.py <OUT>/runs` (**0/48**) · `sha256sum build-hip/strata` (`d58ee239…`) · `grep -rn 'scores\[256\]' src/deepseek/` (exit 1) · `python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-021 --strict` |
+
+## 14. Sign-off — SIGNED (2026-12-09)
+
+- **QAQC:** PASS (`glm-5.3`) — re-derived `32ca569e…`, 512 parity 280==280,
+  r1/r2 byte-identical, 0/48, Qwen identical, patch identities, 79/0.
+- **Audit:** PASS (`minimax-m3.1-flash`) — line-by-line kernel-order review,
+  513-position parity, 66/66 hashes, patch body == `git format-patch`.
+- **Fix:** dynamic shared `4·n_kv` (≤ 16 KB) at the single launch site;
+  bit-identical where the old kernel was defined (n_kv ≤ 256).
+- **Conditions:** C-1 evidence scripts stage to `/tmp` (DEC-055); C-2 the
+  `red[256]`/blockDim coupling carries into HO-022; C-3 the claim is bounded to
+  where the old kernel was defined.
+- **Merge:** PR to `main`; Strata `strata-021-attn-scores` @ `23b4ba47b` is the
+  base for HO-STRATA-022.
