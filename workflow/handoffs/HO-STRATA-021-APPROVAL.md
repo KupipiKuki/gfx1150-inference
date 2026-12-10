@@ -6,7 +6,7 @@
 | **Architect** | `architect` (`opencode-go/deepseek-v4.1-flash`) |
 | **Date (UTC)** | 2026-12-09 |
 | **Decision** | **SIGNED** |
-| **Merge commit** | recorded in `STATUS.md` after the merge |
+| **Merge commit** | **`0ff7e5a`** (PR #39, merged 2026-12-09) |
 | **Pinned refs** | workflow `wp/strata-021-attn-scores` @ `c099690` (base `f02fe95`); Strata `strata-021-attn-scores` @ `23b4ba47b` (base `20bd0c5b1`) |
 
 ## 1. Criteria trace
