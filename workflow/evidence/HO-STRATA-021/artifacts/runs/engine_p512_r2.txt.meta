@@ -1,0 +1,8 @@
+start: 2026-12-04T23:39:50Z
+$ LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib ./build-deepseek/strata --native $PACK --tokens <512 IDs from prompt_512.tokens> --max-new 1
+
+real	5m10.077s
+user	5m16.299s
+sys	0m1.381s
+exit: 0
+end: 2026-12-04T23:45:00Z

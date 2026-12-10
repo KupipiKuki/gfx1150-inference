@@ -1,0 +1,16 @@
+$ env LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib ./build-hip/strata --native /home/kupipi/Documents/models/gguf/qwen3.6-35b-a3b/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf --tokens 760,6511,314,9338,369 --n 32 --max-context 1024
+exit: 0
+$ env LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib ./build-hip/strata --native /home/kupipi/Documents/models/gguf/qwen3.6-35b-a3b/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf --tokens 760,6511,314,9338,369 --n 32 --max-context 1024
+exit: 0
+$ env LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib ./build-hip/strata --native /home/kupipi/Documents/models/gguf/qwen3.6-35b-a3b/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf --tokens 760,6511,314,9338,369 --n 32 --max-context 1024
+exit: 0
+$ env LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib ./build-hip/strata --native /home/kupipi/Documents/models/gguf/qwen3.6-35b-a3b/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf --tokens 760,6511,314,9338,369 --n 32 --max-context 1024
+exit: 0
+$ env LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib ./build-hip/strata --native /home/kupipi/Documents/models/gguf/qwen3.6-35b-a3b/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf --tokens 760,6511,314,9338,369 --n 32 --max-context 1024
+exit: 0
+$ env LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib ./build-hip/strata --native /home/kupipi/Documents/models/gguf/qwen3.6-35b-a3b/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf --tokens 760,6511,314,9338,369 --n 32 --max-context 1024
+exit: 0
+$ env LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib ./build-hip/strata --native /home/kupipi/Documents/models/gguf/qwen3.6-35b-a3b/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf --tokens 760,6511,314,9338,369 --n 32 --max-context 1024
+exit: 0
+$ env LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib ./build-hip/strata --native /home/kupipi/Documents/models/gguf/qwen3.6-35b-a3b/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf --tokens 760,6511,314,9338,369 --n 32 --max-context 1024
+exit: 0

@@ -1,0 +1,80 @@
+PASS B1-structure manifest.md exists
+PASS B1-structure hashes.txt exists
+PASS B1-structure commands.log exists
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/artifacts/ac1-build.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/artifacts/ac2-buffer.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/artifacts/ac7-stats.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/artifacts/check_bundle.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/artifacts/env.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/artifacts/parity-512.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/artifacts/rebuild-verify.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/artifacts/regress-summary.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/artifacts/runs/build-hip-after-all.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/artifacts/runs/engine_p1_tokens.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/artifacts/runs/engine_p1_tokens.txt.meta
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/artifacts/runs/engine_p2_tokens.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/artifacts/runs/engine_p2_tokens.txt.meta
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/artifacts/runs/engine_p3_tokens.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/artifacts/runs/engine_p3_tokens.txt.meta
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/artifacts/runs/engine_p512_r1.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/artifacts/runs/engine_p512_r1.txt.meta
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/artifacts/runs/engine_p512_r2.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/artifacts/runs/engine_p512_r2.txt.meta
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/artifacts/runs/gguf_geometry_test.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/artifacts/runs/gguf_geometry_test.txt.meta
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/artifacts/runs/model_family_test.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/artifacts/runs/model_family_test.txt.meta
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/artifacts/runs/oracle_p512.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/artifacts/runs/oracle_p512.txt.meta
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/artifacts/runs/q4k_p1_tokens.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/artifacts/runs/q4k_p1_tokens.txt.meta
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/artifacts/runs/q4k_p2_tokens.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/artifacts/runs/q4k_p2_tokens.txt.meta
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/artifacts/runs/q4k_p3_tokens.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/artifacts/runs/q4k_p3_tokens.txt.meta
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/artifacts/runs/qwen-build-deepseek.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/artifacts/runs/qwen-build-deepseek.txt.ids
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/artifacts/runs/qwen-build-deepseek.txt.meta
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/artifacts/runs/qwen-build-hip.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/artifacts/runs/qwen-build-hip.txt.ids
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/artifacts/runs/qwen-build-hip.txt.meta
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/artifacts/runs/qwen-diff-deepseek.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/artifacts/token-gate.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/commands.log
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/hashes-notes.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/manifest.md
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/patches/0006-attn-scores.patch
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/patches/apply-check.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/scripts/apply_check.sh
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/scripts/assemble_test_output.sh
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/scripts/gen_hashes.sh
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/scripts/parity_check.sh
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/scripts/run_all.sh
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/scripts/run_engine_p512.sh
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/scripts/run_oracle_p512.sh
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-021/test-output.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/runs/engine_p1_tokens.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/runs/engine_p2_tokens.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/runs/engine_p3_tokens.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/runs/q4k_p1_tokens.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/runs/q4k_p2_tokens.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/artifacts/runs/q4k_p3_tokens.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-010/artifacts/runs/run1.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-007/artifacts/generated-token-ids.txt
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-012/patches/0001-deepseek-family.patch
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-014/patches/0002-s4-forward.patch
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-015/patches/0003-s4b-moe.patch
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-016/patches/0004-s5-tokens.patch
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-019/patches/0005-ds-fit-guard.patch
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-017/prompts/prompt_512.tokens
+PASS B3-hash-coverage all files listed
+PASS B4-tracked all files tracked
+PASS B4-tracked git status clean
+PASS B5-not-ignored no bundle file ignored
+PASS B6-pins pin ok: e9f75809c29b2235f2af99efaa76cacd62eee7f7:workflow/handoffs/HO-STRATA-021.md
+PASS B6-pins pin ok: 4c021cc45adf0f2248c3d915be96694809deb518:workflow/handoffs/HO-STRATA-021.md
+PASS B6-pins pin ok: 18021f5a13c1c04578f6b28794c1eeb991192351:workflow/tools/check_bundle.py
+PASS B6-pins pin ok: 18021f5a13c1c04578f6b28794c1eeb991192351:workflow/evidence/HO-STRATA-019/scripts/gate_regress.sh
+PASS B7-secrets no credential-shaped strings
+PASS B8-read-only git status unchanged
+RESULT: PASS (79 checks, 0 warnings)

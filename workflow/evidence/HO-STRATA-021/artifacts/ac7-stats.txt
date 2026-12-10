@@ -1,0 +1,33 @@
+# AC-7 diff measurement (strata 23b4ba47b)
+
+$ git diff --stat 20bd0c5b1 HEAD   # per-base — only src/deepseek/**
+ src/deepseek/ds_engine.cu   |  8 ++++-
+ src/deepseek/ds_kernels.cu  | 76 +++++++++++++++++++++++++++++++++++++--------
+ src/deepseek/ds_kernels.cuh |  4 +++
+ 3 files changed, 74 insertions(+), 14 deletions(-)
+
+$ git diff --stat baf16363 HEAD   # cumulative series (base of 0001)
+ CMakeLists.txt                           |    1 +
+ cmake/strata_gpu_engine.cmake            |   12 +
+ include/strata/artifact/gguf_reader.hpp  |   18 +
+ include/strata/artifact/model_family.hpp |   17 +-
+ include/strata/core/family_layout.hpp    |  121 +++-
+ include/strata/core/geometry.hpp         |    6 +
+ include/strata/deepseek/engine.hpp       |   10 +
+ src/deepseek/ds_engine.cu                | 1048 ++++++++++++++++++++++++++++++
+ src/deepseek/ds_f32_matvec.cu            |  226 +++++++
+ src/deepseek/ds_f32_matvec.cuh           |   36 +
+ src/deepseek/ds_kernels.cu               |  143 ++++
+ src/deepseek/ds_kernels.cuh              |   34 +
+ src/deepseek/ds_main.cpp                 |    4 +
+ src/program/generate.cpp                 |   57 +-
+ tests/core/model_family_test.cpp         |  163 ++++-
+ 15 files changed, 1863 insertions(+), 33 deletions(-)
+
+# name-only check: files outside src/deepseek touched by THIS fix
+grep exit: $? (1 = none outside src/deepseek)
+
+# per-file numstat (this fix)
+7	1	src/deepseek/ds_engine.cu
+63	13	src/deepseek/ds_kernels.cu
+4	0	src/deepseek/ds_kernels.cuh
