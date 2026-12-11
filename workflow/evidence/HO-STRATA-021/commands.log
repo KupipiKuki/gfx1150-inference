@@ -1,0 +1,154 @@
+# commands.log — HO-STRATA-021 (attention score buffer overflow, n_kv > 256)
+
+All engine commands run from `/home/kupipi/Documents/git/strata` with
+`LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib`. Oracle commands run from the same
+cwd with `LD_LIBRARY_PATH=/tmp/opencode/llama-ref/build/bin`. Bundle commands
+run from `/home/kupipi/Documents/git/gfx1150-inference`. Captures write to
+`/tmp/opencode/HO-STRATA-021` first, then are copied into the bundle
+(DEC-041 §2). Non-zero-exit commands are joined with `;`, never `&&`.
+
+Strata branch `strata-021-attn-scores`, cut from `strata-019-ds-fit-guard`
+@ `20bd0c5b1bfeff7dee41c1e7d9a6a8d6dca7d4f3` (tree clean); fix commit
+`23b4ba47be156f84a5edbc0f0411f37ea53cc58b`  (amended twice, comment-only, before
+handoff: wording of kernel comments — no codegen effect; private branch, not shared). Workflow branch
+`wp/strata-021-attn-scores` @ base `main` `f02fe95`, handoff commit `4c021cc`.
+
+```bash
+# ---------------------------------------------------------------- environment
+uname -r                 # 7.0.0-42-generic
+python3 --version        # Python 3.14.10
+hipcc --version          # HIP 7.16.26385-0000000, AMD clang 24.0.0git
+cmake --version          # 3.28.3
+gcc --version            # 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1)
+nproc                    # 24
+# capture -> artifacts/env.txt
+
+# ---------------------------------------------------------------- paths
+PACK=/home/kupipi/.cache/huggingface/hub/models--Lucy-in-the-Sky--deepseek-moe-16b-base-Q4_K_M-GGUF/snapshots/1f2b397cdb560ffb519aa8371d2f9eebae50d34d/deepseek-moe-16b-base-q4_k_m.gguf
+QWEN=/home/kupipi/Documents/models/gguf/qwen3.6-35b-a3b/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf
+ORACLE=/tmp/opencode/oracle_s5            # built from HO-016 scripts/oracle_s5.cpp against
+LIBORACLE=/tmp/opencode/llama-ref/build/bin  # llama.cpp pin 78e05298 (unchanged, a9575ffd…)
+P512=/home/kupipi/Documents/git/gfx1150-inference/workflow/evidence/HO-STRATA-017/prompts/prompt_512.tokens   # 512 comma-separated IDs, 184bd6ed…
+
+# ---------------------------------------------------------------- acceptance (pre-change pins)
+cd /home/kupipi/Documents/git/strata
+git checkout -b strata-021-attn-scores 20bd0c5b1   # "Switched to a new branch", rev-parse 20bd0c5b1bfeff…; git status --porcelain | wc -l = 0
+git rev-parse HEAD                        # 20bd0c5b1bfeff7dee41c1e7d9a6a8d6dca7d4f3
+sha256sum build-hip/strata build-deepseek/strata /tmp/opencode/oracle_s5
+#   d58ee2398596d1a100c15d5b9459e24bd86854cb5e5fb7ce88dbc6c7ed9f5858  build-hip/strata   (signed, never rebuilt)
+#   3a763ad6bc8bbb7ebfc3eaa4e1968587796e33787eb8575f37058d707a8dbdd7  build-deepseek/strata (pre-fix, = HO-019 post-fit-guard build)
+#   a9575ffd3ae6bde3126b39c1e17b72264dff3169b23c8a1070976d57f691d169  /tmp/opencode/oracle_s5 (= HO-016 pin)
+sha256sum workflow/evidence/HO-STRATA-017/prompts/prompt_512.tokens   # 184bd6ed5d5c3726d4ba13245d7da2397d7b073e9e512e6f1d9d4436a742a41b
+git -C /home/kupipi/Documents/git/strata show 20bd0c5b1:src/deepseek/ds_engine.cu | sha256sum   # 58a7aab6… (= HO-019 "after" pin — base is byte-identical to the reviewed tree)
+git -C /home/kupipi/Documents/git/strata show 20bd0c5b1:src/deepseek/ds_kernels.cu | sha256sum  # c4339e6a… (pre-fix blob)
+git -C /home/kupipi/Documents/git/strata show 20bd0c5b1:src/deepseek/ds_kernels.cuh | sha256sum # 8b95307f…
+# before-context (record, not a gate): HO-017 p512r1 on the PRE-fix build emitted
+# `gen: 280` (workflow/evidence/HO-STRATA-017/artifacts/runs/p512r1.transcript.txt,
+# wall 7:08.66) — the old UB happened to produce the oracle token in that instance;
+# UB is not a contract, hence this handoff.
+
+# ---------------------------------------------------------------- AC-3 oracle (512 prompt, 1 token)
+bash scripts/run_oracle_p512.sh          # (copy executed from /tmp/opencode/HO-STRATA-021 first) exit 0
+# 2026-12-04T23:31:50Z → 23:31:58Z (8 s process; oracle reports wall_s: 5.305)
+# -> artifacts/runs/oracle_p512.txt      # "gen: 280"
+# -> artifacts/runs/oracle_p512.txt.meta
+
+# ---------------------------------------------------------------- AC-1 the fix + build
+# Design (A): see handoff §11 log + artifacts/new-buffer.txt (post-fix excerpt).
+#   ds_kernels.cu: k_mha_decode -> block-per-head, extern __shared__ float
+#     scores[] (dynamic, 4*n_kv <= 16 KB), order-disciplined two-pass (§11).
+#   ds_kernels.cuh: comment only (signature unchanged).
+#   ds_engine.cu: launch line 1 -> grid n_head blocks x 256 threads x n_kv*4 B
+#     dynamic shared; no other change in the file.
+cmake --build build-deepseek --target strata model_family_test gguf_geometry_test -j$(nproc)   # exit 0 -> artifacts/ac1-build.txt
+sha256sum build-deepseek/strata build-deepseek/model_family_test build-deepseek/gguf_geometry_test build-hip/strata
+#   32ca569e97e5f366084c5f60c146399c4b7bcff2f6ecc99ecf3b99d194fb32c3  build-deepseek/strata (post-fix, used for every run below)
+#   e12fa2273f80e5bbf459fe616dfbfe2fe12474f458fec045ce4e1f19866046cb  build-deepseek/model_family_test  (= HO-019: unchanged)
+#   af8a8360478c9badc07d1b3d79afbde6fb6907ca92e1dffa0fba9c1e7d35235e  build-deepseek/gguf_geometry_test  (= HO-019: unchanged)
+#   d58ee2398596d1a100c15d5b9459e24bd86854cb5e5fb7ce88dbc6c7ed9f5858  build-hip/strata (untouched)
+# single build warning, pre-existing: ds_engine.cu:780 unused variable
+# 'teacher_mode' (region untouched by this fix).
+git add src/deepseek/ds_kernels.cu src/deepseek/ds_kernels.cuh src/deepseek/ds_engine.cu
+git commit    # -> 3cbeef507; amended twice (both comment-only, no codegen
+              # effect, branch private and un-shared): 5b9f118e1 reworded the
+              # two comments that named the old array so AC-2's literal grep
+              # is empty even in comments; 23b4ba47b corrected one barrier
+              # comment (P2/sync wording). Final tip: 23b4ba47b below.
+
+# ---------------------------------------------------------------- AC-2 no fixed 256 buffer
+grep -rn "scores\[256\]" src/deepseek/ ; echo "grep exit: $? (1 = absent)"
+# -> artifacts/ac2-buffer.txt (grep + the post-fix buffer/launch excerpt with line numbers)
+
+# ---------------------------------------------------------------- AC-3 engine 512 x2 (r1, r2)
+bash /tmp/opencode/HO-STRATA-021/run_engine_p512.sh r1   # exit 0; 23:34:41Z -> 23:39:50Z (real 5m8.810s — recorded, no claim)
+bash /tmp/opencode/HO-STRATA-021/run_engine_p512.sh r2   # exit 0 (runs chained in one background job)
+# engine r1 transcript: block-0 assertion "513 positions ... ok"; gen: 280
+# -> artifacts/runs/engine_p512_r{1,2}.txt{,.meta} after r2 (parity verdict below)
+
+# ---------------------------------------------------------------- AC-7/AC-1 patch export + apply-check
+cd /home/kupipi/Documents/git/strata
+git format-patch 20bd0c5b1..HEAD -o /tmp/opencode/HO-STRATA-021/patches/
+mv /tmp/opencode/HO-STRATA-021/patches/0001-*.patch \
+   workflow/evidence/HO-STRATA-021/patches/0006-attn-scores.patch   # (from repo root; name as §5)
+sha256sum workflow/evidence/HO-STRATA-021/patches/0006-attn-scores.patch
+#   3f37b6c75abc81503e1ac6960b77ead263f5c4946bc02a2eb9b24d7c1e87d777
+git diff --stat 20bd0c5b1 HEAD    # src/deepseek/ds_{engine.cu,kernels.cu,kernels.cuh} — 3 files, +74/-14
+git diff --stat baf16363 HEAD     # 15 files changed, 1863 insertions(+), 33 deletions(-)  (= HO-019 cumulative +60 net, same file set)
+# -> artifacts/ac7-stats.txt (incl. name-only check: nothing outside src/deepseek/**)
+bash workflow/evidence/HO-STRATA-021/scripts/apply_check.sh   # exit 0
+#   series(0001..0005) tree c0ba8f6491… == 20bd0c5b1 tree — exact; 0006 apply --check exit 0;
+#   series(0001..0006) tree dccf5b01e4… == 23b4ba47b tree — exact
+# -> patches/apply-check.txt
+
+# ---------------------------------------------------------------- AC-3/AC-6 parity verdict
+bash workflow/evidence/HO-STRATA-021/scripts/parity_check.sh /tmp/opencode/HO-STRATA-021/runs \
+  | tee /tmp/opencode/HO-STRATA-021/parity-512.txt                     # exit 0 (PIPESTATUS)
+#   oracle 512 gen: 280 | engine r1: 280 | engine r2: 280
+#   AC-3 PASS (token identical) | AC-6 PASS (deterministic)
+cmp /tmp/opencode/HO-STRATA-021/runs/engine_p512_r1.txt /tmp/opencode/HO-STRATA-021/runs/engine_p512_r2.txt   # exit 0 — FULL transcripts byte-identical (all dequant/assertion lines too)
+grep '^gen: ' /tmp/opencode/HO-STRATA-021/runs/engine_p512_r2.txt     # "gen: 280"
+# r2 wall: real 5m10.077s (23:39:50Z -> 23:45:00Z); r1 real 5m8.810s. Recorded, no claim.
+# -> artifacts/parity-512.txt, artifacts/runs/engine_p512_r{1,2}.txt{,.meta}
+
+# ---------------------------------------------------------------- AC-4/AC-5/AC-6 regression (HO-019 driver, reused unchanged)
+# NOTE (staging): the driver ran with its DEFAULT OUT=/tmp/opencode/HO-STRATA-019
+# (fresh captures overwrote that /tmp staging; the committed HO-019 BUNDLE under
+# workflow/evidence is a git-tracked tree and was NOT touched). Captures were
+# then copied from staging into this bundle (DEC-041 §2 staging pattern).
+bash workflow/evidence/HO-STRATA-019/scripts/gate_regress.sh > /tmp/opencode/HO-STRATA-021/regress-driver.txt 2>&1   # exit 0
+#   internally: oracle x3 + engine x3 (P1/P2/P3 x --n/--max-new 16), Qwen x2 builds,
+#   model_family_test, gguf_geometry_test, build-hip re-hash. stdout tail:
+#     qwen build-deepseek/strata exit: 0 | ids: 32
+#     qwen build-hip/strata exit: 0 | ids: 32
+#     cmp deepseek-vs-hip: identical
+#     d58ee2398596d1a100c15d5b9459e24bd86854cb5e5fb7ce88dbc6c7ed9f5858  build-hip/strata
+#     regress summary: 0 failures
+#   driver's own gate_check run -> /tmp/opencode/HO-STRATA-019/token-gate.txt:
+#     TOKEN GATE: PASS (0/48); signed refs 3/3; HO-010 P1 line yes; HO-016 stored lines 3/3; gate_check exit 0
+# -> artifacts/regress-summary.txt (driver stdout), artifacts/token-gate.txt,
+#    artifacts/runs/{engine,q4k}_p{1,2,3}_tokens.txt{,.meta},
+#    artifacts/runs/qwen-build-{deepseek,hip}.txt{,.meta,.ids}, qwen-diff-deepseek.txt,
+#    artifacts/runs/build-hip-after-all.txt, artifacts/runs/{model_family,gguf_geometry}_test.txt{,.meta}
+
+# ---------------------------------------------------------------- rebuild-verify (binary <-> final source)
+# The comment-only amends post-dated the original build; recompile from 23b4ba47b:
+cmake --build build-deepseek --target strata -j$(nproc)   # exit 0 -> /tmp/opencode/HO-STRATA-021/rebuild-verify.log (copied to artifacts/)
+sha256sum build-deepseek/strata
+#   32ca569e97e5f366084c5f60c146399c4b7bcff2f6ecc99ecf3b99d194fb32c3  — IDENTICAL to the
+#   binary that produced every run above: the engine binary IS a byte-for-byte function
+#   of the final committed source (23b4ba47b); no re-run was needed.
+sha256sum build-hip/strata   # d58ee239… (untouched throughout)
+
+# ---------------------------------------------------------------- AC-8 check_bundle fixed point (DEC-041 §2)
+python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-021 --strict > /tmp/opencode/HO-STRATA-021/cb1.txt 2>&1   # FAIL (84, 9 warnings): B4 untracked hashes.txt; B6 digest cells carried prose notes; READY row File cell not a bare path
+# fix: notes table cleaned (bare 64-hex digests, bare paths; annotations moved to Row notes prose)
+python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-021 --strict > /tmp/opencode/HO-STRATA-021/cb2.txt 2>&1   # FAIL (83, 5 warnings): strata-row digest cells still annotated
+# fix: all Digest cells bare hex
+python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-021 --strict > /tmp/opencode/HO-STRATA-021/cb3.txt 2>&1   # FAIL (77, 0 warnings): only B4 (hashes.txt untracked, status dirty) -> resolved by commits
+cp /tmp/opencode/HO-STRATA-021/cb3.txt workflow/evidence/HO-STRATA-021/artifacts/check_bundle.txt   # trial staged; test-output assembled (scripts/assemble_test_output.sh); hashes regenerated; commit bddd94e
+python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-021 --strict > /tmp/opencode/HO-STRATA-021/cb4.txt 2>&1   # exit 0, PASS (79 checks, 0 warnings)  (+2 B2 lines verifying the newly-listed gate files themselves)
+cmp /tmp/opencode/HO-STRATA-021/cb4.txt workflow/evidence/HO-STRATA-021/artifacts/check_bundle.txt   # exit 1 (expected: artifact still held cb3)
+cp /tmp/opencode/HO-STRATA-021/cb4.txt workflow/evidence/HO-STRATA-021/artifacts/check_bundle.txt   # + re-assemble test-output + regen hashes + commit (iter 2)
+python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-021 --strict > /tmp/opencode/HO-STRATA-021/cb5.txt 2>&1   # exit 0, PASS (79, 0 warnings)
+cmp /tmp/opencode/HO-STRATA-021/cb5.txt workflow/evidence/HO-STRATA-021/artifacts/check_bundle.txt   # exit 0 = FIXED POINT
+# final manifest/§11/STATUS polish commits follow; one last fresh-run cmp after them is recorded next section

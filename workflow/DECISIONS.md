@@ -1446,3 +1446,20 @@ in the conservative direction. The same correction applies to
   `glm-5.3-flash` to `glm-5.3`; the change takes effect on the next session.
 - **Affected:** `.opencode/agents/{coder-primary,coder-secondary,qaqc}.md`,
   `MODEL_POLICY.md` §3/§6.
+
+## DEC-055 — Evidence scripts stage to `/tmp`; never write into a committed bundle
+
+- **Date:** 2026-12-09
+- **Context:** QAQC's F-1 on HO-STRATA-021: `apply_check.sh` wrote its record
+  directly into `workflow/evidence/HO-STRATA-021/`, which transiently breaks the
+  bundle's hash pin (`B2-hash-mismatch`/`B4-tracked`) for a reviewer following
+  §13 verbatim. The failure is self-announcing and was restored, but the
+  invariant is avoidable.
+- **Decision:** from HO-STRATA-022 on, every evidence driver stages its mutable
+  outputs under `/tmp` (DEC-041 §2 already requires capture-then-move), and the
+  handoff §13 names the staging copy. A script that writes into the committed
+  bundle is a review finding.
+- **Consequences:** reviewers can run the acceptance set without dirtying the
+  audited tree; the bundle remains verifiable at every step.
+- **Affected:** `workflow/evidence/HO-STRATA-0xx/scripts/*`, `templates/HANDOFF.md`
+  §13 guidance, HO-STRATA-022.
