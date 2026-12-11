@@ -146,7 +146,7 @@ shared 781 MiB scratch buffer **per call** (`ds_engine.cu:151,161`;
 **Risk.** Low for the load-time residency step. Medium for the fusion: the
 dequantiser must run per thread instead of being precomputed, which raises
 register pressure (the current `k_f32_matvec` uses **8 VGPRs**, and it already
-runs at only 1.2 wavefronts/CU — fewer resident wavefronts would make latency
+runs at only 3.0 wavefronts/CU — fewer resident wavefronts would make latency
 worse, not better). `VGPR_Count` is in the trace and must be re-checked after.
 **Effort.** Step (a) ~20 lines, one file. Step (b) a new kernel in
 `ds_f32_matvec.cu` + 2 call sites, plus parity checks — M.
@@ -162,8 +162,8 @@ an expert GEMV is 6 blocks = **48 wavefronts, i.e. 3 per CU on the 16-CU agent**
 overlap a dependent load chain with.
 
 **Evidence for.**
-- Measured occupancy from `Grid_Size_X`: 1536/2048-thread GEMVs = 1.2–1.6
-  wavefronts/CU; router 8 wavefronts; `k_mha_decode` and `k_rope_norm` **1
+- Measured occupancy from `Grid_Size_X`: 1536/2048-thread GEMVs = 3.0–4.0
+  wavefronts/CU; router 8 wavefronts (0.50/CU); `k_mha_decode` and `k_rope_norm` **1
   wavefront** (`shape-attribution.txt`).
 - Measured effective bandwidth of these GEMVs: 2.0–2.4 GB/s of useful bytes,
   against 53–227 GB/s reached by the dequant kernels of the same run on the same
@@ -314,7 +314,7 @@ host *inside every MoE layer* so `top6_host` can pick the experts; `:958` and
   and part of that 13 % is the model-load and assertion phases.
 - Launch cost itself is not the problem: `hipLaunchKernel` averages 11.3 µs and
   totals 0.472 s = 2.0 % of wall. (ltrace inflates this to 10.76 s / 42.7 %
-  because it intercepts ~193 000 launch-family calls; the low-overhead
+  because it intercepts ~218 000 launch-family calls; the low-overhead
   rocprofv3 timestamps are the ones to believe. Both artifacts are kept, and the
   discrepancy is explained in `artifacts/ltrace-16.txt` + this note.)
 

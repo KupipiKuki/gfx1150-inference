@@ -104,8 +104,8 @@ weights re-materialised to f32 on every call.**
   Consequences, both measured **[M]** (`artifacts/rocprof-summary.txt` §B,
   `artifacts/shape-attribution.txt`):
   * grid for an expert gate/up GEMV = **1536 threads = 48 wavefronts over 40
-    CUs = 1.20 wavefronts/CU**; for the n_out=2048 GEMVs 64 wavefronts
-    (1.60/CU); for the router 8 wavefronts (0.20/CU).
+    CUs = 3.00 wavefronts/CU**; for the n_out=2048 GEMVs 64 wavefronts
+    (4.00/CU); for the router 8 wavefronts (0.50/CU).
   * measured mean duration 313 µs (gate/up) and 354 µs (n_out=2048) for
     2.88 M-MAC / 4.19 M-MAC matrices → **9.2 GFLOP/s and 11.8 GFLOP/s**.
   * thread `o` and thread `o+1` of a wavefront read rows `n_in*4 B = 8192 B`
@@ -152,7 +152,7 @@ layer. In `ds_kernels.cu:31-66` **[S]**:
 
 * one thread per head (`h = blockIdx.x*blockDim.x + threadIdx.x`, `:33`), so
   with n_head = 16 the dispatch is 16 threads = **1 wavefront, 1 of the 16 CUs this agent exposes
-  (0.03 wavefronts/CU measured, `artifacts/shape-attribution.txt`)**;
+  (0.06 wavefronts/CU measured, `artifacts/shape-attribution.txt`)**;
 * the score loop `:40-47` walks all `n_kv` positions serially per thread;
 * `float scores[256]` (`:37`) is indexed by `p < n_kv` (`:45`, `:51`, `:55`)
   — the array is 256 entries while `n_kv` runs to `max_context` = 4096

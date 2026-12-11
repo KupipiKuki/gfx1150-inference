@@ -136,7 +136,7 @@ Machine-external and non-repo-relative items are recorded in
    GTT and power trends are unaffected; per-token microstructure is not resolved
    by the amd-smi series.
 6. **Traced runs are slower than untraced ones.** `rocprofv3` and `ltrace` add
-   per-call cost: the ltrace run reports `hipLaunchKernel` at 42.7 % of library
+   per-call cost: the ltrace run reports the **launch family** at 42.7 % of library (`hipLaunchKernel` alone 9.88 %; rocprofv3 2.0 %)
    time purely from tracer overhead, whereas the timestamp-based rocprofv3 HIP
    trace puts all launch-family calls at 2.0 % of wall. **Where the two disagree,
    the rocprofv3 timestamps are used**; both artifacts are kept and the
