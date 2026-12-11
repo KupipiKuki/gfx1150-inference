@@ -4,7 +4,7 @@
 |---|---|
 | **ID** | HO-STRATA-020 |
 | **Type** | ARCHITECT_TO_CODER |
-| **State** | **CODER_DONE** (2026-12-04) — diagnosis delivered; **no source change**; hotspot found and named |
+| **State** | **DONE** (2026-12-11, **SIGNED**) — diagnosis of record; GPU-bound 87.0%, LM head 43.4%/token, attention knee 497; no source change. Approval `workflow/handoffs/HO-STRATA-020-APPROVAL.md`; see §11, §13, §14 |
 | **Created / updated (UTC)** | 2026-12-04 / 2026-12-04 |
 | **From → To** | Architect → Primary Coder (`coder-primary`) |
 | **Work package** | `strata-020-perf-diagnosis` |
@@ -228,3 +228,14 @@ The profile is the deliverable: raw, with the command and cwd for each.
 | **Explicit non-claims to enforce** | No fix was implemented; no speedup is claimed (all gains are marked *projected*); no `IPC`/`cycles`/cache-miss figure exists in this bundle; no number comes from gdb; the ~20× Qwen ratio is S6's, not re-measured; `n_kv > 1024` was not traced; no cache size is named. |
 | Gate results | AC-1 **PASS** · AC-2 **PASS with the §6 fallback** (perf denied verbatim; delivered via /proc + HIP-API + ltrace + strace) · AC-3 **PASS** · AC-4 **PASS** · AC-5 **PASS** · AC-6 **PASS** (`git diff --stat` empty, `build-hip` `d58ee239…`) · AC-7 **see `artifacts/check_bundle.txt`** · AC-8 **PASS** |
 
+
+## 14. Sign-off — SIGNED (2026-12-11)
+
+- **QAQC:** PASS (`glm-5.3`) — every derived artifact re-derived byte-identically;
+  `perf` denial verified; 88/0 fixed point.
+- **Audit:** PASS (`minimax-m3.1-flash`) — 11 pins, 68/68 hashes, the hotspot
+  supported, the hypotheses honest, no invented IPC.
+- **Corrections:** C-1/C-2/C-4 wording/values fixed (16-CU occupancy, launch
+  family, H5 count); C-3 resolved by merging `main` (HO-021 now present).
+- **Next:** **HO-STRATA-022** (performance fix) on Strata `strata-021-attn-scores`
+  @ `23b4ba47b`, with the S21 C-2 `red[256]`/blockDim note carried.
