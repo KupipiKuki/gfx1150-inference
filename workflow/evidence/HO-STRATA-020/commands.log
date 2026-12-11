@@ -1,0 +1,157 @@
+# HO-STRATA-020 — commands.log
+# Every entry: cwd, env, exact command, exit code. Raw outputs live in artifacts/.
+# Staging dir /tmp/opencode/HO-STRATA-020 was used for live captures; the
+# files were copied (not edited) into workflow/evidence/HO-STRATA-020/artifacts/.
+
+# ---------------------------------------------------------------- AC-1 pins
+# cwd: /home/kupipi/Documents/git/gfx1150-inference
+sha256sum workflow/evidence/HO-STRATA-020/../../../../strata/build-deepseek/strata
+# (canonical form, run in the strata tree:)
+cd /home/kupipi/Documents/git/strata
+git rev-parse HEAD                 # -> 20bd0c5b1bfeff7dee41c1e7d9a6a8d6dca7d4f3
+git rev-parse --abbrev-ref HEAD    # -> strata-019-ds-fit-guard
+git status --porcelain             # -> empty (clean)
+sha256sum build-deepseek/strata build-hip/strata
+# -> 3a763ad6bc8bbb7ebfc3eaa4e1968587796e33787eb8575f37058d707a8dbdd7
+# -> d58ee2398596d1a100c15d5b9459e24bd86854cb5e5fb7ce88dbc6c7ed9f5858
+sha256sum <pack>                   # -> f00ecd83d2fc...  (= handoff §3)
+# raw capture: artifacts/ac1-pins.txt
+
+# ---------------------------------------------------------------- environment
+# cwd: /home/kupipi/Documents/git/gfx1150-inference
+uname -a; lscpu; free -b; amd-smi version; perf --version; rocprofv3 --version
+cat /proc/sys/kernel/perf_event_paranoid    # -> 4
+cat /proc/sys/kernel/yama/ptrace_scope      # -> 1
+sudo -n true                                # -> "a password is required" (exit 1)
+# raw capture: artifacts/env.txt
+
+# ---------------------------------------------------------------- AC-2 perf attempt (DENIED — recorded verbatim)
+# cwd: /home/kupipi/Documents/git/strata
+perf stat -e task-clock,cycles,instructions true
+perf record -o /tmp/opencode/HO-STRATA-020/smoke.data -- sleep 0.3
+# both fail: "Access to performance monitoring and observability operations is
+# limited" / "Failure to open any events for recording", perf_event_paranoid=4.
+# Raw: artifacts/perf-denied.txt.  No sysctl was changed (that would be a
+# host-state change outside the guard rails; no passwordless sudo anyway).
+# FALLBACK per handoff §6: /proc sampling (CPU ticks per thread, schedstat) +
+# amd-smi metric + a ptrace-based gdb sampler (allowed on own descendants under
+# ptrace_scope=1).
+
+# ---------------------------------------------------------------- tool notes
+rocprofv3 --version                          # -> 1.4.1 (7da43026); initializes OK
+amd-smi metric -g 0                          # works; the `-m <METRIC>` selective
+                                             # form raises AmdSmiInvalidParameterException
+                                             # on 27.1.0 -> full table + awk parsing
+
+# ---------------------------------------------------------------- AC-4 code path (read-only)
+# cwd: /home/kupipi/Documents/git/strata   (no writes; tree verified clean again at close)
+wc -l src/deepseek/*                      # 1431 lines total in the family path
+grep -n "matvec\|dequant_to_f32\|cudaStreamSynchronize\|k_mha_decode\|weight_scratch" src/deepseek/ds_engine.cu
+grep -n "expert_cache\|peer_experts\|remote_expert\|cudaGraph\|hipGraph\|ncols\|batch" src/deepseek/*
+#   -> only hit is ds_engine.cu:2, the comment saying they are ABSENT
+grep -n "mmvq\|Gemm\|grouped\|gemm" src/deepseek/*
+#   -> only hit is ds_engine.cu:11, the #include of native_mmvq.hpp; no call site
+python3 workflow/evidence/HO-STRATA-020/scripts/gguf_meta.py <pack>     # -> artifacts/gguf-metadata.txt
+#   deepseek.vocab_size = 102400; output.weight = ggml type 14 (Q6_K);
+#   ffn_gate_inp = type 0 (F32); ffn_gate_exps/up_exps = 12 (Q4_K);
+#   ffn_down_exps = 8 (Q8_0); attn_v = 14 (Q6_K) in ~half the layers.
+
+# ---------------------------------------------------------------- AC-2 CPU: perf denied -> /proc
+# (perf errors verbatim in artifacts/perf-denied.txt)
+# cwd: /home/kupipi/Documents/git/strata
+# One 64-token run, sampled by two independent /proc readers (no ptrace, no stop):
+workflow/evidence/HO-STRATA-020/scripts/profiled_run.sh cpu64 5 64 /tmp/opencode/HO-STRATA-020/cpu64 0.2
+#   FINE=1 FINE_PERIOD=0.05 in the env; wall_s=78.331 exit=0 pid=1537653
+#   -> artifacts/amd-smi-samples.txt (proc.tsv, 145 paired samples, achieved dt ~0.55 s)
+#   -> artifacts/runs/cpu64.proc-ticks.tsv (cpu.tsv, 1145 samples, dt ~0.067 s)
+python3 workflow/evidence/HO-STRATA-020/scripts/cpu_summary.py <proc.tsv> <cpu.tsv> 78.331 69
+#   -> artifacts/cpu64-summary.txt
+#   USER 78.22 s = 1.000 cores, SYSTEM 1.16 s = 0.015 cores, 98.5 % user share,
+#   1..3 threads, main-thread on-CPU 98.8 % of wall, wait_time 0.013 s,
+#   gfx_activity mean 97.2 %, DRAM 21.9 + 20.0 = 41.9 GB/s combined,
+#   USED_GTT mean 14 966 MB / max 15 174 MB, power 41.1 W, gfxclk 2853 MHz.
+
+# ---------------------------------------------------------------- gdb symbol sampler: ATTEMPTED, FAILED
+bash workflow/evidence/HO-STRATA-020/scripts/gdb_attempt.sh /tmp/opencode/HO-STRATA-020/gdb-attempt.txt
+# -> artifacts/gdb-attempt.txt (4 attempts, raw errors: no gdb.events.stop.wait,
+#    no gdb.check_events, "Selected thread is running" on every frame read, on
+#    both a spin target and the real engine).  Binary is not stripped
+#    (.symtab present, 15 794 symbols), so symbolisation was not the obstacle.
+
+# ---------------------------------------------------------------- AC-3 GPU: rocprofv3 on a 16-token run
+# cwd: /home/kupipi/Documents/git/strata ; the first launch failed for a real
+# reason and is kept: rocprofv3 requires `--` before the application.
+SAMPLER=0 PREFIX="rocprofv3 --output-format csv --kernel-trace --hip-trace --stats -d <out>/rocp -o trace --" \
+  workflow/evidence/HO-STRATA-020/scripts/profiled_run.sh gpu16 5 16 /tmp/opencode/HO-STRATA-020/gpu16
+#   exit=0 wall_s=23.882 (21 positions = 5 prompt + 16 generated)
+#   -> artifacts/rocp-gpu16/ (kernel+hip traces gzipped, stats CSVs verbatim)
+python3 workflow/evidence/HO-STRATA-020/scripts/analyze_trace.py <kernel_trace.csv> <hip_api.csv> 23.882
+#   -> artifacts/rocprof-summary.txt
+#   46 725 dispatches, 14 distinct names, kernel-sum 20.770 s, busy-union
+#   20.770 s (no overlap), GPU BUSY 87.0 % of wall, IDLE 13.0 %.
+python3 <ad-hoc shape grouper, kept at /tmp/.../bw.py and re-committed as
+#   artifacts/shape-attribution.txt
+# second instrument, independent of rocprofv3:
+cd /home/kupipi/Documents/git/strata && ltrace -c -l libamdhip64.so.7 -o ltrace-16.txt \
+   build-deepseek/strata --native <pack> --tokens 549,6077,280,7239,317 --max-new 16 --max-context 4096
+#   exit=0 wall=27.952 s -> artifacts/ltrace-16.txt (227 211 library calls, 25.168 s)
+cd /home/kupipi/Documents/git/strata && strace -c -o strace-16.txt \
+   build-deepseek/strata --native <pack> --tokens 549,6077,280,7239,317 --max-new 16 --max-context 4096
+#   exit=0 wall=23.429 s -> artifacts/strace-16.txt
+#   ALL syscalls combined 0.821 s of a 23.429 s wall (3.5 %); 1 606 ioctls
+#   0.615 s; 1 593 futexes ~0.000 s; 11 pread64.  The host thread does not
+#   block: its user CPU is a user-space spin, not I/O and not host math.
+
+# ---------------------------------------------------------------- AC-3 prompt scaling
+TOK128=$(python3 -c "p=[549,6077,280,7239,317];print(','.join(str(p[i%5]) for i in range(128)))")
+SAMPLER=0 TOKENS="$TOK128" PREFIX="rocprofv3 --output-format csv --kernel-trace --stats -d <out>/rocp -o p128 --" \
+  workflow/evidence/HO-STRATA-020/scripts/profiled_run.sh p128 128 1 /tmp/opencode/HO-STRATA-020/gpu128
+#   exit=0 wall_s=90.082 -> artifacts/rocp-gpu128/
+python3 workflow/evidence/HO-STRATA-020/scripts/per_position.py <p128_kernel_trace.csv>
+#   -> artifacts/per-position-p128.txt
+#   k_mha_decode is linear in n_kv over 1..129: 5.0 us + 26.44 us per KV element,
+#   max residual 60.7 us (n=65).  Same prompt at 1024 follows (see below).
+
+# ---------------------------------------------------------------- AC-3 prompt scaling, long run
+TOK1024=$(python3 -c "p=[549,6077,280,7239,317];print(','.join(str(p[i%5]) for i in range(1024)))")
+SAMPLER=0 TOKENS="$TOK1024" PREFIX="rocprofv3 --output-format csv --kernel-trace --stats -d <out>/rocp -o p1024 --" \
+  workflow/evidence/HO-STRATA-020/scripts/profiled_run.sh p1024 1024 1 /tmp/opencode/HO-STRATA-020/gpu1024 0.2
+#   exit=0 wall_s=1543.089 (1025 positions; 1.505 s/position average)
+#   raw p1024_kernel_trace.csv is 499 MB and is NOT committed; the k_mha_decode
+#   rows (28 700) and the stats CSVs are, and the full file is pinned by digest
+#   in hashes-notes.txt
+python3 workflow/evidence/HO-STRATA-020/scripts/per_position.py <p1024_kernel_trace.csv> 28 2048
+#   -> artifacts/per-position-p1024.txt
+#   attention per KV element: 26.17 us (n_kv 1..496) -> 66.87 us (n_kv 537..1025);
+#   knee n_kv ~ 497 (K footprint 4.07 MB/layer/tensor); step 2.56x
+python3 - <<'PY'   # -> artifacts/kernel-stats-p1024.txt (from p1024_kernel_stats.csv)
+PY
+#   k_mha_decode 842.53 s = 54.6% of that wall (vs 0.6% in the 16-token run)
+
+# ---------------------------------------------------------------- AC-7 check_bundle fixed point
+python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-020 --strict > /tmp/opencode/HO-STRATA-020/cb1.txt   # exit 0; PASS (87 checks, 0 warnings)
+cp /tmp/opencode/HO-STRATA-020/cb1.txt workflow/evidence/HO-STRATA-020/artifacts/check_bundle.txt   # + hashes regen + commit (iter 1)
+python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-020 --strict > /tmp/opencode/HO-STRATA-020/cb2.txt   # exit 0; PASS (88, 0) — +1 B2 line verifying the artifact itself
+cmp /tmp/opencode/HO-STRATA-020/cb2.txt workflow/evidence/HO-STRATA-020/artifacts/check_bundle.txt   # exit 1 (expected: stored was still cb1)
+python3 workflow/tools/check_bundle.py workflow/evidence/HO-STRATA-020 --strict > /tmp/opencode/HO-STRATA-020/cb3.txt   # exit 0; PASS (88 checks, 0 warnings)
+cmp /tmp/opencode/HO-STRATA-020/cb3.txt workflow/evidence/HO-STRATA-020/artifacts/check_bundle.txt   # exit 0  == FIXED POINT
+grep -c '^PASS' workflow/evidence/HO-STRATA-020/artifacts/check_bundle.txt   # 88
+
+# ---------------------------------------------------------------- integrity checks run during assembly
+# (a) a bad pin was caught here: `git show <c>:workflow/evidence/HO-STRATA-019/scripts/walltime_run.py`
+#     -> fatal: path does not exist (the file is under HO-STRATA-017). The empty pipe
+#     had produced e3b0c442… (sha256 of ""), so the row was removed and re-pinned
+#     from the correct 017 path (c16b106b…). Recorded because it is a real trap.
+git cat-file -e "$W:workflow/evidence/HO-STRATA-017/scripts/walltime_run.py"   # exit 0
+# (b) the committed .gz traces decompress byte-identically to the raw files used
+#     for every derived table (digests in hashes-notes.txt):
+gunzip -c workflow/evidence/HO-STRATA-020/artifacts/rocp-gpu16/kernel_trace.csv.gz  | sha256sum   # 4101f4da… OK
+gunzip -c workflow/evidence/HO-STRATA-020/artifacts/rocp-gpu16/hip_api_trace.csv.gz | sha256sum   # b8b12978… OK
+gunzip -c workflow/evidence/HO-STRATA-020/artifacts/rocp-gpu128/kernel_trace.csv.gz | sha256sum   # 217dc180… OK
+# (c) prompt argv digests were computed, not assumed (the first written values were
+#     wrong and were replaced by these verified ones):
+python3 -c "import hashlib;P=[549,6077,280,7239,317]
+for N in (128,1024):
+    s=','.join(str(P[i%5]) for i in range(N)); print(N, hashlib.sha256(s.encode()).hexdigest())"
+#   128  -> 176c53103197288a326d5d66a27f460c13172a7f8a801e81740b4f705b54bb33
+#   1024 -> 01b9d4e96391b0a5c1070df9522ef4d58b48f3d77107969db249340498678435

@@ -1,0 +1,53 @@
+k_mha_decode dispatches: 3612   layers: 28   positions: 129
+(trace span 88.948 s / 129 positions = 0.690 s per position average)
+
+ n_kv   mean_us    sum_ms  us_per_kv
+    1      23.7     0.664     23.709
+    2      45.1     1.264     22.563
+    3      63.2     1.770     21.067
+    4      84.4     2.363     21.096
+    5     103.5     2.897     20.693
+    6     117.9     3.301     19.650
+    9     180.3     5.049     20.034
+   13     289.2     8.098     22.247
+   17     401.0    11.228     23.588
+   21     469.5    13.146     22.357
+   25     562.9    15.760     22.515
+   29     659.2    18.457     22.731
+   33     755.7    21.160     22.900
+   37     810.5    22.695     21.906
+   41     913.3    25.572     22.275
+   45    1023.9    28.669     22.753
+   49    1111.0    31.108     22.674
+   53    1219.3    34.140     23.005
+   57    1271.3    35.597     22.304
+   61    1364.2    38.197     22.364
+   65    1683.0    47.125     25.893
+   69    1838.6    51.480     26.646
+   73    1963.3    54.972     26.894
+   77    2060.3    57.689     26.758
+   81    2148.0    60.143     26.518
+   85    2265.2    63.425     26.649
+   89    2361.5    66.123     26.534
+   93    2467.0    69.077     26.527
+   97    2572.0    72.017     26.516
+  101    2676.3    74.937     26.498
+  105    2747.9    76.942     26.171
+  109    2891.4    80.958     26.526
+  113    3017.8    84.500     26.707
+  117    3092.7    86.596     26.433
+  121    3193.5    89.419     26.393
+  125    3340.5    93.533     26.724
+  129    3407.9    95.421     26.418
+
+==============================================================================
+TWO-REGIME FIT of attention cost per KV element (measured, no extrapolation)
+==============================================================================
+  low  regime n_kv 1..  129: mean  24.49 us/element (min 19.65, max 27.01, n=129)
+
+  NOTE ON CACHE SIZE: the device's L2 capacity is not exposed by rocprofv3
+  agent_info.csv, by `rocminfo` on this build, or under
+  /sys/class/drm/card1/device/.  This bundle therefore reports the measured knee
+  and the K/V footprint at it, and does not name a cache size.  Confirming the
+  mechanism needs the L2 size, or a same-run A/B of k_mha_decode's access pattern
+  (both are out of scope here: src/** is read-only in this handoff).

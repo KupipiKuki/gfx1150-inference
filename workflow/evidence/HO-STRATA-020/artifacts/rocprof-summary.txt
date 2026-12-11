@@ -1,0 +1,94 @@
+================================================================================================
+A. GPU KERNEL TOTALS   (rocprofv3 --kernel-trace, one run)
+================================================================================================
+dispatches traced          : 46,725
+distinct kernel names      : 14
+sum of kernel durations    : 20.770 s
+union of busy intervals    : 20.770 s  (overlap counted once)
+first->last kernel span    : 22.822 s
+sum / span                 : 91.0 %   ('<=100%' = no kernel overlap, i.e. one serial stream)
+idle inside span           : 2.052 s = 9.0 % of span
+wall (run meta)            : 23.882 s
+GPU BUSY fraction of wall  : 87.0 %
+GPU IDLE fraction of wall  : 13.0 %
+non-kernel time of wall    : 3.112 s
+
+    calls   total_s     avg_us    min_us    max_ms  %ksum  %wall  kernel
+   14,905    12.567      843.2     118.4    411.41  60.51   52.6  strata::deepseek::(anonymous namespace)::k_f32_matvec(float con...
+      584     4.383    7,506.0   2,582.0    148.23  21.11   18.4  void strata::kernels::(anonymous namespace)::dequant_kernel<14,...
+   10,354     2.764      267.0       1.8      3.67  13.31   11.6  void strata::kernels::(anonymous namespace)::dequant_kernel<12,...
+    1,765     0.381      216.0     168.8      0.30   1.84    1.6  void strata::kernels::(anonymous namespace)::dequant_kernel<6, ...
+    1,660     0.371      223.4     172.5      2.49   1.79    1.6  void strata::kernels::(anonymous namespace)::dequant_q8_0_kerne...
+      588     0.141      239.9      16.9      0.74   0.68    0.6  strata::deepseek::k_mha_decode(float const*, float const*, floa...
+    1,192     0.046       39.0      22.4      0.16   0.22    0.2  strata::kernels::(anonymous namespace)::rms_norm_weighted_kerne...
+    4,798     0.031        6.4       0.7      0.11   0.15    0.1  __amd_rocclr_copyBuffer
+    1,176     0.019       16.5      11.1      0.10   0.09    0.1  strata::deepseek::k_rope_norm(float const*, float*, int, int, i...
+    3,402     0.018        5.2       0.9      0.06   0.09    0.1  strata::deepseek::k_axpy(float, float const*, float*, long)
+    3,990     0.017        4.2       0.9      0.05   0.08    0.1  strata::deepseek::k_swiglu_mul(float const*, float*, long)
+    1,743     0.015        8.3       1.0      0.02   0.07    0.1  strata::deepseek::k_add(float const*, float*, long)
+        1     0.013   12,641.0  12,641.0     12.64   0.06    0.1  void strata::kernels::(anonymous namespace)::dequant_flat_kerne...
+      567     0.003        4.8       0.6      0.04   0.01    0.0  strata::deepseek::k_zero(float*, long)
+
+================================================================================================
+B. OCCUPANCY BY DISPATCH SHAPE (CU count from agent_info.csv: 16)
+================================================================================================
+wavefronts = Grid_Size_X / 32 (RDNA wavefront=32 lanes) averaged per CU;
+CUs usable = min(wavefronts, CU count) at best. 16 threads = 1 wavefront.
+    calls     avg_us     wfx  wfx/CU  CUs_hit  VGPR  scr_KB  shape
+       16  345,829.0   3,200  200.00       16     8       0  strata::deepseek::(anonymous namespace)::k_f  wg=256 grid_x=102400
+       16  146,798.5 204,800 12800.00       16    24       0  void strata::kernels::(anonymous namespace):  wg=256 grid_x=6553600
+    6,342      354.0      64    4.00       16     8       0  strata::deepseek::(anonymous namespace)::k_f  wg=256 grid_x=2048
+    6,804      312.6      48    3.00       16     8       0  strata::deepseek::(anonymous namespace)::k_f  wg=256 grid_x=1536
+       42   43,594.0     344   21.50       16     8       0  strata::deepseek::(anonymous namespace)::k_f  wg=256 grid_x=11008
+    6,804      212.0   2,816  176.00       16    64       0  void strata::kernels::(anonymous namespace):  wg=256 grid_x=90112
+      274    4,096.5   5,632  352.00       16    24       0  void strata::kernels::(anonymous namespace):  wg=256 grid_x=180224
+      294    3,103.0   4,096  256.00       16    24       0  void strata::kernels::(anonymous namespace):  wg=256 grid_x=131072
+    1,134      664.3      88    5.50       16     8       0  strata::deepseek::(anonymous namespace)::k_f  wg=256 grid_x=2816
+    2,058      313.8   4,096  256.00       16    64       0  void strata::kernels::(anonymous namespace):  wg=256 grid_x=131072
+    1,428      425.7   5,632  352.00       16    64       0  void strata::kernels::(anonymous namespace):  wg=256 grid_x=180224
+    1,765      216.0   2,816  176.00       16    64       0  void strata::kernels::(anonymous namespace):  wg=256 grid_x=90112
+    1,638      203.2  11,264  704.00       16    16       0  void strata::kernels::(anonymous namespace):  wg=256 grid_x=360448
+      588      239.9       1    0.06        1    16       1  strata::deepseek::k_mha_decode(float const*,  wg=16 grid_x=16
+      567      137.4       8    0.50        8     8       0  strata::deepseek::(anonymous namespace)::k_f  wg=256 grid_x=256
+       43    1,578.9  21,888 1368.00       16    64       0  void strata::kernels::(anonymous namespace):  wg=256 grid_x=700416
+    1,192       39.0       4    0.25        4    16       0  strata::kernels::(anonymous namespace)::rms_  wg=128 grid_x=128
+       22    1,723.4  87,552 5472.00       16    16       0  void strata::kernels::(anonymous namespace):  wg=256 grid_x=2801664
+    4,798        6.4      16    1.00       16    16       0  __amd_rocclr_copyBuffer  wg=512 grid_x=512
+    1,176       16.5       1    0.06        1    16       0  strata::deepseek::k_rope_norm(float const*,   wg=16 grid_x=16
+    3,402        5.2      64    4.00       16     8       0  strata::deepseek::k_axpy(float, float const*  wg=256 grid_x=2048
+    1,743        8.3      64    4.00       16     8       0  strata::deepseek::k_add(float const*, float*  wg=256 grid_x=2048
+
+================================================================================================
+C. HOST-SIDE HIP API TIME (rocprofv3 --hip-trace)
+================================================================================================
+api calls traced : 253,440
+api time sum     : 22.668 s   = 94.9 % of wall
+(on a single stream this is mostly enqueue + blocking-wait inside the runtime; it is user-space CPU time, matching the /proc split.)
+     calls    total_s     avg_us     max_ms   %api  function
+       609     20.272   33,288.1     572.63  89.43  hipStreamSynchronize
+       956      0.981    1,026.4      42.72   4.33  hipMemcpy
+       395      0.774    1,959.9     172.41   3.42  hipMalloc
+    41,927      0.472       11.3      47.16   2.08  hipLaunchKernel
+     4,174      0.111       26.6      16.17   0.49  hipMemcpyAsync
+        11      0.031    2,839.7      17.09   0.14  hipFree
+         1      0.006    6,165.5       6.17   0.03  hipStreamCreate
+    28,911      0.006        0.2       0.53   0.03  __hipRegisterFunction
+    25,408      0.004        0.2       0.01   0.02  hipDeviceGetAttribute
+    41,927      0.003        0.1       0.01   0.01  __hipPopCallConfiguration
+    41,927      0.002        0.1       0.00   0.01  __hipPushCallConfiguration
+    43,164      0.002        0.0       0.01   0.01  hipGetLastError
+    23,641      0.001        0.1       0.00   0.01  hipGetDevice
+         1      0.001    1,119.8       1.12   0.00  hipStreamDestroy
+       378      0.000        0.3       0.01   0.00  __hipRegisterFatBinary
+         1      0.000       12.2       0.01   0.00  hipMemGetInfo
+         9      0.000        0.4       0.00   0.00  __hipRegisterVar
+
+================================================================================================
+D. PER GENERATED POSITION
+================================================================================================
+positions implied by k_mha_decode/28 : 21.0
+kernel dispatches per position  : 2,225
+HIP API calls per position      : 12,069
+wall per position               : 1.137 s
+GPU kernel time per position    : 0.989 s
+HIP API time per position       : 1.079 s

@@ -1,0 +1,26 @@
+# HO-STRATA-020 AC-1 — pins (cwd: /home/kupipi/Documents/git/strata)
+# captured UTC 2026-12-04T22:18:36Z
+
+$ git rev-parse HEAD
+20bd0c5b1bfeff7dee41c1e7d9a6a8d6dca7d4f3
+
+$ git rev-parse --abbrev-ref HEAD
+strata-019-ds-fit-guard
+
+$ git status --porcelain
+[empty above = clean]
+
+$ sha256sum build-deepseek/strata build-hip/strata
+3a763ad6bc8bbb7ebfc3eaa4e1968587796e33787eb8575f37058d707a8dbdd7  build-deepseek/strata
+d58ee2398596d1a100c15d5b9459e24bd86854cb5e5fb7ce88dbc6c7ed9f5858  build-hip/strata
+
+$ ls -l build-deepseek/strata build-hip/strata
+-rwxrwxr-x 1 kupipi kupipi 39837952 Nov 30 22:32 build-deepseek/strata
+-rwxrwxr-x 1 kupipi kupipi 39736088 Nov 15 18:49 build-hip/strata
+
+=== pack ===
+lrwxrwxrwx 1 kupipi kupipi 76 Nov 17 21:31 /home/kupipi/.cache/huggingface/hub/models--Lucy-in-the-Sky--deepseek-moe-16b-base-Q4_K_M-GGUF/snapshots/1f2b397cdb560ffb519aa8371d2f9eebae50d34d/deepseek-moe-16b-base-q4_k_m.gguf -> ../../blobs/f00ecd83d2fc4f28d1d5531c9583ed9c07452263c84590167bbe014f65c330f5
+f00ecd83d2fc4f28d1d5531c9583ed9c07452263c84590167bbe014f65c330f5  /home/kupipi/.cache/huggingface/hub/models--Lucy-in-the-Sky--deepseek-moe-16b-base-Q4_K_M-GGUF/snapshots/1f2b397cdb560ffb519aa8371d2f9eebae50d34d/deepseek-moe-16b-base-q4_k_m.gguf
+
+=== LD_LIBRARY_PATH target ===
+/opt/rocm/core-10.1/lib

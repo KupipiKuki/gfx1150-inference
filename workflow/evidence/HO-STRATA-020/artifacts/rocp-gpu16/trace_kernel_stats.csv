@@ -1,0 +1,15 @@
+"Name","Calls","TotalDurationNs","AverageNs","Percentage","MinNs","MaxNs","StdDev"
+"strata::deepseek::(anonymous namespace)::k_f32_matvec(float const*, float const*, float*, int, int)",14905,12567481696,843172.203690,60.51,118422,411413988,11675067.712964
+"void strata::kernels::(anonymous namespace)::dequant_kernel<14, float, false>(unsigned char const*, long, long, long, long, long, float*)",584,4383480047,7505958.984589,21.11,2581999,148230753,24535090.568030
+"void strata::kernels::(anonymous namespace)::dequant_kernel<12, float, false>(unsigned char const*, long, long, long, long, long, float*)",10354,2764358356,266984.581418,13.31,1804,3673243,117908.009553
+"void strata::kernels::(anonymous namespace)::dequant_kernel<6, float, false>(unsigned char const*, long, long, long, long, long, float*)",1765,381312441,216041.043059,1.84,168796,302847,15761.068599
+"void strata::kernels::(anonymous namespace)::dequant_q8_0_kernel<float>(unsigned char const*, long, long, long, long, float*)",1660,370835518,223394.890361,1.79,172523,2485097,178721.518515
+"strata::deepseek::k_mha_decode(float const*, float const*, float const*, float*, int, int, int, float)",588,141062266,239901.812925,0.6792,16911,735739,144476.896887
+"strata::kernels::(anonymous namespace)::rms_norm_weighted_kernel(float*, float const*, long, long, float)",1192,46436957,38957.178691,0.2236,22443,159740,10282.845725
+"__amd_rocclr_copyBuffer",4798,30906001,6441.434139,0.1488,681,107721,5222.800755
+"strata::deepseek::k_rope_norm(float const*, float*, int, int, int, float const*, float const*, int const*)",1176,19361767,16464.087585,0.0932,11060,103795,6372.015850
+"strata::deepseek::k_axpy(float, float const*, float*, long)",3402,17819916,5238.070547,0.0858,881,58029,4893.180878
+"strata::deepseek::k_swiglu_mul(float const*, float*, long)",3990,16866822,4227.273684,0.0812,881,50254,4641.782736
+"strata::deepseek::k_add(float const*, float*, long)",1743,14533346,8338.121629,0.0700,1001,16631,4006.245470
+"void strata::kernels::(anonymous namespace)::dequant_flat_kernel<float>(int, void const*, float*, float const*)",1,12641020,12641020.000000,0.0609,12641020,12641020,0.00000000e+00
+"strata::deepseek::k_zero(float*, long)",567,2748757,4847.895944,0.0132,641,39514,4798.415230

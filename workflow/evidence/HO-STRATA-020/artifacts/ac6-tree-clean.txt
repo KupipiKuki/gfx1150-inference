@@ -1,0 +1,29 @@
+# HO-STRATA-020 AC-6 — no source change (close-out), cwd /home/kupipi/Documents/git/strata
+# captured UTC 2026-12-04T23:10:51Z
+
+$ git rev-parse HEAD
+20bd0c5b1bfeff7dee41c1e7d9a6a8d6dca7d4f3
+
+$ git status --porcelain
+[empty above = clean]
+
+$ git diff --stat 20bd0c5b1
+[empty above = no diff vs the pinned base]
+
+$ git diff --name-only 20bd0c5b1 -- src/ include/
+[empty above = no source file touched]
+
+$ sha256sum build-hip/strata   # must stay d58ee239...
+d58ee2398596d1a100c15d5b9459e24bd86854cb5e5fb7ce88dbc6c7ed9f5858  build-hip/strata
+
+$ sha256sum build-deepseek/strata   # must stay 3a763ad6... (used as built, never rebuilt)
+3a763ad6bc8bbb7ebfc3eaa4e1968587796e33787eb8575f37058d707a8dbdd7  build-deepseek/strata
+
+=== untracked files anywhere in the tree (must be none new) ===
+[empty above = none]
+
+=== build dirs untouched (mtimes) ===
+drwxrwxr-x 4 kupipi kupipi 4096 Nov 30 22:32 build-deepseek
+drwxrwxr-x 4 kupipi kupipi 4096 Nov 15 18:49 build-hip
+-rwxrwxr-x 1 kupipi kupipi 39837952 Nov 30 22:32 build-deepseek/strata
+-rwxrwxr-x 1 kupipi kupipi 39736088 Nov 15 18:49 build-hip/strata

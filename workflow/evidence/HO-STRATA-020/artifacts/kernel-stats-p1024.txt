@@ -1,0 +1,25 @@
+p1024 traced run: 1024 prompt + 1 generated = 1025 positions; wall 1543.089 s
+total GPU kernel time 1526.2 s = 98.9 % of wall
+type ids are llama.cpp numbering (ds_f32_matvec.cu:54-59): 12=Q4_K, 14=Q6_K, 6=Q5_0, 8=Q8_0
+
+contrast with the 16-token decode-dominated run (artifacts/rocprof-summary.txt):
+  attention 0.6% of wall, k_f32_matvec 52.6%, dequant-to-f32 33.1%
+
+    calls   total_s     avg_us    max_ms   %ksum   %wall  kernel
+   28,700    842.53   29,356.5      76.4   55.21    54.6  k_mha_decode
+  726,726    385.93      531.1     291.8   25.29    25.0  k_f32_matvec
+  505,326    150.96      298.7       4.3    9.89     9.8  dequant_kernel<type 12,float,false>
+   27,677     99.74    3,603.7     146.3    6.54     6.5  dequant_kernel<type 14,float,false>
+   86,101     20.43      237.3       0.7    1.34     1.3  dequant_kernel<type 6,float,false>
+   80,976     20.15      248.9       4.1    1.32     1.3  dequant_q8_0_kernel
+   57,401      2.30       40.1       0.4    0.15     0.1  rms_norm_weighted_kernel
+  230,683      1.48        6.4       0.3    0.10     0.1  __amd_rocclr_copyBuffer
+   57,400      0.86       15.0       0.1    0.06     0.1  k_rope_norm
+  194,750      0.64        3.3       0.2    0.04     0.0  k_swiglu_mul
+   85,075      0.53        6.2       0.1    0.03     0.0  k_add
+  166,050      0.49        3.0       0.1    0.03     0.0  k_axpy
+   27,675      0.09        3.3       0.2    0.01     0.0  k_zero
+        1      0.01   12,478.5      12.5    0.00     0.0  dequant_flat_kernel
+
+k_mha_decode's mean of 29.4 ms per dispatch is over n_kv = 1..1025; the per-position
+curve in artifacts/per-position-p1024.txt shows it reaching 74.2 ms at n_kv = 1025.

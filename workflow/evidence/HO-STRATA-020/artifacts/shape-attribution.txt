@@ -1,0 +1,32 @@
+PER-DISPATCH-SHAPE ATTRIBUTION  (16-token traced run, wall 23.882 s, 21 positions, 16 generated)
+elems = grid_x*32 for dequant (one thread per 32-value group); n_out ~= grid_x for k_f32_matvec (1 thread per row)
+                    kernel     grid_x   calls   total_s    avg_ms  %wall  elems/call  GB/s_wr     wfx
+              k_f32_matvec    102,400      16     5.533   345.829   23.2           0      0.0   3,200
+   dequant_kernel<type 14>  6,553,600      16     2.349   146.798    9.8 209,715,200      5.7 204,800
+              k_f32_matvec      2,048   6,342     2.245     0.354    9.4           0      0.0      64
+              k_f32_matvec      1,536   6,804     2.127     0.313    8.9           0      0.0      48
+              k_f32_matvec     11,008      42     1.831    43.594    7.7           0      0.0     344
+   dequant_kernel<type 12>     90,112   6,804     1.443     0.212    6.0   2,883,584     54.4   2,816
+   dequant_kernel<type 14>    180,224     274     1.122     4.096    4.7   5,767,168      5.6   5,632
+   dequant_kernel<type 14>    131,072     294     0.912     3.103    3.8   4,194,304      5.4   4,096
+              k_f32_matvec      2,816   1,134     0.753     0.664    3.2           0      0.0      88
+   dequant_kernel<type 12>    131,072   2,058     0.646     0.314    2.7   4,194,304     53.5   4,096
+   dequant_kernel<type 12>    180,224   1,428     0.608     0.426    2.5   5,767,168     54.2   5,632
+    dequant_kernel<type 6>     90,112   1,765     0.381     0.216    1.6   2,883,584     53.4   2,816
+dequant_q8_0_kernel<float>    360,448   1,638     0.333     0.203    1.4  11,534,336    227.0  11,264
+              k_mha_decode         16     588     0.141     0.240    0.6           0      0.0       1
+              k_f32_matvec        256     567     0.078     0.137    0.3           0      0.0       8
+   dequant_kernel<type 12>    700,416      43     0.068     1.579    0.3  22,413,312     56.8  21,888
+  rms_norm_weighted_kernel        128   1,192     0.046     0.039    0.2           0      0.0       4
+dequant_q8_0_kernel<float>  2,801,664      22     0.038     1.723    0.2  89,653,248    208.1  87,552
+   __amd_rocclr_copyBuffer        512   4,798     0.031     0.006    0.1           0      0.0      16
+               k_rope_norm         16   1,176     0.019     0.016    0.1           0      0.0       1
+                    k_axpy      2,048   3,402     0.018     0.005    0.1           0      0.0      64
+                     k_add      2,048   1,743     0.015     0.008    0.1           0      0.0      64
+dequant_flat_kernel<float> 26,214,400       1     0.013    12.641    0.1 838,860,800    265.4 819,200
+              k_swiglu_mul      1,536   3,402     0.011     0.003    0.0           0      0.0      48
+              k_swiglu_mul      2,816     567     0.006     0.010    0.0           0      0.0      88
+                    k_zero      2,048     567     0.003     0.005    0.0           0      0.0      64
+              k_swiglu_mul     11,008      21     0.000     0.012    0.0           0      0.0     344
+   dequant_kernel<type 12>        256      21     0.000     0.006    0.0       8,192      5.3       8
+                     TOTAL             46,725    20.770
