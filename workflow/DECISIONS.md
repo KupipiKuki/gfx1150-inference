@@ -1463,3 +1463,27 @@ in the conservative direction. The same correction applies to
   audited tree; the bundle remains verifiable at every step.
 - **Affected:** `workflow/evidence/HO-STRATA-0xx/scripts/*`, `templates/HANDOFF.md`
   §13 guidance, HO-STRATA-022.
+
+## DEC-056 — Auditor re-seated to `alibaba-token-plan/qwen4-max`
+
+- **Date:** 2026-12-11
+- **Context:** the owner directed the project audit to be run by **Qwen4 Max**
+  as the independent auditor, and the auditor must be the project's strongest
+  reasoning seat (R3). The seat was on `opencode-go/minimax-m3.1-flash`.
+- **Decision:**
+  1. **Auditor** `alibaba-token-plan/qwen4-max` (family `qwen4`), steps 100.
+  2. The **architect** stays `opencode-go/deepseek-v4.1-flash`; the **coders**
+     stay `alibaba-token-plan/qwen3.8-flash`; **QAQC** stays
+     `alibaba-token-plan/glm-5.3`.
+- **Policy check:** `check_model_policy.py --strict` → **PASS**. Families:
+  deepseek (architect), qwen3.8 (coders), glm (QAQC), qwen4 (auditor).
+  `qwen4` is exclusive to the auditor.
+- **Independence caveat, disclosed:** the auditor and the coders share the
+  **Alibaba/Qwen vendor** but are different model generations (`qwen4` vs
+  `qwen3.8`); R7 treats them as different families, and the owner explicitly
+  chose this seat. QAQC (glm) and the architect (deepseek) remain separate
+  vendors. The audit's report must state this caveat.
+- **Consequences:** the project audit (OT-STRATA-002) runs on `qwen4-max`; the
+  seat consumes the token plan; the audit brief records the model.
+- **Affected:** `.opencode/agents/auditor.md`, `MODEL_POLICY.md` §3/§6,
+  `OT-STRATA-002`, the audit report.
