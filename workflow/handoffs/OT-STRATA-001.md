@@ -239,3 +239,16 @@ reproducible.
 
 **Status: awaiting the owner.** State remains `INTAKE` (paused). No downloads, no support changes, no
 commits while this is open.
+
+### 9.6 Owner acceptance — DeepSeek-MoE-16B (2026-12-12)
+
+- **Decision 4 closed:** the DeepSeek bed is **DeepSeek-MoE-16B-base Q4_K_M**
+  (`f00ecd83…`), not V2-Lite.
+- **The owner accepts the DeepSeek correctness claim**, scoped: *supported* =
+  correct greedy tokens — **0/48** against the Q4_K oracle at 16 tokens, and
+  **512-token parity** after HO-021 — **not** a performance claim (baseline
+  **0.88 tok/s decode / 0.30 tok/s prompt**, HO-017).
+- Evidence: HO-016 (0/48), HO-017 (baseline), HO-021 (512 parity), and the
+  project audit OT-STRATA-002 (F-1, closed by this acceptance).
+- Plan S7 owner gate: **satisfied for DeepSeek**.
+- Signed: **Owner, 2026-12-12**.

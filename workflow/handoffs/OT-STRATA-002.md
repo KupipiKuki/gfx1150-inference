@@ -134,6 +134,21 @@ implement.
 
 | Role | Name | Date | Decision |
 |---|---|---|---|
-| Owner | | | **REQUESTED** |
-| Auditor (intake) | | | |
-| Architect (response) | | | |
+| Owner | Owner | 2026-12-12 | **ACCEPTED** |
+| Auditor (intake) | Auditor (`qwen4-max`) | 2026-12-11 | REPORTED (PASS WITH CONDITIONS) |
+| Architect (response) | Architect (`deepseek-v4.1-flash`) | 2026-12-12 | ACCEPTED; F-2/F-3 fixed, F-4/F-6 carried to HO-022 |
+
+## 10. Owner acceptance and decisions — 2026-12-12
+
+1. **DeepSeek correctness claim: ACCEPTED** — scope as `OT-STRATA-001` §9.6
+   (correctness at 16 tokens = 0/48, 512-token parity; not a performance claim).
+2. **`workflow/handoff-only`: ARCHIVED** as `archive/handoff-only-2026-12-11`
+   (the F-5 stale claim fixed before archiving).
+3. **`docs/session-handoff-2026-11-23`: ARCHIVED** as
+   `archive/session-handoff-2026-11-23`.
+4. **The 65.5 GB exact-f32 pack: KEPT** until HO-022's parity gate is signed.
+5. **HO-022 target:** LM-head residency (bit-exact, ~1.15×) then fused decode;
+   **floor 1.49×**, plausible 2–3×. The parity gate (0/48 at 16, 512-token
+   parity) is non-negotiable; no promise beyond the measured result.
+6. **OLMoE (HO-018): held** until HO-022 closes; **`qwen4exp` measured after**
+   HO-022 (a no-engine-work baseline).

@@ -1487,3 +1487,28 @@ in the conservative direction. The same correction applies to
   seat consumes the token plan; the audit brief records the model.
 - **Affected:** `.opencode/agents/auditor.md`, `MODEL_POLICY.md` §3/§6,
   `OT-STRATA-002`, the audit report.
+
+## DEC-057 — Owner accepts the DeepSeek claim and the audit decisions; branches archived
+
+- **Date:** 2026-12-12
+- **Context:** the project audit OT-STRATA-002 returned PASS WITH CONDITIONS; its
+  one Major (F-1) was the missing owner acceptance of the DeepSeek correctness
+  claim. The owner reviewed the audit and accepted its decisions.
+- **Decision:**
+  1. The **DeepSeek correctness claim is owner-accepted** (scope: 0/48 at 16
+     tokens, 512-token parity after HO-021; **not** a performance claim). Plan S7
+     owner gate satisfied; `OT-STRATA-001` §9.6 and `OT-STRATA-002` §10 record it.
+  2. `workflow/handoff-only` → **archived** as `archive/handoff-only-2026-12-11`
+     (the stale "free endpoint" claim in `14-local-agent-seats.md` fixed first).
+  3. `docs/session-handoff-2026-11-23` → **archived** as
+     `archive/session-handoff-2026-11-23`.
+  4. The 65.5 GB exact-f32 pack stays in `/tmp` until HO-022's parity gate is
+     signed.
+  5. **HO-022** targets LM-head residency (bit-exact, ~1.15×) then fused decode
+     (**floor 1.49×**, plausible 2–3×), with the parity gate non-negotiable.
+  6. OLMoE (HO-018) stays held until HO-022; `qwen4exp` is measured after.
+- **Consequences:** the DeepSeek support claim is now fully closed (evidence +
+  audit + owner); the performance fix is the next work package; the two parked
+  branches are archived, not deleted.
+- **Affected:** `OT-STRATA-001`, `OT-STRATA-002`, `STATUS.md`, the two archive
+  branches, HO-022.
