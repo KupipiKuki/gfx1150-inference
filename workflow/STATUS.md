@@ -6,6 +6,7 @@ row is invisible.
 | ID | Title | State | Owner | Branch | Next action | Blocker | Evidence |
 |---|---|---|---|---|---|---|---|
 | OT-STRATA-001 | Owner: start Strata on gfx1150 | **ACCEPTED (build/support portion)** | Owner | — | HO-007 qwen35moe low-tier; cross-family beds blocked (DEC-016) | cross-family support not implemented | `workflow/evidence/HO-STRATA-001/` |
+| OT-STRATA-002 | Owner: **project audit** — evidence, claims, process, repo state | **READY** (2026-12-11) | Auditor | — | auditor intake; report to `workflow/reports/audit/PROJECT-AUDIT-2026-12-11.md` | — | `workflow/handoffs/OT-STRATA-002.md` · `OT-STRATA-002-BRIEF.md` · `workflow/REPO_CLEANUP_2026-12-11.md` |
 | HO-STRATA-001 | gfx1150 build, support, engine boundary | **DONE** (SIGNED 2026-11-16) | Architect | `wp/strata-001-gfx1150-build` @ `76034a0` (bundle) | merge per DEC-015 when the branch is quiet | merge deferred (DEC-015), not a defect | `workflow/evidence/HO-STRATA-001/`, `reports/qaqc/`, `reports/audit/`, `HO-STRATA-001-APPROVAL.md` |
 | RW-HO-STRATA-001-1 | rework: family mapping + tuning-gate citations | **CLOSED — PASS** | QAQC | `wp/strata-001-gfx1150-build` @ `76034a0` | none (F1–F7 + N1–N3 closed) | — | bundle at `76034a0` |
 | HO-STRATA-002 | Mixtral 8x7B baseline | **BLOCKED** | Architect | — | nothing until the family exists in a runnable build + owner pack decision | family unimplemented at `baf16363`; DEC-003 kept, DEC-016 | — |
