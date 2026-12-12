@@ -4,10 +4,10 @@
 **Status:** assessment — **owner decision required** on the seat map (§6) and the
 pilot scope (§8). Not an implementation commitment.
 **Trigger:** the paid seats ran out of credit mid-project. QAQC failed with
-`Insufficient balance`; the auditor is on the same account. The architect seat
-is currently running `opencode/deepseek-v4.1-flash-free`, which is a **policy
-deviation** (MODEL_POLICY R1/R2: the auditor's family is exclusive) caused by
-the outage and is disclosed here rather than left silent.
+`Insufficient balance`; the auditor was on the same account. The architect seat
+ran `opencode-go/deepseek-v4.1-flash`, the auditor's model at the time; the
+shared `deepseek` family was covered by WAIVER-001, not a new violation. (An
+earlier draft said "free endpoint"; that was wrong.)
 **Scope:** which host runs which model for the four agent seats, what the
 engine can and cannot serve, and what Project Maya contributes.
 
@@ -157,7 +157,7 @@ judgment seat must stay on an API — or the owner waives a rule.
 | Role | Source | Family | Why |
 |---|---|---|---|
 | Architect | API, free or funded (`flint-40b-free`, `big-pickle`, or `deepseek-v4-pro`) | not deepseek if the auditor is deepseek | judgment; keep off local until quality is proven |
-| Auditor | **`opencode/deepseek-v4.1-flash-free`** (same family as the assigned auditor, free endpoint) | deepseek | no family change; WAIVER-001 already covers architect/auditor deepseek |
+| Auditor | **`opencode-go/deepseek-v4.1-flash`** (WAIVER-001) at the time; later `minimax-m3.1-flash`, then `qwen4-max` (DEC-056) | deepseek → minimax → qwen4 | the re-seat history; WAIVER-001 covered architect/auditor deepseek until DEC-052 |
 | coder-primary | **local, 128 GB: Qwen3-Coder-Next Q4_K_M** | qwen3next | volume seat; 50 GB, fast |
 | coder-secondary | local 64 GB: Qwen3.6-35B-A3B | qwen35moe | low-priority volume |
 | QAQC | local 128 GB: Qwen3.6-35B-A3B, or free API (`mimo-v2.6-flash-free`, `nemotron-…-free`) | qwen35moe / mimo | must differ from the coder |
