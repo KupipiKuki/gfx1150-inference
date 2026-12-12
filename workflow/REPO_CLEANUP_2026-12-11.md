@@ -50,7 +50,7 @@ kept** and listed for an owner decision. Evidence bundles are never pruned.
   ancestors of `strata-021-attn-scores`, so their commits remain reachable. The
   SHAs cited in the handoffs (`3c2f89555`, `20bd0c5b1`, …) still resolve.
 - `build-noengine/` (**111 MB**) — a build output of S6, regenerable from
-  `HO-STRATA-017/artifacts/build-noengine.txt`; the captures and binary digests
+  `HO-STRATA-016/artifacts/build-noengine.txt`; the captures and binary digests
   remain in the bundle.
 - `__pycache__` directories; `git gc --prune=now`.
 
