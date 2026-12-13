@@ -3,6 +3,7 @@
 9933c70c733e2c505c132efdd7de8217abf6bbfd3cdcfdf148c398e783a2c53e  workflow/evidence/HO-STRATA-022/artifacts/bitcmp/transcript-on.txt
 f839ea18cb64f61529c020faf8af6fd25246134ec8a59ad2f5255262e4336e0e  workflow/evidence/HO-STRATA-022/artifacts/budget/off-kernel-stats.csv
 6c1d323241598572d8c1877db9ed02bcb4b3df6c6fe834c04a3271b5b145f1af  workflow/evidence/HO-STRATA-022/artifacts/budget/on-kernel-stats.csv
+69b784a41106b0c50998d3127d803f14edfa5487b198eb8279810f964fed3445  workflow/evidence/HO-STRATA-022/artifacts/check_bundle.txt
 f534106e5f207ae65f6da083e10ecd8fd0b69deb93f4d282fdece9efd181fc2f  workflow/evidence/HO-STRATA-022/artifacts/drivers/ac7-driver.txt
 440fa0faf5ed1764307c21f67bf09e96d8ae2367cbfa153c7ee0f38230abb438  workflow/evidence/HO-STRATA-022/artifacts/drivers/after-off-driver.txt
 647fb01df1e2695ae8ed4e2f061bfca266ec5570e9540e14abb7dd47f32c72f3  workflow/evidence/HO-STRATA-022/artifacts/drivers/after-on-driver.txt
