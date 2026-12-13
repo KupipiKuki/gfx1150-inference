@@ -6,6 +6,7 @@ PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-022/artifacts/bitcmp/transcr
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-022/artifacts/bitcmp/transcript-on.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-022/artifacts/budget/off-kernel-stats.csv
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-022/artifacts/budget/on-kernel-stats.csv
+PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-022/artifacts/check_bundle.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-022/artifacts/drivers/ac7-driver.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-022/artifacts/drivers/after-off-driver.txt
 PASS B2-hash-verify ok: workflow/evidence/HO-STRATA-022/artifacts/drivers/after-on-driver.txt
@@ -94,4 +95,4 @@ PASS B4-tracked git status clean
 PASS B5-not-ignored no bundle file ignored
 PASS B7-secrets no credential-shaped strings
 PASS B8-read-only git status unchanged
-RESULT: PASS (96 checks, 0 warnings)
+RESULT: PASS (97 checks, 0 warnings)
