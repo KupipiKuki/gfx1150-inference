@@ -1,0 +1,152 @@
+# test-output — HO-STRATA-022 — raw captures (rebuilt after the final capture)
+
+===== artifacts/drivers/probe-driver.txt =====
+== build start: 2026-12-12T13:56:09Z
+build exit 0 -> build-after.log
+de2d7744cc222402e161eba93fb8b3f004685c76a421fcaa8fbf1ae8a7f09c03  build-deepseek/strata
+e12fa2273f80e5bbf459fe616dfbfe2fe12474f458fec045ce4e1f19866046cb  build-deepseek/model_family_test
+af8a8360478c9badc07d1b3d79afbde6fb6907ca92e1dffa0fba9c1e7d35235e  build-deepseek/gguf_geometry_test
+d58ee2398596d1a100c15d5b9459e24bd86854cb5e5fb7ce88dbc6c7ed9f5858  build-hip/strata
+probe-on exit 0
+P1 == HO-STRATA-010 run1.txt reference line: yes
+fresh engine AND oracle lines identical to the stored HO-016 artifacts: 3/3
+TOKEN GATE: PASS (0/48)
+gate_check exit: 0
+probe-off exit 0
+P1 == HO-STRATA-010 run1.txt reference line: yes
+fresh engine AND oracle lines identical to the stored HO-016 artifacts: 3/3
+TOKEN GATE: PASS (0/48)
+gate_check exit: 0
+cmp probe-on vs probe-off engine transcripts:
+  p1 identical
+  p2 identical
+  p3 identical
+bit_compare exit 0  (2026-12-12T13:59:56Z)
+cmp layers: exit 0
+a5f06c6afb3394253b64caa75101d68d74e777f2ea7009cfab19b79727406518  /tmp/opencode/HO-STRATA-022/bitcmp/logits-off.bin
+a5f06c6afb3394253b64caa75101d68d74e777f2ea7009cfab19b79727406518  /tmp/opencode/HO-STRATA-022/bitcmp/logits-on.bin
+06b96b600d60f9181b942a72719bf9b573c137791e0fc19e50f3b6684bf233c1  /tmp/opencode/HO-STRATA-022/bitcmp/layers-off.bin
+06b96b600d60f9181b942a72719bf9b573c137791e0fc19e50f3b6684bf233c1  /tmp/opencode/HO-STRATA-022/bitcmp/layers-on.bin
+/tmp/opencode/HO-STRATA-022/bitcmp/transcript-off.txt:gen: 8913 13 185 40619 317 254 6077 280 7239 13 185 40619 317 254 6077 280
+/tmp/opencode/HO-STRATA-022/bitcmp/transcript-on.txt:gen: 8913 13 185 40619 317 254 6077 280 7239 13 185 40619 317 254 6077 280
+end: 2026-12-12T13:59:56Z
+end: 2026-12-12T13:59:56Z
+
+===== artifacts/drivers/after-off-driver.txt =====
+== after-queue cfg=off start: 2026-12-13T01:59:54Z  binary: de2d7744cc222402
+warm64	5	64	0	68.184	68.180	10866032	0	warm64.time.txt	warm64.transcript.txt
+A1	5	1	0	6.307	6.300	10865308	0	A1.time.txt	A1.transcript.txt
+B1	5	64	0	68.719	68.710	10866084	0	B1.time.txt	B1.transcript.txt
+A2	5	1	0	6.329	6.320	10866128	0	A2.time.txt	A2.transcript.txt
+B2	5	64	0	67.988	67.980	10865688	0	B2.time.txt	B2.transcript.txt
+A3	5	1	0	6.347	6.340	10865548	0	A3.time.txt	A3.transcript.txt
+B3	5	64	0	68.246	68.240	10866120	0	B3.time.txt	B3.transcript.txt
+engine_p512_r1	512	1	0	300.659	300.650	10865628	0	engine_p512_r1.time.txt	engine_p512_r1.transcript.txt
+engine_p512_r2	512	1	0	300.766	300.760	10866076	0	engine_p512_r2.time.txt	engine_p512_r2.transcript.txt
+oracle exit 0
+oracle 512 gen: 280
+engine 512 r1 : 280
+engine 512 r2 : 280
+AC-3: PASS — engine token identical to Q4_K oracle token at 512 prompt
+AC-6: PASS — 512-token engine runs r1 == r2 (deterministic)
+oracle_p512 gen-line word count: 1
+engine_p512_r1 gen-line word count: 1
+engine_p512_r2 gen-line word count: 1
+parity_check exit 0
+determinism full-transcript cmp exit 0
+env64	5	64	0	68.848	68.840	10865500	0	env64.time.txt	env64.transcript.txt
+samples=139 peak_USED_GTT_MB=15790 mean_gap=0.50s max_gap=0.59s
+p2048	2048	1	0	1202.031	1202.020	10865936	0	p2048.time.txt	p2048.transcript.txt
+label=gpu16 n_prompt=5 max_new=16 exit=0 wall_s=21.308 pid=2421793
+argv: rocprofv3 --output-format csv --kernel-trace --stats -d /tmp/opencode/HO-STRATA-022/budget-off/rocp -o gpu16 -- /home/kupipi/Documents/git/strata/build-deepseek/strata --native /home/kupipi/.cache/huggingface/hub/models--Lucy-in-the-Sky--deepseek-moe-16b-base-Q4_K_M-GGUF/snapshots/1f2b397cdb560ffb519aa8371d2f9eebae50d34d/deepseek-moe-16b-base-q4_k_m.gguf --tokens 549,6077,280,7239,317 --max-new 16 --max-context 4096
+cwd=/home/kupipi/Documents/git/strata  LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib  CPU_AFFINITY=none
+drwxrwxr-x 3 kupipi kupipi     4096 Dec 12 21:36 ..
+-rw-rw-r-- 1 kupipi kupipi     1332 Dec 12 21:36 gpu16_agent_info.csv
+-rw-rw-r-- 1 kupipi kupipi      169 Dec 12 21:36 gpu16_domain_stats.csv
+-rw-rw-r-- 1 kupipi kupipi     2253 Dec 12 21:36 gpu16_kernel_stats.csv
+-rw-rw-r-- 1 kupipi kupipi 10087509 Dec 12 21:36 gpu16_kernel_trace.csv
+== after-queue end: 2026-12-13T02:36:31Z
+
+===== artifacts/drivers/after-on-driver.txt =====
+== after-queue cfg=on start: 2026-12-13T02:36:31Z  binary: de2d7744cc222402
+warm64	5	64	0	32.029	32.020	10866240	0	warm64.time.txt	warm64.transcript.txt
+A1	5	1	0	3.184	3.180	10865852	0	A1.time.txt	A1.transcript.txt
+B1	5	64	0	32.208	32.200	10865932	0	B1.time.txt	B1.transcript.txt
+A2	5	1	0	3.177	3.170	10866168	0	A2.time.txt	A2.transcript.txt
+B2	5	64	0	32.015	32.010	10865792	0	B2.time.txt	B2.transcript.txt
+A3	5	1	0	3.127	3.120	10865984	0	A3.time.txt	A3.transcript.txt
+B3	5	64	0	32.132	32.130	10865848	0	B3.time.txt	B3.transcript.txt
+engine_p512_r1	512	1	0	36.416	36.410	10866236	0	engine_p512_r1.time.txt	engine_p512_r1.transcript.txt
+engine_p512_r2	512	1	0	36.350	36.340	10866160	0	engine_p512_r2.time.txt	engine_p512_r2.transcript.txt
+oracle exit 0
+oracle 512 gen: 280
+engine 512 r1 : 280
+engine 512 r2 : 280
+AC-3: PASS — engine token identical to Q4_K oracle token at 512 prompt
+AC-6: PASS — 512-token engine runs r1 == r2 (deterministic)
+oracle_p512 gen-line word count: 1
+engine_p512_r1 gen-line word count: 1
+engine_p512_r2 gen-line word count: 1
+parity_check exit 0
+determinism full-transcript cmp exit 0
+env64	5	64	0	33.065	33.060	10866176	0	env64.time.txt	env64.transcript.txt
+samples=69 peak_USED_GTT_MB=15790 mean_gap=0.48s max_gap=0.55s
+p2048	2048	1	0	153.625	153.620	10866056	0	p2048.time.txt	p2048.transcript.txt
+label=gpu16 n_prompt=5 max_new=16 exit=0 wall_s=10.565 pid=2426292
+argv: rocprofv3 --output-format csv --kernel-trace --stats -d /tmp/opencode/HO-STRATA-022/budget-on/rocp -o gpu16 -- /home/kupipi/Documents/git/strata/build-deepseek/strata --native /home/kupipi/.cache/huggingface/hub/models--Lucy-in-the-Sky--deepseek-moe-16b-base-Q4_K_M-GGUF/snapshots/1f2b397cdb560ffb519aa8371d2f9eebae50d34d/deepseek-moe-16b-base-q4_k_m.gguf --tokens 549,6077,280,7239,317 --max-new 16 --max-context 4096
+cwd=/home/kupipi/Documents/git/strata  LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib  CPU_AFFINITY=none
+drwxrwxr-x 3 kupipi kupipi    4096 Dec 12 21:43 ..
+-rw-rw-r-- 1 kupipi kupipi    1332 Dec 12 21:43 gpu16_agent_info.csv
+-rw-rw-r-- 1 kupipi kupipi     168 Dec 12 21:43 gpu16_domain_stats.csv
+-rw-rw-r-- 1 kupipi kupipi    3022 Dec 12 21:43 gpu16_kernel_stats.csv
+-rw-rw-r-- 1 kupipi kupipi 6868009 Dec 12 21:43 gpu16_kernel_trace.csv
+== after-queue end: 2026-12-13T02:43:30Z
+
+===== artifacts/drivers/bitcmp-driver.txt =====
+== dump run cfg=off (STRATA_DS_FUSED=0) 2026-12-12T13:59:25Z
+exit 0
+== dump run cfg=on (STRATA_DS_FUSED=unset) 2026-12-12T13:59:46Z
+exit 0
+cmp logits: exit 0
+cmp layers: exit 0
+a5f06c6afb3394253b64caa75101d68d74e777f2ea7009cfab19b79727406518  /tmp/opencode/HO-STRATA-022/bitcmp/logits-off.bin
+a5f06c6afb3394253b64caa75101d68d74e777f2ea7009cfab19b79727406518  /tmp/opencode/HO-STRATA-022/bitcmp/logits-on.bin
+06b96b600d60f9181b942a72719bf9b573c137791e0fc19e50f3b6684bf233c1  /tmp/opencode/HO-STRATA-022/bitcmp/layers-off.bin
+06b96b600d60f9181b942a72719bf9b573c137791e0fc19e50f3b6684bf233c1  /tmp/opencode/HO-STRATA-022/bitcmp/layers-on.bin
+/tmp/opencode/HO-STRATA-022/bitcmp/transcript-off.txt:gen: 8913 13 185 40619 317 254 6077 280 7239 13 185 40619 317 254 6077 280
+/tmp/opencode/HO-STRATA-022/bitcmp/transcript-on.txt:gen: 8913 13 185 40619 317 254 6077 280 7239 13 185 40619 317 254 6077 280
+end: 2026-12-12T13:59:56Z
+
+===== artifacts/drivers/ac7-driver.txt =====
+TOK1024 count: 1024
+01b9d4e96391b0a5c1070df9522ef4d58b48f3d77107969db249340498678435  -
+32ca569e97e5f366084c5f60  (pinned baseline binary)
+start: 2026-12-13T01:49:05Z
+label=p1024 n_prompt=1024 max_new=1 exit=0 wall_s=648.460 pid=2411313
+argv: rocprofv3 --output-format csv --kernel-trace --stats -d /tmp/opencode/HO-STRATA-022/ac7/rocp -o p1024 -- /tmp/opencode/HO-STRATA-022/bin/strata-before-32ca569e --native /home/kupipi/.cache/huggingface/hub/models--Lucy-in-the-Sky--deepseek-moe-16b-base-Q4_K_M-GGUF/snapshots/1f2b397cdb560ffb519aa8371d2f9eebae50d34d/deepseek-moe-16b-base-q4_k_m.gguf --tokens 549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239,317,549,6077,280,7239 --max-new 1 --max-context 4096
+cwd=/home/kupipi/Documents/git/strata  LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib  CPU_AFFINITY=none
+profiled_run exit 0  end: 2026-12-13T01:59:54Z
+
+===== artifacts/drivers/stage_final.out =====
+ac7-rerun exit 0  (2026-12-13T01:59:54Z)
+after-off exit 0  (2026-12-13T02:36:31Z)
+after-on exit 0  (2026-12-13T02:43:30Z)
+tail: option used in invalid context -- 2
+
+===== artifacts/qwen-diff.txt =====
+$ diff qwen-final.ids workflow/evidence/HO-STRATA-007/artifacts/generated-token-ids.txt
+diff exit: 0
+
+===== patches/apply-check.txt (tail) =====
+0007 apply exit: 0
+series(0001..0007) tree: f56ecd670a5ff190652b5ef48c2f567a05d7b8bd
+9e12096de4771778a85f898c348b1a60059827ce tree: f56ecd670a5ff190652b5ef48c2f567a05d7b8bd
+TREE IDENTITY: exact — the full series reconstructs the 022 tip
+
+# AC-9 scope check: files touched by 0007 (must be src/deepseek/** only)
+src/deepseek/ds_engine.cu
+src/deepseek/ds_f32_matvec.cu
+src/deepseek/ds_f32_matvec.cuh
+# count of files outside src/deepseek/ (expect 0):
+0
+worktree remove exit: 0

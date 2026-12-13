@@ -1,0 +1,11 @@
+warm64	5	64	0	32.029	32.020	10866240	0	warm64.time.txt	warm64.transcript.txt
+A1	5	1	0	3.184	3.180	10865852	0	A1.time.txt	A1.transcript.txt
+B1	5	64	0	32.208	32.200	10865932	0	B1.time.txt	B1.transcript.txt
+A2	5	1	0	3.177	3.170	10866168	0	A2.time.txt	A2.transcript.txt
+B2	5	64	0	32.015	32.010	10865792	0	B2.time.txt	B2.transcript.txt
+A3	5	1	0	3.127	3.120	10865984	0	A3.time.txt	A3.transcript.txt
+B3	5	64	0	32.132	32.130	10865848	0	B3.time.txt	B3.transcript.txt
+engine_p512_r1	512	1	0	36.416	36.410	10866236	0	engine_p512_r1.time.txt	engine_p512_r1.transcript.txt
+engine_p512_r2	512	1	0	36.350	36.340	10866160	0	engine_p512_r2.time.txt	engine_p512_r2.transcript.txt
+env64	5	64	0	33.065	33.060	10866176	0	env64.time.txt	env64.transcript.txt
+p2048	2048	1	0	153.625	153.620	10866056	0	p2048.time.txt	p2048.transcript.txt

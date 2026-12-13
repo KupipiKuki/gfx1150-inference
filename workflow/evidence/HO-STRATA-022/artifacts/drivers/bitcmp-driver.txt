@@ -1,0 +1,13 @@
+== dump run cfg=off (STRATA_DS_FUSED=0) 2026-12-12T13:59:25Z
+exit 0
+== dump run cfg=on (STRATA_DS_FUSED=unset) 2026-12-12T13:59:46Z
+exit 0
+cmp logits: exit 0
+cmp layers: exit 0
+a5f06c6afb3394253b64caa75101d68d74e777f2ea7009cfab19b79727406518  /tmp/opencode/HO-STRATA-022/bitcmp/logits-off.bin
+a5f06c6afb3394253b64caa75101d68d74e777f2ea7009cfab19b79727406518  /tmp/opencode/HO-STRATA-022/bitcmp/logits-on.bin
+06b96b600d60f9181b942a72719bf9b573c137791e0fc19e50f3b6684bf233c1  /tmp/opencode/HO-STRATA-022/bitcmp/layers-off.bin
+06b96b600d60f9181b942a72719bf9b573c137791e0fc19e50f3b6684bf233c1  /tmp/opencode/HO-STRATA-022/bitcmp/layers-on.bin
+/tmp/opencode/HO-STRATA-022/bitcmp/transcript-off.txt:gen: 8913 13 185 40619 317 254 6077 280 7239 13 185 40619 317 254 6077 280
+/tmp/opencode/HO-STRATA-022/bitcmp/transcript-on.txt:gen: 8913 13 185 40619 317 254 6077 280 7239 13 185 40619 317 254 6077 280
+end: 2026-12-12T13:59:56Z

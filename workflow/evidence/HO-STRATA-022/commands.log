@@ -1,0 +1,132 @@
+# commands.log — HO-STRATA-022 (DeepSeek performance fix: LM-head residency + fused decode)
+
+All engine commands run from `/home/kupipi/Documents/git/strata` with
+`LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib` (the wrapper sets it). Oracle commands
+run from the same cwd with `LD_LIBRARY_PATH=/tmp/opencode/llama-ref/build/bin`.
+Bundle commands run from `/home/kupipi/Documents/git/gfx1150-inference`.
+Captures write to `/tmp/opencode/HO-STRATA-022` first; the bundle receives
+copies only at commit time (DEC-055). Non-zero-exit commands are joined with
+`;`, never `&&`.
+
+Strata branch `strata-022-perf-fix`, cut from `strata-021-attn-scores`
+@ `23b4ba47be156f84a5edbc0f0411f37ea53cc58b` (tree clean). Step A commit
+`d7ab58ab4`, Step B commit `87dfb9130`. Workflow branch `wp/strata-022-perf-fix`
+@ base `main` `1b177b4`, handoff commit `f57c7e5`.
+
+```bash
+# ---------------------------------------------------------------- environment / pins
+cd /home/kupipi/Documents/git/strata
+uname -r                 # 7.0.0-42-generic
+python3 --version        # Python 3.14.10
+hipcc --version          # ROCm 10.1 (/opt/rocm/core-10.1), AMD clang
+cmake --version          # 3.28.3
+gcc --version            # 13.3.0
+nproc                    # 24
+git checkout -b strata-022-perf-fix 23b4ba47b   # "Switched to a new branch"; porcelain 0
+sha256sum build-deepseek/strata build-hip/strata /tmp/opencode/oracle_s5
+#   32ca569e97e5f366084c5f60c146399c4b7bcff2f6ecc99ecf3b99d194fb32c3  build-deepseek/strata (= HO-021 post-fix pin)
+#   d58ee2398596d1a100c15d5b9459e24bd86854cb5e5fb7ce88dbc6c7ed9f5858  build-hip/strata (never rebuilt)
+#   a9575ffd3ae6bde3126b39c1e17b72264dff3169b23c8a1070976d57f691d169  /tmp/opencode/oracle_s5 (= HO-016 pin)
+sha256sum <PACK>                                          # f00ecd83… (Q4_K_M, handoff input)
+sha256sum workflow/evidence/HO-STRATA-017/prompts/prompt_512.tokens prompt_2048.tokens
+#   184bd6ed… (= committed pin), bf7353bc…
+git show 23b4ba47b:src/deepseek/ds_engine.cu | sha256sum    # 97ff341b…
+git show 23b4ba47b:src/deepseek/ds_f32_matvec.cu | sha256sum# 23cfdcd6…
+git show 23b4ba47b:src/deepseek/ds_kernels.cu | sha256sum   # 5e2c3a68…
+cp build-deepseek/strata /tmp/opencode/HO-STRATA-022/bin/strata-before-32ca569e   # pinned baseline
+sha256sum /tmp/opencode/HO-STRATA-022/bin/strata-before-32ca569e                  # 32ca569e… identical
+# -> artifacts/env.txt (env-pins.txt capture)
+
+dmesg -T > /tmp/opencode/HO-STRATA-022/dmesg-session-before.txt   # exit 0, 1827 lines
+/usr/bin/amd-smi metric -g 0 -m | grep -E "USED_GTT|TOTAL_GTT"    # USED_GTT 91 MB, TOTAL_GTT 47073 MB
+
+# ---------------------------------------------------------------- S6-method wrapper (staged copy)
+# walltime_run.py (HO-017, committed) copied to
+# /tmp/opencode/HO-STRATA-022/scripts/walltime_run_pinned.py with ONE line
+# changed: BIN honours $STRATA_BIN (so before-runs stay pinned to the baseline
+# binary across the rebuild). diff = single line, recorded in scripts/wrapper-diff.txt.
+# profiled_run.sh (HO-020, committed) copied likewise (BIN_OVERRIDE, one line).
+
+# ---------------------------------------------------------------- BEFORE queue (baseline 32ca569e)
+bash scripts/before_measure.sh    # staged /tmp; GPU-serial; start 2026-12-12T05:4xZ
+# STRATA_BIN=/tmp/opencode/HO-STRATA-022/bin/strata-before-32ca569e
+# python3 scripts/walltime_run_pinned.py warm64 5 64 p1 runs/before    (discarded, per S6)
+# pairs A{i} 5 1 p1 / B{i} 5 64 p1, i=1..3
+# p512  512 1 prompts/prompt_512.tokens ; p2048 2048 1 prompts/prompt_2048.tokens
+# -> runs/before/runs.tsv (raw walls below), *.transcript.txt, *.time.txt
+#    warm64 102.606 (discarded)
+#    A1 23.088  B1 81.151  -> 63/(81.151-23.088) = 1.085 tok/s
+#    A2  8.353  B2 77.215  -> 63/(77.215- 8.353) = 0.915
+#    A3  6.513  B3 78.026  -> 63/(78.026- 6.513) = 0.881
+# BEFORE decode median (of record): 0.915 tok/s; GNU-time Elapsed cross-check agrees to 3 digits
+# (A1 is the first A-run after warm64 and carries page-cache/allocator warm-up; S6 saw the same
+#  pattern and the method is median-of-3 — pairs are reported raw, exactly as S6 §1a decision.)
+
+# ---------------------------------------------------------------- Step A (d7ab58ab4)
+# load_model(): quantised output.weight is dequantised ONCE at load into a
+# resident f32 buffer (same D::dequant_to_f32 whole-tensor call the per-token
+# path used), quantised copy freed, Weight flips to ggml_type=0 -> matvec
+# takes the unchanged f32_matvec_raw path. Bit-exact by construction; ~839 MB
+# resident (+GTT, recorded in envelope).
+git add src/deepseek/ds_engine.cu; git commit   # -> d7ab58ab4
+
+# ---------------------------------------------------------------- Step B (87dfb9130)
+# ds_f32_matvec.cu/.cuh: ds_fused_supported()/ds_fused_matvec() — one thread
+# per output row (k_f32_matvec geometry), decode expressions transcribed
+# verbatim per element from group32<TYPE> (dequant_bf16.cu:21-156) for the
+# pack's quant types {6,8,12,14}; no reassociation. ds_engine.cu:
+# matvec/matvec_slice prefer the fused form when supported; STRATA_DS_FUSED=0
+# restores the two-pass path IN THE SAME BINARY (same-build A/B).
+# Folded into the already-listed ds_f32_matvec.cu: cmake/strata_gpu_engine.cmake
+# enumerates sources, so a new .cu would touch cmake — out of scope; avoided.
+git add src/deepseek/ds_f32_matvec.cu src/deepseek/ds_f32_matvec.cuh src/deepseek/ds_engine.cu
+git commit   # -> 87dfb9130
+
+# ---------------------------------------------------------------- AC-1 build (first pass, -j1 during p2048)
+time cmake --build build-deepseek --target strata model_family_test gguf_geometry_test -j1   # exit 0, 6.1 s
+grep "Building HIP object" build-j1.log   # ds_engine.cu.o, ds_f32_matvec.cu.o
+sha256sum build-deepseek/strata   # ffcae159… (A+B binary, first revision)
+# Step B kernel then restructured pre-measurement: per-element header recompute
+# (a per-element call form) -> group-structured ds_row_dot (group32's loop shape:
+# header once per 32-group, elements in index order). Same expressions per value;
+# fewer LSU ops. Amended into the Step B commit (private branch, no build run
+# against the old form except this syntax check): B tip -> 9e12096de.
+cmake --build build-deepseek --target strata -j1   # exit 0; binary de2d7744… (restructured)
+# -> artifacts/ac1-build.txt (final -j24 rebuild recorded below)
+
+# ---------------------------------------------------------------- before-p512/p2048 (complete before-queue)
+# p512  319.171 s, transcript 'gen: 280'
+# p2048 1197.952 s, transcript 'gen: 7239'   # slope before = 1536/(1197.952-319.171) = 1.748 tok/s
+# BEFORE decode median (63/Δ, pairs 1.085/0.915/0.881) = 0.915 tok/s  (A1 inflates pair 1; median of record)
+
+# ---------------------------------------------------------------- AC-7 attempt 1 (INVALID, recorded)
+bash scripts/ac7_attention.sh   # first version: BIN_OVERRIDE was a plain shell
+# assignment, not exported -> profiled_run received the DEFAULT tree binary
+# (de2d7744…, the A+B build) — wrong binary for the S21-baseline measure.
+# Wall 77.725 s; kept for transparency as artifacts/ac7-invalid-treebinary/
+# (stats + meta). The corrected rerun below is the AC-7 evidence.
+# Lesson noted: pinned-binary overrides must be exported, not just assigned.
+
+# ---------------------------------------------------------------- AC-7 rerun (correct, pinned baseline)
+bash scripts/ac7_attention.sh   # export BIN_OVERRIDE=$S/bin/strata-before-32ca569e (32ca569e…)
+# label=p1024 n_prompt=1024 max_new=1 exit=0 wall_s=648.460   (2026-12-13T01:47Z -> 01:59:54Z)
+printf '%s' "$TOK1024" | sha256sum   # 01b9d4e96391b0a5c1070df9522ef4d58b48f3d77107969db249340498678435 (= HO-020 pin)
+python3 scripts/kernel_share.py ac7/rocp/p1024_kernel_stats.csv 648.460 "S21 baseline 32ca569e @ p1024"
+# -> artifacts/ac7/kernel-share-p1024-S21.txt
+#   k_mha_decode: 6.253 s = 0.99 %ksum = 0.96 %wall (28,700 calls, avg 0.218 ms)
+#   [HO-020 pre-021: 842.531 s = 54.6 %wall, avg 29.36 ms — same 28,700 dispatches]
+#   Dispatch counts are IDENTICAL to HO-020's p1024 run (726,726 / 505,326 / 27,677 /
+#   86,101 / 80,976 / 28,700) — same workload shape; attention kernel time collapsed
+#   135x by the S21 fix; block GEMV+dequant is now ~95% of wall.
+
+# ---------------------------------------------------------------- full rebuild + gate probes (after-queue stage 1)
+cmake --build build-deepseek --target strata model_family_test gguf_geometry_test -j"$(nproc)"   # exit 0
+sha256sum build-deepseek/strata   # SHA_AFTER (A+B final); -> artifacts/sha-after-build.txt
+OUT=/tmp/opencode/HO-STRATA-022/probe-on  bash workflow/evidence/HO-STRATA-019/scripts/gate_regress.sh   # exit 0
+#   TOKEN GATE: PASS (0/48); signed refs 3/3; HO-016 stored lines 3/3; gate_check exit 0
+OUT=/tmp/opencode/HO-STRATA-022/probe-off STRATA_DS_FUSED=0 bash workflow/evidence/HO-STRATA-019/scripts/gate_regress.sh   # exit 0
+#   TOKEN GATE: PASS (0/48); same verdicts; engine transcripts p1/p2/p3 on-vs-off: IDENTICAL (cmp ×3)
+bash scripts/bit_compare.sh   # exit 0
+#   logits (16x102400 f32) fused-off vs ON: cmp exit 0, sha a5f06c6a… == a5f06c6a…
+#   layers (21x29x2048 f32):                cmp exit 0, sha 06b96b60… == 06b96b60…
+#   -> VALUE-LEVEL parity of the fused path through 28 layers (not just argmax stability)

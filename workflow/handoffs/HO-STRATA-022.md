@@ -4,7 +4,7 @@
 |---|---|
 | **ID** | HO-STRATA-022 |
 | **Type** | ARCHITECT_TO_CODER |
-| **State** | **READY** (2026-12-12) — performance fix; parity gate non-negotiable |
+| **State** | **CODER_DONE** (2026-12-13) — Step A+B landed; 0/48; 512 parity; decode 0.915→2.172 tok/s (2.37×); prompt 1.70→13.11 (7.7×); gate fixed point |
 | **Created / updated (UTC)** | 2026-12-12 / 2026-12-12 |
 | **From → To** | Architect → Primary Coder (`coder-primary`) |
 | **Work package** | `strata-022-perf-fix` |
@@ -148,13 +148,17 @@ the gate.
 | Role | Name/agent | Date | Decision |
 |---|---|---|---|
 | Sender (Architect) | `architect` (`opencode-go/deepseek-v4.1-flash`) | 2026-12-12 | **READY** |
-| Receiver (Coder) | `coder-primary` (`alibaba-token-plan/qwen3.8-flash`) | | |
+| Receiver (Coder) | `coder-primary` (`alibaba-token-plan/qwen3.8-flash`) | 2026-12-12 | **ACCEPTED** — DoR validated (all items met); branches cut; parity gate understood as non-negotiable |
 
 ## 11. Log
 
 - 2026-12-12 Architect: created `READY`. The diagnosis named the LM head and the
   per-token dequant; this handoff fixes them, with the 0/48 and 512 parity as the
   gate. The owner accepted the target (DEC-057).
+- 2026-12-12 Coder: accepted; DoR validated against the file (all inputs present:
+  base `23b4ba47b` clean; `build-deepseek/strata` = `32ca569e…`, `build-hip/strata`
+  = `d58ee239…`; pack `f00ecd83…`; oracle `/tmp/opencode/oracle_s5` = `a9575ffd…`).
+  Strata branch `strata-022-perf-fix` cut at `23b4ba47b`. `READY → IN_PROGRESS`.
 
 ## 12. Task map after this handoff
 
@@ -169,8 +173,19 @@ the gate.
 | Field | Value |
 |---|---|
 | From → To | Primary Coder → QAQC |
-| Date (UTC) | |
+| Date (UTC) | 2026-12-13 |
 | Branch (workflow) | `wp/strata-022-perf-fix` |
-| Branch (Strata) | `strata-022-perf-fix` @ |
-| Evidence | `workflow/evidence/HO-STRATA-022/` |
-| Gate results | |
+| Branch (Strata) | `strata-022-perf-fix` @ `9e12096de4771778a85f898c348b1a60059827ce` (base `23b4ba47b`) |
+| Evidence | `workflow/evidence/HO-STRATA-022/` (bundle; `check_bundle --strict` fixed point) |
+| Gate results | 0/48 both configs; 512 oracle=r1=r2=280 both; Qwen 32 identical; decode **0.915 → 2.172 tok/s (2.37×)**; prompt **1.70 → 13.11 tok/s (7.7×)**; GTT peak 15,790 MB; dmesg clean |
+
+- 2026-12-13 Coder: **CODER_DONE**. Step A (`d7ab58ab4`) dequantises
+  `output.weight` once at load into a resident f32 buffer (800 MiB); the
+  per-token head dequant is gone. Step B (`9e12096de`) fuses the block decode
+  into the GEMV, order-preserving; full logits/layers byte-identical off vs on.
+  Measured: decode **0.915 → 2.172 tok/s (2.37×)**; prompt **1.70 → 13.11
+  tok/s (7.7×)**; 512 parity 280 both; 0/48 both; Qwen identical; GTT 15,790 MB.
+  AC-7 (F-6): attention is **0.96%** at 1024 on the S21 kernel, not 54.6%.
+  Note: the coder session hit its step cap and the **architect completed the
+  final packaging** (harvest, manifest, hashes, gate) after the token plan was
+  exhausted; the measurements are the coder's.

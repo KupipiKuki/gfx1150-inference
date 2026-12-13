@@ -1,0 +1,30 @@
+== build start: 2026-12-12T13:56:09Z
+build exit 0 -> build-after.log
+de2d7744cc222402e161eba93fb8b3f004685c76a421fcaa8fbf1ae8a7f09c03  build-deepseek/strata
+e12fa2273f80e5bbf459fe616dfbfe2fe12474f458fec045ce4e1f19866046cb  build-deepseek/model_family_test
+af8a8360478c9badc07d1b3d79afbde6fb6907ca92e1dffa0fba9c1e7d35235e  build-deepseek/gguf_geometry_test
+d58ee2398596d1a100c15d5b9459e24bd86854cb5e5fb7ce88dbc6c7ed9f5858  build-hip/strata
+probe-on exit 0
+P1 == HO-STRATA-010 run1.txt reference line: yes
+fresh engine AND oracle lines identical to the stored HO-016 artifacts: 3/3
+TOKEN GATE: PASS (0/48)
+gate_check exit: 0
+probe-off exit 0
+P1 == HO-STRATA-010 run1.txt reference line: yes
+fresh engine AND oracle lines identical to the stored HO-016 artifacts: 3/3
+TOKEN GATE: PASS (0/48)
+gate_check exit: 0
+cmp probe-on vs probe-off engine transcripts:
+  p1 identical
+  p2 identical
+  p3 identical
+bit_compare exit 0  (2026-12-12T13:59:56Z)
+cmp layers: exit 0
+a5f06c6afb3394253b64caa75101d68d74e777f2ea7009cfab19b79727406518  /tmp/opencode/HO-STRATA-022/bitcmp/logits-off.bin
+a5f06c6afb3394253b64caa75101d68d74e777f2ea7009cfab19b79727406518  /tmp/opencode/HO-STRATA-022/bitcmp/logits-on.bin
+06b96b600d60f9181b942a72719bf9b573c137791e0fc19e50f3b6684bf233c1  /tmp/opencode/HO-STRATA-022/bitcmp/layers-off.bin
+06b96b600d60f9181b942a72719bf9b573c137791e0fc19e50f3b6684bf233c1  /tmp/opencode/HO-STRATA-022/bitcmp/layers-on.bin
+/tmp/opencode/HO-STRATA-022/bitcmp/transcript-off.txt:gen: 8913 13 185 40619 317 254 6077 280 7239 13 185 40619 317 254 6077 280
+/tmp/opencode/HO-STRATA-022/bitcmp/transcript-on.txt:gen: 8913 13 185 40619 317 254 6077 280 7239 13 185 40619 317 254 6077 280
+end: 2026-12-12T13:59:56Z
+end: 2026-12-12T13:59:56Z
