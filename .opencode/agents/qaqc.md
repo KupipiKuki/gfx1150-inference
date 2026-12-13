@@ -2,7 +2,7 @@
 description: QAQC — independent review, reports only, no code modifications
 mode: subagent
 steps: 80
-model: alibaba-token-plan/glm-5.3
+model: opencode/nemotron-3.5-super-vl-free
 permissions:
   - action: edit
     resource: "*"

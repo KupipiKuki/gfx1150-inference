@@ -1,7 +1,7 @@
 # Model selection policy
 
 **Status:** adopted 2026-11-15 · **all five roles assigned (2026-12-04)**:
-architect `deepseek-v4.1-flash`, auditor `qwen4-max`, QAQC
+architect `deepseek-v4.1-flash`, auditor `big-pickle`, QAQC
 `glm-5.3-flash`, coder-primary `qwen3.8-flash` (alibaba-token-plan),
 coder-secondary `qwen3.8-flash` (opencode-go). **WAIVER-001 is retired**: the
 auditor moved to a different family. `check_model_policy.py --strict` returns
@@ -44,10 +44,10 @@ provider’s model; the family rule is what matters.
 | Role | Model (`provider/model#variant`) | Exclusive? | Why |
 |---|---|---|---|
 | **Architect** | `opencode-go/deepseek-v4.1-flash` | **yes** | planning/orchestration; DeepSeek family exclusive |
-| **Auditor** | `alibaba-token-plan/qwen4-max` | **yes** | independent family (`qwen4`); owner-selected 2026-12-11 (R3) |
-| **coder-primary** | `alibaba-token-plan/qwen3.8-flash` | no | code-tuned; token-plan seat (DEC-049 closure) |
-| **coder-secondary** | `alibaba-token-plan/qwen3.8-flash` | no | cheap/fast; token-plan seat (DEC-054) |
-| **QAQC** | `alibaba-token-plan/glm-5.3` | no | reviewer; different family from both coders (DEC-054) |
+| **Auditor** | `opencode/big-pickle` | **yes** | free fallback (`big`); qwen4-max unavailable until 2026-12-27 (DEC-058, R3 fallback) |
+| **coder-primary** | `opencode/mimo-v2.6-flash-free` | no | free fallback (DEC-058); token plan exhausted |
+| **coder-secondary** | `opencode/mimo-v2.6-flash-free` | no | free fallback (DEC-058) |
+| **QAQC** | `opencode/nemotron-3.5-super-vl-free` | no | free fallback (DEC-058); differs from the coders |
 
 **Status: APPLIED (2026-11-29).** Every role has an explicit `model` in its
 agent file: architect `opencode-go/deepseek-v4.1-flash`, auditor
@@ -158,11 +158,11 @@ mode with unassigned roles.
 ## 6. Current state
 
 - **Architect:** `opencode-go/deepseek-v4.1-flash` — applied 2026-11-29 (DEC-052).
-- **Auditor:** `alibaba-token-plan/qwen4-max` — applied 2026-12-11 (DEC-056);
-  family `qwen4`, exclusive; WAIVER-001 retired.
-- **QAQC:** `alibaba-token-plan/glm-5.3` — applied 2026-12-04 (DEC-054).
-- **coder-primary:** `alibaba-token-plan/qwen3.8-flash` — applied (DEC-049).
-- **coder-secondary:** `alibaba-token-plan/qwen3.8-flash` — applied 2026-12-04 (DEC-054).
+- **Auditor:** `opencode/big-pickle` — free fallback 2026-12-13 (DEC-058);
+  qwen4-max returns 2026-12-27. WAIVER-001 retired.
+- **QAQC:** `opencode/nemotron-3.5-super-vl-free` — applied 2026-12-13 (DEC-058).
+- **coder-primary:** `opencode/mimo-v2.6-flash-free` — applied 2026-12-13 (DEC-058).
+- **coder-secondary:** `opencode/mimo-v2.6-flash-free` — applied 2026-12-13 (DEC-058).
 - `check_model_policy.py --strict` → **PASS** (R1, R2, R4, R6).
 - **R3 note:** the auditor is the strongest reasoning model the owner has
   available on `opencode-go` (`minimax-m3.1-flash`). R3 is a human decision; if
