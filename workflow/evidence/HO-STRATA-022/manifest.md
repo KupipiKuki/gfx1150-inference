@@ -79,8 +79,9 @@ this measured profile; no promise of 2–3×.**
 **Step A (LM-head residency).** `output.weight` (Q6_K, 102,400×2048) dequantised
 **once at load** into a resident f32 buffer (800 MiB); every transcript prints
 the residency line; the per-token head dequant is gone. Budget (16-token trace):
-`k_f32_matvec` **14,905 → 583** calls; the dequant class **10,354 → 0** (the
-fused path is 10,332 `k_ds_fused_matvec` calls).
+`k_f32_matvec` **14,905 → 583** calls; the dequant class **10,354 → 22** (residual
+one-off load-time calls; no per-token head dequant; the fused path is 10,332
+`k_ds_fused_matvec` calls).
 
 **Decode (median of 3 pairs, S6 method):**
 
