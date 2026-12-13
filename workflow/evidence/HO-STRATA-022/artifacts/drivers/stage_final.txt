@@ -1,0 +1,4 @@
+ac7-rerun exit 0  (2026-12-13T01:59:54Z)
+after-off exit 0  (2026-12-13T02:36:31Z)
+after-on exit 0  (2026-12-13T02:43:30Z)
+tail: option used in invalid context -- 2

@@ -10,6 +10,7 @@ f534106e5f207ae65f6da083e10ecd8fd0b69deb93f4d282fdece9efd181fc2f  workflow/evide
 e4acc0d8a8d243dc3c293f171fddde322997ac11dfb3b2676301a2448b16e94f  workflow/evidence/HO-STRATA-022/artifacts/drivers/probe-driver.txt
 e5fad8ade59c26a3d7d2e73ba26437483112f28ff1bace067c37ea07cf3f30e9  workflow/evidence/HO-STRATA-022/artifacts/drivers/probe-off-driver.txt
 e5fad8ade59c26a3d7d2e73ba26437483112f28ff1bace067c37ea07cf3f30e9  workflow/evidence/HO-STRATA-022/artifacts/drivers/probe-on-driver.txt
+5ff94cc614803fe777aff07e5bb94e15f0f930b7afbc839bfa26acda7322f32d  workflow/evidence/HO-STRATA-022/artifacts/drivers/stage_final.txt
 2dc144ef46143eb2f117eebc2da652558aa8149710382afbc90d1c697cb66481  workflow/evidence/HO-STRATA-022/artifacts/qwen-diff.txt
 d66cf4606974589d85738a7e9aa1b32741d7c5809e4eb1ba5d8a9e6f7b46d49e  workflow/evidence/HO-STRATA-022/artifacts/qwen-final.ids
 692d7bd834a6961b134d4c339da235e19c1ea4d55148f5859aa2bd08d6a0cfc0  workflow/evidence/HO-STRATA-022/artifacts/runs/after-off/A1.time.txt
@@ -81,6 +82,6 @@ d41b6adbac7721e88db171ee6c3d7832000b92835838d0aabfeded2e3a27cd42  workflow/evide
 50aebe0fb0d3a8f80ad5a8bcdbbb01d23bbd69ff4ed03297a2963400b383fa99  workflow/evidence/HO-STRATA-022/scripts/stage_final.sh
 55e06fd5be9f38002876717753e90fe2aceff9fff17344377ce9a861dd8edb03  workflow/evidence/HO-STRATA-022/scripts/stage_next.sh
 1dd64b6fb84fd5f6f9e70ebe386a7c01360315b7f3cbd232d3d388544223ecad  workflow/evidence/HO-STRATA-022/scripts/walltime_run_pinned.py
-35f0e559c120ca78a556b39c55c80f449593c5879ccd0b8d797a71fd74783268  workflow/evidence/HO-STRATA-022/test-output.txt
+bda982659de1ba95cca2106740c3df0fe390a140f2da6de56cc4541218a3ea8f  workflow/evidence/HO-STRATA-022/test-output.txt
 d66cf4606974589d85738a7e9aa1b32741d7c5809e4eb1ba5d8a9e6f7b46d49e  workflow/evidence/HO-STRATA-007/artifacts/generated-token-ids.txt
 b61da3fa0e50f8c0dac24dae61691877703265027509c26c526e04db08b8a9a4  workflow/evidence/HO-STRATA-010/artifacts/runs/run1.txt

@@ -127,7 +127,7 @@ argv: rocprofv3 --output-format csv --kernel-trace --stats -d /tmp/opencode/HO-S
 cwd=/home/kupipi/Documents/git/strata  LD_LIBRARY_PATH=/opt/rocm/core-10.1/lib  CPU_AFFINITY=none
 profiled_run exit 0  end: 2026-12-13T01:59:54Z
 
-===== artifacts/drivers/stage_final.out =====
+===== artifacts/drivers/stage_final.txt =====
 ac7-rerun exit 0  (2026-12-13T01:59:54Z)
 after-off exit 0  (2026-12-13T02:36:31Z)
 after-on exit 0  (2026-12-13T02:43:30Z)
