@@ -1540,3 +1540,24 @@ in the conservative direction. The same correction applies to
   path needs a smaller Qwen4 GGUF and Strata family support — a project
   (the local-seat pilot), not a seat substitution.
 - **Affected:** `.opencode/agents/*`, `MODEL_POLICY.md` §3/§6, HO-022.
+
+## DEC-059 — Free tier exhausted too: seats return to `opencode-go`
+
+- **Date:** 2026-12-14
+- **Context:** the `alibaba-token-plan` quota is exhausted until 2026-12-27
+  (DEC-058); the free `opencode` tier was used for the HO-022 QAQC and then
+  hit its own limit ("Free usage limit reached. This workspace has OpenCode
+  Go"). The architect runs on `opencode-go`, which is available.
+- **Decision:** the seats return to the known-good `opencode-go` map:
+  1. **coder-primary / coder-secondary** `opencode-go/qwen3.8-flash`.
+  2. **QAQC** `opencode-go/glm-5.3-flash`.
+  3. **Auditor** `opencode-go/minimax-m3.1-flash`.
+  4. **Architect** `opencode-go/deepseek-v4.1-flash` (unchanged).
+- **Policy check:** `check_model_policy.py --strict` → **PASS**. Families:
+  deepseek (architect), qwen3.8 (coders), glm (QAQC), minimax (auditor).
+- **Cost:** `opencode-go` is metered (unlike the token plan). The per-iteration
+  usage checkpoint (DEC-052) applies; each iteration reports the delta.
+- **Sequencing:** the token plan returns 2026-12-27; restore the token-plan
+  seats then if the owner wishes. The local Qwen4 path remains a project, not a
+  seat substitution.
+- **Affected:** `.opencode/agents/*`, `MODEL_POLICY.md` §3/§6, HO-022.

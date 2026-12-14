@@ -2,7 +2,7 @@
 description: Primary coder — implements an assigned work package under a handoff contract
 mode: subagent
 steps: 120
-model: opencode/mimo-v2.6-flash-free
+model: opencode-go/qwen3.8-flash
 permissions:
   - action: edit
     resource: "*"

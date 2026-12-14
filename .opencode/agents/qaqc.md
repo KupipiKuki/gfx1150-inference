@@ -2,7 +2,7 @@
 description: QAQC — independent review, reports only, no code modifications
 mode: subagent
 steps: 80
-model: opencode/nemotron-3.5-super-vl-free
+model: opencode-go/glm-5.3-flash
 permissions:
   - action: edit
     resource: "*"
