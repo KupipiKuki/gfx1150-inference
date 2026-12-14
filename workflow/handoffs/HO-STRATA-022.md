@@ -4,7 +4,7 @@
 |---|---|
 | **ID** | HO-STRATA-022 |
 | **Type** | ARCHITECT_TO_CODER |
-| **State** | **CODER_DONE** (2026-12-13) — Step A+B landed; 0/48; 512 parity; decode 0.915→2.172 tok/s (2.37×); prompt 1.70→13.11 (7.7×); gate fixed point |
+| **State** | **DONE** (2026-12-14, **SIGNED**) — decode 0.915→2.172 tok/s (2.37×); prompt 1.704→13.105 (7.7×); 0/48; 512 parity; gate 97/0. Approval `workflow/handoffs/HO-022-APPROVAL.md`; see §11, §13, §14 |
 | **Created / updated (UTC)** | 2026-12-12 / 2026-12-12 |
 | **From → To** | Architect → Primary Coder (`coder-primary`) |
 | **Work package** | `strata-022-perf-fix` |
@@ -189,3 +189,16 @@ the gate.
   Note: the coder session hit its step cap and the **architect completed the
   final packaging** (harvest, manifest, hashes, gate) after the token plan was
   exhausted; the measurements are the coder's.
+
+## 14. Sign-off — SIGNED (2026-12-14)
+
+- **QAQC:** PASS (`opencode/nemotron-3.5-super-vl-free`) — pins, 97/0, 512 280,
+  0/48, Qwen, one A/B pair (2.232), bit-identical, apply-check.
+- **Audit:** PASS (`opencode-go/minimax-m3.1-flash`) — own A/B pair (2.245),
+  both tree identities, bit-identical dumps, 88/88 hashes, 97/0 fixed point.
+- **Result:** decode **0.915 → 2.172 tok/s (2.37×)**; prompt **1.704 → 13.105
+  tok/s (7.7×)**; attention **0.96%** at 1024 on S21 (not 54.6%).
+- **Conditions:** C-1 seat caveat (DEC-058/059); C-2 residual 839 MB scratch;
+  C-3 S21 C-2 carried; C-4 architect-completed packaging; C-5 evidence-coverage
+  gaps and the cleaned oracle binary (reference lines in HO-016).
+- **Merge:** PR to `main`; Strata `strata-022-perf-fix` @ `9e12096de`.
