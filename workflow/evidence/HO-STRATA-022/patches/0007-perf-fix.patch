@@ -1,0 +1,359 @@
+From d7ab58ab4e9c6da1024e406f0a1df7d98ccdf524 Mon Sep 17 00:00:00 2001
+From: KupipiKuki <masterkookus@gmail.com>
+Date: Sat, 12 Dec 2026 08:23:45 -0500
+Subject: [PATCH 1/2] =?UTF-8?q?HO-STRATA-022:=20Step=20A=20=E2=80=94=20LM-?=
+ =?UTF-8?q?head=20residency=20(output.weight=20dequantised=20once=20at=20l?=
+ =?UTF-8?q?oad)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+What: in load_model(), a quantised output.weight is dequantised ONCE into a
+resident device f32 buffer (same D::dequant_to_f32 kernel call as the removed
+per-token path, row0=0 rows=n_out cols=n_in) and the Weight flips to
+ggml_type=0, so the LM-head matvec takes the f32_matvec_raw branch.  The
+quantised copy is freed at load.  Cost: n_in*n_out*4 = 838,860,800 B (~839 MB)
+GTT on this pack, recorded in the envelope evidence.
+
+Why: HO-020 measured the LM head as 43.4% of every generated token
+(146.8 ms Q6_K dequant re-materialising 102,400x2048 f32 EVERY token +
+345.8 ms f32 GEMV).  With residency the per-token dequant disappears; the
+GEMV runs against the resident buffer instead of the scratch.
+
+Bit-exactness: values identical (same kernel, same whole-tensor slice); the
+GEMV and its per-row serial accumulation order are unchanged (same
+k_f32_matvec).  Parity gate (0/48 at 16, 512-token 280==280, Qwen 32 IDs,
+determinism) is the acceptance evidence; see workflow/evidence/HO-STRATA-022/.
+
+Limits: src/deepseek/** only; no build-hip rebuild; weight_scratch sizing
+unchanged; tied-output path unaffected; no perf claim beyond the measured
+S6-method profile (documented in the handoff evidence).
+---
+ src/deepseek/ds_engine.cu | 33 +++++++++++++++++++++++++++++++--
+ 1 file changed, 31 insertions(+), 2 deletions(-)
+
+diff --git a/src/deepseek/ds_engine.cu b/src/deepseek/ds_engine.cu
+index d4c397b33..a257e445f 100644
+--- a/src/deepseek/ds_engine.cu
++++ b/src/deepseek/ds_engine.cu
+@@ -268,10 +268,39 @@ static bool load_model(const std::string& path, Model& m, std::string& err) {
+     m.output_norm = upload_f32(gm, "output_norm.weight");
+ 
+     {
++        // HO-STRATA-022 (A): LM-head residency.  Today `output.weight` arrives
++        // quantised and is dequantised into `weight_scratch` EVERY generated
++        // token by matvec()'s quantised branch (146.8 ms/token on the S6
++        // profile, HO-STRATA-020 call-site budget).  Dequantise it ONCE here
++        // into a resident f32 buffer instead: the same device dequant kernel
++        // (D::dequant_to_f32, whole tensor row0=0 rows=n_out) on the same
++        // payload produces the same f32 values, and matvec() then takes its
++        // ggml_type==0 branch — the same f32_matvec_raw, the same
++        // accumulation order as before.  Bit-exact by construction; the
++        // per-token head dequant disappears.  Cost: n_in*n_out*4 bytes of
++        // resident memory (102,400 x 2048 -> ~839 MB on this pack), recorded
++        // in the GTT/RSS envelope.
+         size_t shard = 0;
+         const strata::TensorInfo* t = gm.find("output.weight", &shard);
+-        if (t) m.output = upload_weight(gm, "output.weight");
+-        else m.output_tied = true;
++        if (t) {
++            m.output = upload_weight(gm, "output.weight");
++            if (m.output.ggml_type != 0) {
++                const int qt = m.output.ggml_type;
++                void* q = m.output.d;
++                float* f32 = nullptr;
++                CK(cudaMalloc(&f32, (size_t) m.output.n_in * (size_t) m.output.n_out * 4));
++                D::dequant_to_f32(qt, q, 0, m.output.n_out, m.output.n_in, f32, nullptr);
++                CK(cudaDeviceSynchronize());  // legacy default stream: complete before any later stream uses the buffer
++                CK(cudaFree(q));              // the quantised copy is no longer referenced
++                m.output.d = f32;
++                m.output.ggml_type = 0;  // now a resident f32 weight
++                std::fprintf(stderr,
++                             "strata-deepseek: LM head residency: output.weight (type %d) dequantised ONCE at load into "
++                             "resident f32 %dx%d (%.1f MB); no per-token head dequant\n",
++                             qt, m.output.n_in, m.output.n_out,
++                             (double) m.output.n_in * m.output.n_out * 4 / (1024.0 * 1024.0));
++            }
++        } else m.output_tied = true;
+     }
+ 
+     m.layers.resize((size_t) m.g.n_layers);
+-- 
+2.43.0
+
+
+From 9e12096de4771778a85f898c348b1a60059827ce Mon Sep 17 00:00:00 2001
+From: KupipiKuki <masterkookus@gmail.com>
+Date: Sat, 12 Dec 2026 08:27:15 -0500
+Subject: [PATCH 2/2] =?UTF-8?q?HO-STRATA-022:=20Step=20B=20=E2=80=94=20fus?=
+ =?UTF-8?q?ed=20block=20decode=20in=20the=20GEMV=20(stretch,=20parity-gate?=
+ =?UTF-8?q?d)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+What: ds_f32_matvec gains ds_fused_supported()/ds_fused_matvec(): one kernel
+that decodes each quantised GGUF block inline and accumulates the row, one
+thread per output row mirroring k_f32_matvec's launch geometry (256 threads,
+grid = ceil(rows/256)) and its exact serial accumulation order.  The decode
+expressions for types Q5_0/Q8_0/Q4_K/Q6_K (the quant types this pack carries)
+are transcribed verbatim, per element and in operand order, from group32<TYPE>
+in src/kernels/cuda/dequant_bf16.cu — the kernel the separate dequant pass
+runs on this host — so decoded values are bit-identical to the scratch the GEMV
+used to read.  No reassociation: the per-row sum stays a single lane over
+i = 0..n_in-1.  matvec()/matvec_slice() prefer the fused form for supported
+types; anything else (and STRATA_DS_FUSED=0) falls back to the unchanged
+two-pass path, so one binary measures both.
+
+Why: HO-020 measured the per-call dequant-to-scratch round trip at 33.1% of
+wall (376 ms/position).  Fusing removes the scratch write + read entirely: the
+GEMV streams the quantised bytes (~1/4..1/6 of the f32 volume) instead.
+
+Parity: AC-5 — the gate (0/48 at 16, 512-token 280==280, Qwen 32 IDs,
+determinism, full-transcript equality fused-on vs fused-off) is the acceptance
+evidence in workflow/evidence/HO-STRATA-022/; if it fails this commit is
+reverted and Step A ships alone.
+
+Limits: src/deepseek/** only (folded into the already-listed ds_f32_matvec.cu
+so no cmake change is needed); LM head keeps Step A residency (its f32 GEMV is
+unchanged); no perf claim beyond the measured profile.
+---
+ src/deepseek/ds_engine.cu      |  25 +++++-
+ src/deepseek/ds_f32_matvec.cu  | 141 +++++++++++++++++++++++++++++++++
+ src/deepseek/ds_f32_matvec.cuh |  17 ++++
+ 3 files changed, 182 insertions(+), 1 deletion(-)
+
+diff --git a/src/deepseek/ds_engine.cu b/src/deepseek/ds_engine.cu
+index a257e445f..a00dd82c4 100644
+--- a/src/deepseek/ds_engine.cu
++++ b/src/deepseek/ds_engine.cu
+@@ -142,10 +142,29 @@ static Weight upload_weight(const strata::GgufModel& gm, const std::string& name
+     return w;
+ }
+ 
++// HO-STRATA-022 (B): fused decode+GEMV switch.  On by default (it is the
++// measured configuration); STRATA_DS_FUSED=0 restores the two-pass
++// dequant-to-scratch + f32 GEMV path in the same binary, so the A/B differential
++// runs on identical code except this switch.
++static bool ds_fused_on() {
++    static const bool on = [] {
++        const char* v = std::getenv("STRATA_DS_FUSED");
++        return !(v && v[0] == '0');
++    }();
++    return on;
++}
++
+ static void matvec(const Weight& w, const float* x_f32, float* y, float* scratch, void* stream) {
+     if (w.ggml_type == 0) {
+-        // Resident f32 (F32, or F16/BF16 already converted).
++        // Resident f32 (F32, or F16/BF16 already converted, or the HO-STRATA-022 (A) resident LM head).
+         D::f32_matvec_raw((const float*) w.d, w.n_in, w.n_out, x_f32, y, stream);
++    } else if (ds_fused_on() && D::ds_fused_supported(w.ggml_type)) {
++        // HO-STRATA-022 (B, stretch): block decode fused into the GEMV, so the
++        // dequant scratch is not re-materialised per call (33.1% of the S6
++        // profile).  Bit-identical values and the same serial accumulation
++        // order as the two-pass path below (ds_f32_matvec.cu, group32 copies);
++        // STRATA_DS_FUSED=0 restores the two-pass path for same-build A/B.
++        D::ds_fused_matvec(w.d, w.ggml_type, 0, w.n_out, w.n_in, x_f32, y, stream);
+     } else {
+         // Dequantize the needed rows into scratch, then f32 GEMV.
+         D::dequant_to_f32(w.ggml_type, w.d, 0, w.n_out, w.n_in, scratch, stream);
+@@ -157,6 +176,10 @@ static void matvec_slice(const Weight& w, int row0, int rows, const float* x_f32
+                          void* stream) {
+     if (w.ggml_type == 0) {
+         D::f32_matvec_raw((const float*) w.d + (size_t) row0 * w.n_in, w.n_in, rows, x_f32, y, stream);
++    } else if (ds_fused_on() && D::ds_fused_supported(w.ggml_type)) {
++        // HO-STRATA-022 (B): fused decode for the expert slice; same rows,
++        // same per-row order, bit-identical values (see matvec above).
++        D::ds_fused_matvec(w.d, w.ggml_type, row0, rows, w.n_in, x_f32, y, stream);
+     } else {
+         D::dequant_to_f32(w.ggml_type, w.d, row0, rows, w.n_in, scratch, stream);
+         D::f32_matvec_raw(scratch, w.n_in, rows, x_f32, y, stream);
+diff --git a/src/deepseek/ds_f32_matvec.cu b/src/deepseek/ds_f32_matvec.cu
+index 9ffe12128..6ffa94415 100644
+--- a/src/deepseek/ds_f32_matvec.cu
++++ b/src/deepseek/ds_f32_matvec.cu
+@@ -16,6 +16,7 @@
+ #include "strata/kernels/dequant_bf16.hpp"
+ 
+ #include <cuda_runtime.h>
++#include <cuda_fp16.h>  // ds_h2f / __ushort_as_half for the HO-STRATA-022 (B) fused decode
+ 
+ #include <cstdio>
+ #include <cstdlib>
+@@ -223,4 +224,144 @@ float spot_check_dequant(const strata::GgufModel& gm, const std::string& name, v
+     return max_diff;
+ }
+ 
++// ---------------------------------------------------------------------------
++// HO-STRATA-022 (B, stretch): fused block decode + GEMV.
++//
++// The decode expressions below are transcribed per-element, with the same
++// operands and the same order, from `group32<TYPE>` in
++// src/kernels/cuda/dequant_bf16.cu — the kernel the separate dequant pass runs
++// on this host (dequant_wide_on() is off here, and the sm_75 VEC form is off;
++// the wide kernel is documented bitwise-equal to group32 anyway).  Types
++// outside {6, 8, 12, 14} have no fused form: callers fall back.
++// ---------------------------------------------------------------------------
++
++namespace {
++
++/// group32's h2f (dequant_bf16.cu:21-23), copied verbatim.
++__device__ __forceinline__ float ds_h2f(const uint8_t* p) {
++    return __half2float(__ushort_as_half((uint16_t) (p[0] | (p[1] << 8))));
++}
++
++/// group32's scale_min_k4 (dequant_bf16.cu:39-42), copied verbatim.
++__device__ __forceinline__ void ds_scale_min_k4(int j, const uint8_t* q, int& d, int& m) {
++    if (j < 4) { d = q[j] & 63; m = q[j + 4] & 63; }
++    else { d = (q[j + 4] & 0xF) | ((q[j - 4] >> 6) << 4); m = (q[j + 4] >> 4) | ((q[j] >> 6) << 4); }
++}
++
++/// y-row dot of one weight row decoded inline: `sum += w * x[i]` over
++/// i = 0..n_in-1 in INDEX order, with the same per-group structure as
++/// group32<TYPE> (32 values per group; headers — d, dmin, sub-block scales,
++/// the qh word — computed ONCE per group, exactly as group32 does before its
++/// l/j loop).  The per-element expression is group32's, copied verbatim, so
++/// each `w` is bit-identical to the f32 the separate dequant pass writes into
++/// the scratch k_f32_matvec reads.  group32's Q5_0 loop interleaves its two
++/// stores (out[j], out[j+16]); the value of element i is unchanged by that,
++/// and the accumulation here runs low half then high half so i stays ascending.
++/// `row_blocks` points at the row's first block, as dequant_kernel passes it.
++template <int TYPE>
++__device__ __forceinline__ float ds_row_dot(const uint8_t* __restrict__ row_blocks,
++                                            const float* __restrict__ x, int n_in) {
++    float sum = 0.0f;
++    const int groups = n_in >> 5;
++    if constexpr (TYPE == 8) {  // Q8_0, dequant_bf16.cu:85-88
++        for (int gi = 0; gi < groups; ++gi) {
++            const uint8_t* b = row_blocks + (size_t) gi * 34;
++            const float d = ds_h2f(b);
++            const int base = gi << 5;
++            for (int l = 0; l < 32; ++l) sum += (float) (int8_t) b[2 + l] * d * x[base + l];
++        }
++    } else if constexpr (TYPE == 6) {  // Q5_0, dequant_bf16.cu:64-73
++        for (int gi = 0; gi < groups; ++gi) {
++            const uint8_t* b = row_blocks + (size_t) gi * 22;
++            const float d = ds_h2f(b);
++            const uint32_t qh = (uint32_t) b[2] | ((uint32_t) b[3] << 8) | ((uint32_t) b[4] << 16) | ((uint32_t) b[5] << 24);
++            const int base = gi << 5;
++            for (int j = 0; j < 16; ++j) {
++                const int xh0 = ((qh >> j) << 4) & 0x10;
++                sum += (float) (((b[6 + j] & 0x0F) | xh0) - 16) * d * x[base + j];
++            }
++            for (int j = 0; j < 16; ++j) {
++                const int xh1 = (qh >> (j + 12)) & 0x10;
++                sum += (float) (((b[6 + j] >> 4) | xh1) - 16) * d * x[base + 16 + j];
++            }
++        }
++    } else if constexpr (TYPE == 12) {  // Q4_K, dequant_bf16.cu:118-126
++        for (int gi = 0; gi < groups; ++gi) {
++            const uint8_t* b = row_blocks + (size_t) (gi / 8) * 144;
++            const int g = gi % 8, j64 = g / 2, hi = g % 2;
++            const float d = ds_h2f(b), dmin = ds_h2f(b + 2);
++            int sc, m;
++            ds_scale_min_k4(g, b + 4, sc, m);
++            const float d1 = d * (float) sc, m1 = dmin * (float) m;
++            const uint8_t* q = b + 16 + 32 * j64;
++            const int base = gi << 5;
++            for (int l = 0; l < 32; ++l)
++                sum += (d1 * (float) (hi ? (q[l] >> 4) : (q[l] & 0xF)) - m1) * x[base + l];
++        }
++    } else {  // TYPE == 14, Q6_K, dequant_bf16.cu:141-156
++        for (int gi = 0; gi < groups; ++gi) {
++            const uint8_t* b = row_blocks + (size_t) (gi / 8) * 210;
++            const int g = gi % 8, n = g / 4, qu = g % 4;
++            const uint8_t* ql = b + 64 * n;
++            const uint8_t* qh = b + 128 + 32 * n;
++            const int8_t* sc = reinterpret_cast<const int8_t*>(b + 192) + 8 * n;
++            const float d = ds_h2f(b + 208);
++            const int base = gi << 5;
++            for (int l = 0; l < 32; ++l) {
++                const int is = l / 16;
++                int q;
++                if (qu == 0) q = (ql[l] & 0xF) | (((qh[l] >> 0) & 3) << 4);
++                else if (qu == 1) q = (ql[l + 32] & 0xF) | (((qh[l] >> 2) & 3) << 4);
++                else if (qu == 2) q = (ql[l] >> 4) | (((qh[l] >> 4) & 3) << 4);
++                else q = (ql[l + 32] >> 4) | (((qh[l] >> 6) & 3) << 4);
++                sum += d * (float) sc[is + 2 * qu] * (float) (q - 32) * x[base + l];
++            }
++        }
++    }
++    return sum;
++}
++
++/// One thread per output row, mirroring k_f32_matvec above: the accumulation
++/// runs on the single lane over i = 0..n_in-1 in index order, so the order per
++/// value is unchanged — only the source of `w` moves from the global scratch to
++/// an inline, bit-identical decode.
++template <int TYPE>
++__global__ void k_ds_fused_matvec(const uint8_t* __restrict__ blocks, int64_t row_bytes, int64_t row0,
++                                  const float* __restrict__ x, float* __restrict__ y, int n_in, int n_out) {
++    const int o = blockIdx.x * blockDim.x + threadIdx.x;
++    if (o >= n_out) return;
++    const uint8_t* row = blocks + (row0 + (int64_t) o) * row_bytes;
++    y[o] = ds_row_dot<TYPE>(row, x, n_in);
++}
++
++}  // namespace
++
++bool ds_fused_supported(int ggml_type) {
++    return ggml_type == 6 || ggml_type == 8 || ggml_type == 12 || ggml_type == 14;
++}
++
++void ds_fused_matvec(const void* blocks, int ggml_type, int row0, int rows, int n_in, const float* x, float* y,
++                     void* stream) {
++    if (rows <= 0 || n_in <= 0) return;
++    int be = 0, bb = 0;
++    if (!ds_fused_supported(ggml_type) || !strata::block_geometry((uint32_t) ggml_type, be, bb) ||
++        n_in % be != 0) {
++        std::fprintf(stderr, "strata-deepseek: ds_fused_matvec: unsupported type %d / n_in %d (block_elems %d)\n",
++                     ggml_type, n_in, be);
++        std::exit(1);
++    }
++    const int64_t row_bytes = (int64_t) (n_in / be) * bb;  // same as dequant_f32's launch()
++    const int threads = 256;                               // mirrors f32_matvec_raw
++    const int grid = (rows + threads - 1) / threads;
++    const uint8_t* p = static_cast<const uint8_t*>(blocks);
++    cudaStream_t st = static_cast<cudaStream_t>(stream);
++    switch (ggml_type) {
++        case 6:  k_ds_fused_matvec<6><<<grid, threads, 0, st>>>(p, row_bytes, row0, x, y, n_in, rows); break;
++        case 8:  k_ds_fused_matvec<8><<<grid, threads, 0, st>>>(p, row_bytes, row0, x, y, n_in, rows); break;
++        case 12: k_ds_fused_matvec<12><<<grid, threads, 0, st>>>(p, row_bytes, row0, x, y, n_in, rows); break;
++        case 14: k_ds_fused_matvec<14><<<grid, threads, 0, st>>>(p, row_bytes, row0, x, y, n_in, rows); break;
++    }
++    CK(cudaGetLastError());
++}
++
+ } // namespace strata::deepseek
+diff --git a/src/deepseek/ds_f32_matvec.cuh b/src/deepseek/ds_f32_matvec.cuh
+index 2f36db42c..fb5575c69 100644
+--- a/src/deepseek/ds_f32_matvec.cuh
++++ b/src/deepseek/ds_f32_matvec.cuh
+@@ -29,6 +29,23 @@ void f32_matvec(const F32Weight& w, const float* x, float* y, void* stream);
+ /// Device-side dequantization of `rows` rows starting at `row0` into `dst`.
+ void dequant_to_f32(int ggml_type, const void* src, int row0, int rows, int cols, float* dst, void* stream);
+ 
++/// HO-STRATA-022 (B, stretch): fused block decode + GEMV.  One thread per
++/// output row, mirroring k_f32_matvec's serial accumulation order; the
++/// per-element decode expressions are transcribed verbatim from the device
++/// dequantiser's group32<TYPE> (src/kernels/cuda/dequant_bf16.cu), so each
++/// decoded value is bit-identical to the value the separate dequant pass
++/// writes into the scratch the GEMV reads.  True when ggml_type has a fused
++/// form (types 6/8/12/14, the quant types this pack carries); every other
++/// type must use dequant_to_f32 + f32_matvec_raw.
++bool ds_fused_supported(int ggml_type);
++
++/// y[0..rows) = W @ x with W the quantised GGUF payload (rows row0..row0+rows-1,
++/// n_in columns, row-major).  Requires ds_fused_supported(ggml_type) and
++/// n_in % block_elems == 0 — the precondition dequant_f32 asserts too.
++/// Launch geometry mirrors f32_matvec_raw (256 threads per block).
++void ds_fused_matvec(const void* blocks, int ggml_type, int row0, int rows, int n_in, const float* x, float* y,
++                     void* stream);
++
+ /// Spot-check: compare device-side dequant of `name` against a direct host-side dequant.
+ /// Returns max absolute difference.  Prints nothing.
+ float spot_check_dequant(const strata::GgufModel& gm, const std::string& name, void* stream);
+-- 
+2.43.0
+

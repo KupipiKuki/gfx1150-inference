@@ -1,0 +1,15 @@
+"Name","Calls","TotalDurationNs","AverageNs","Percentage","MinNs","MaxNs","StdDev"
+"strata::deepseek::(anonymous namespace)::k_f32_matvec(float const*, float const*, float*, int, int)",14905,12678195712,850600.181952,68.82,113172,417396834,13160625.928611
+"void strata::kernels::(anonymous namespace)::dequant_kernel<12, float, false>(unsigned char const*, long, long, long, long, long, float*)",10354,2714756075,262193.941955,14.74,1323,1559484,107736.311434
+"void strata::kernels::(anonymous namespace)::dequant_kernel<14, float, false>(unsigned char const*, long, long, long, long, long, float*)",569,2148380380,3775712.442882,11.66,2645881,118722070,4856162.460060
+"void strata::kernels::(anonymous namespace)::dequant_kernel<6, float, false>(unsigned char const*, long, long, long, long, long, float*)",1765,379623323,215084.035694,2.06,168516,262933,14050.771047
+"void strata::kernels::(anonymous namespace)::dequant_q8_0_kernel<float>(unsigned char const*, long, long, long, long, float*)",1660,356572564,214802.749398,1.94,172684,1537963,149597.338328
+"strata::kernels::(anonymous namespace)::rms_norm_weighted_kernel(float*, float const*, long, long, float)",1192,44538088,37364.167785,0.2418,22522,53621,5005.398245
+"__amd_rocclr_copyBuffer",4798,26700805,5564.986453,0.1449,681,26449,4635.293785
+"strata::deepseek::k_rope_norm(float const*, float*, int, int, int, float const*, float const*, int const*)",1176,17161409,14593.034864,0.0932,11020,27812,3910.683860
+"strata::deepseek::k_swiglu_mul(float const*, float*, long)",3990,15051144,3772.216541,0.0817,921,15990,4324.922187
+"void strata::kernels::(anonymous namespace)::dequant_flat_kernel<float>(int, void const*, float*, float const*)",1,12383926,12383926.000000,0.0672,12383926,12383926,0.00000000e+00
+"strata::deepseek::k_mha_decode(float const*, float const*, float const*, float*, int, int, int, float)",588,11187769,19026.818027,0.0607,5891,37109,6040.557758
+"strata::deepseek::k_axpy(float, float const*, float*, long)",3402,10106189,2970.661082,0.0549,842,16792,3753.325626
+"strata::deepseek::k_add(float const*, float*, long)",1743,7786060,4467.045324,0.0423,921,14988,4532.081925
+"strata::deepseek::k_zero(float*, long)",567,720753,1271.169312,3.912e-03,601,13665,1463.707010

@@ -2,7 +2,7 @@
 description: Auditor — reviews coder and QAQC work, assigns rework, owns owner-task intake
 mode: subagent
 steps: 100
-model: alibaba-token-plan/qwen4-max
+model: opencode-go/minimax-m3.1-flash
 permissions:
   - action: edit
     resource: "*"

@@ -1,0 +1,34 @@
+# apply-check for 0007-perf-fix.patch on 23b4ba47b + 0001..0006 @ 2026-12-13T20:12:32Z
+# tip 9e12096de4771778a85f898c348b1a60059827ce ; series files:
+9a7b280f5d8c8e2bd22e6b9e908b1bf9a4ae9ed599d611cf16e45dccf1c4e869  /home/kupipi/Documents/git/gfx1150-inference/workflow/evidence/HO-STRATA-012/patches/0001-deepseek-family.patch
+8ddc25b04396acca2dbb91664aabef59c83afb04515b64be1fe699bb646f7c16  /home/kupipi/Documents/git/gfx1150-inference/workflow/evidence/HO-STRATA-014/patches/0002-s4-forward.patch
+e14271eb7574d5c1b48213fecc1c14174312b9d63ea8c6d4676cf30386676f30  /home/kupipi/Documents/git/gfx1150-inference/workflow/evidence/HO-STRATA-015/patches/0003-s4b-moe.patch
+cc47072134fefbac99397fa2ffb5fc9de9316be228ec2698762368c32484ea08  /home/kupipi/Documents/git/gfx1150-inference/workflow/evidence/HO-STRATA-016/patches/0004-s5-tokens.patch
+8f70aed297aa503d23c498292445d13562efa5abe8e490154b24ce041459df20  /home/kupipi/Documents/git/gfx1150-inference/workflow/evidence/HO-STRATA-019/patches/0005-ds-fit-guard.patch
+3f37b6c75abc81503e1ac6960b77ead263f5c4946bc02a2eb9b24d7c1e87d777  /home/kupipi/Documents/git/gfx1150-inference/workflow/evidence/HO-STRATA-021/patches/0006-attn-scores.patch
+5c75faaeb1ba5ab43583bfe7496c77c6c00505fb390eb2eac0d9f3ab3344d23a  /home/kupipi/Documents/git/gfx1150-inference/workflow/evidence/HO-STRATA-022/patches/0007-perf-fix.patch
+$ git worktree add --detach /tmp/opencode/ho022-apply-check baf16363
+worktree add exit: 0
+0001-deepseek-family.patch apply exit: 0
+0002-s4-forward.patch apply exit: 0
+0003-s4b-moe.patch apply exit: 0
+0004-s5-tokens.patch apply exit: 0
+0005-ds-fit-guard.patch apply exit: 0
+0006-attn-scores.patch apply exit: 0
+series(0001..0006) tree: dccf5b01e460be4302fda5cc5882f54cb68f6e22
+23b4ba47b tree        : dccf5b01e460be4302fda5cc5882f54cb68f6e22
+TREE IDENTITY: exact — 0001..0006 reconstruct 23b4ba47b (0007's stated base)
+$ git apply --check /home/kupipi/Documents/git/gfx1150-inference/workflow/evidence/HO-STRATA-022/patches/0007-perf-fix.patch
+0007 apply --check exit: 0
+0007 apply exit: 0
+series(0001..0007) tree: f56ecd670a5ff190652b5ef48c2f567a05d7b8bd
+9e12096de4771778a85f898c348b1a60059827ce tree: f56ecd670a5ff190652b5ef48c2f567a05d7b8bd
+TREE IDENTITY: exact — the full series reconstructs the 022 tip
+
+# AC-9 scope check: files touched by 0007 (must be src/deepseek/** only)
+src/deepseek/ds_engine.cu
+src/deepseek/ds_f32_matvec.cu
+src/deepseek/ds_f32_matvec.cuh
+# count of files outside src/deepseek/ (expect 0):
+0
+worktree remove exit: 0

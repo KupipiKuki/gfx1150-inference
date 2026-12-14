@@ -1,0 +1,19 @@
+"Name","Calls","TotalDurationNs","AverageNs","Percentage","MinNs","MaxNs","StdDev"
+"strata::deepseek::(anonymous namespace)::k_f32_matvec(float const*, float const*, float*, int, int)",583,6477362221,11110398.320755,83.10,115817,456835294,66364233.714462
+"void strata::deepseek::(anonymous namespace)::k_ds_fused_matvec<12>(unsigned char const*, long, long, float const*, float*, int, int)",10332,698839145,67638.322203,8.97,42079,2173115,58880.060607
+"void strata::deepseek::(anonymous namespace)::k_ds_fused_matvec<14>(unsigned char const*, long, long, float const*, float*, int, int)",567,206784178,364698.726631,2.65,298239,450725,55571.158183
+"void strata::kernels::(anonymous namespace)::dequant_kernel<14, float, false>(unsigned char const*, long, long, long, long, long, float*)",2,118234810,59117405.000000,1.52,3975013,114259797,77983118.628094
+"void strata::deepseek::(anonymous namespace)::k_ds_fused_matvec<8>(unsigned char const*, long, long, float const*, float*, int, int)",1659,91537341,55176.215190,1.17,42320,549270,32192.829301
+"void strata::deepseek::(anonymous namespace)::k_ds_fused_matvec<6>(unsigned char const*, long, long, float const*, float*, int, int)",1764,66440186,37664.504535,0.8524,28494,54702,3523.261856
+"strata::kernels::(anonymous namespace)::rms_norm_weighted_kernel(float*, float const*, long, long, float)",1192,43877574,36810.045302,0.5629,21921,57748,4786.494387
+"__amd_rocclr_copyBuffer",4798,25415188,5297.037932,0.3261,681,23804,4692.066279
+"strata::deepseek::k_rope_norm(float const*, float*, int, int, int, float const*, float const*, int const*)",1176,17445681,14834.762755,0.2238,10940,42119,4416.353589
+"void strata::kernels::(anonymous namespace)::dequant_flat_kernel<float>(int, void const*, float*, float const*)",1,12405103,12405103.000000,0.1592,12405103,12405103,0.00000000e+00
+"strata::deepseek::k_mha_decode(float const*, float const*, float const*, float*, int, int, int, float)",588,10817240,18396.666667,0.1388,5931,40716,6481.238734
+"strata::deepseek::k_axpy(float, float const*, float*, long)",3402,7802093,2293.384186,0.1001,841,15669,3232.390367
+"strata::deepseek::k_swiglu_mul(float const*, float*, long)",3990,7507672,1881.622055,0.0963,721,14868,2901.633560
+"strata::deepseek::k_add(float const*, float*, long)",1743,6177621,3544.246127,0.0793,841,14988,4173.353639
+"void strata::kernels::(anonymous namespace)::dequant_kernel<12, float, false>(unsigned char const*, long, long, long, long, long, float*)",22,1513319,68787.227273,0.0194,1844,1452002,308947.523038
+"void strata::kernels::(anonymous namespace)::dequant_q8_0_kernel<float>(unsigned char const*, long, long, long, long, float*)",1,1499732,1499732.000000,0.0192,1499732,1499732,0.00000000e+00
+"strata::deepseek::k_zero(float*, long)",567,736247,1298.495591,9.446e-03,561,15068,1842.553123
+"void strata::kernels::(anonymous namespace)::dequant_kernel<6, float, false>(unsigned char const*, long, long, long, long, long, float*)",1,183144,183144.000000,2.350e-03,183144,183144,0.00000000e+00
