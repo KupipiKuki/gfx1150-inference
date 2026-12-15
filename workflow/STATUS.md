@@ -30,17 +30,15 @@ row is invisible.
 | HO-STRATA-015 | DeepSeek **S4b**: MoE blocks 1–27, layer parity | **DONE (SIGNED 2026-11-26)** — teacher-forced 112 cells, max 1.57e-4 ≤ 5e-3 · DEC-046 | Architect | `main` (branch pruned); Strata `e2e7e1b` (reachable) | — (S5/S6 done) | — | `workflow/evidence/HO-STRATA-015/` · `reports/qaqc/…` · `reports/audit/…` · `HO-STRATA-015-APPROVAL.md` |
 | HO-STRATA-014 | DeepSeek **S4a**: forward skeleton + block-0 layer parity | **DONE (SIGNED 2026-11-24) · MERGED #29** · DEC-044 | Architect | `main` @ `c3c63db`; Strata branch pruned (commit reachable) | — (S4b done) | — (billing resolved by DEC-045: repo public, free hosted minutes) | `workflow/evidence/HO-STRATA-014/` · `reports/qaqc/…` · `reports/audit/…` · `HO-STRATA-014-APPROVAL.md` |
 
-**Project state (2026-12-11):** Qwen3.6-35B-A3B is the signed baseline (#15).
-DeepSeek-MoE-16B is **supported** (HO-016: 0/48 token gate; 512-token parity
-after HO-021) and its baseline is signed (HO-017: **0.88 tok/s decode / 0.30
-tok/s prompt**; GTT order 15 GB; HO-007 bit-identical). Two memory-safety fixes
-are signed (HO-019 fit guard; HO-021 attention score buffer). The performance
-diagnosis is signed (HO-020: GPU-bound 87.0%, LM head 43.4%/token). **Owner
-acceptance of the DeepSeek correctness claim is pending (audit F-1).** The
-performance fix (HO-022) is next; OLMoE (HO-018) is held; `qwen4exp` is
-unmeasured. Repo cleanup (2026-12-11): merged branches pruned, the stale
-`build-noengine` removed, the signed `build-hip` untouched. Project audit:
-`workflow/reports/audit/PROJECT-AUDIT-2026-12-11.md` (PASS WITH CONDITIONS).
+**Project state (2026-12-15, held until January):** Qwen3.6-35B-A3B is the signed
+baseline. DeepSeek-MoE-16B is **supported and owner-accepted** (0/48 token gate;
+512 parity after HO-021; HO-022 performance fix signed: **0.915 → 2.172 tok/s
+decode (2.37×), 1.704 → 13.105 tok/s prompt (7.7×)**; attention 0.96% at 1024).
+The project audit (OT-002, qwen4-max) is **PASS WITH CONDITIONS**; F-1 closed.
+Seats are on `opencode-go` (DEC-059; token plan resets 2026-12-27). OLMoE
+(HO-018) is held; `qwen4exp` is unmeasured; the residual 839 MB scratch and
+the C-5 evidence-coverage fixes are carried. Both repos clean. Handoff:
+`workflow/SESSION_HANDOFF_2026-12-15.md`.
 
 Pinned inputs: Strata `baf16363b4403ef0ed4f538f5d5ed11c43fb9535` (DEC-007) at
 `/home/kupipi/Documents/git/strata`; profile **gfx1150 / Radeon 890M / Ryzen AI 9
