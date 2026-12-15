@@ -9,7 +9,7 @@ latest handoffs (HO-020, HO-021, HO-022) → `OT-STRATA-002` (the project audit)
 ## 1. Where the project is
 
 ```text
-workflow main       4f5524a   (HO-022 merge + record; PR #46, #47)
+workflow main       55d2b69   (handoff merge; code state 4f5524a — HO-022 PR #46, #47)
 Strata              strata-022-perf-fix @ 9e12096de   (Step A d7ab58ab4, Step B 9e12096de)
 build-deepseek      de2d7744cc222402e161eba93fb8b3f004685c76a421fcaa8fbf1ae8a7f09c03
 build-hip (signed)  d58ee2398596d1a100c15d5b9459e24bd86854cb5e5fb7ce88dbc6c7ed9f5858  (never rebuilt)
@@ -112,7 +112,7 @@ Open: **HO-018 OLMoE** (held), **`qwen4exp`** (unmeasured), the local-seat pilot
 
 ```text
 Resume the Strata project. Read workflow/SESSION_HANDOFF_2026-12-15.md, then
-STATUS.md and DECISIONS.md (DEC-047…059). Verify the pins: workflow main 4f5524a,
+STATUS.md and DECISIONS.md (DEC-047…059). Verify the pins: workflow main 55d2b69 (code state 4f5524a),
 Strata strata-022-perf-fix @ 9e12096de, build-deepseek de2d7744…,
 build-hip d58ee239…, --families qwen4exp qwen35moe deepseek. Both repos clean.
 Seats are opencode-go (DEC-059); the token plan returns 2026-12-27 — restore it
